@@ -420,3 +420,14 @@ html, body {
 .eval-acc-card { border-left: 4px solid #a855f7; margin-top: 14px; }
 .eval-acc-table td, .eval-acc-table th { font-size: 12px; white-space: nowrap; }
 
+
+/* v2.3 易用性打磨 */
+.hidden { display: none !important; }
+.active-empty-compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; }
+.active-empty-compact .btn-sm { white-space: nowrap; }
+.eval-error { border: 1px solid var(--red); background: rgba(239,68,68,0.08); color: var(--red); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; }
+.eval-error ul { margin: 6px 0 0 18px; padding: 0; }
+.tag.cat-noentry { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.45); }
+@keyframes calcFlash { 0% { box-shadow: 0 0 0 3px rgba(56,189,248,0.85); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }
+.calc-flash { animation: calcFlash 1.8s ease-out; border-radius: 10px; }
+.badge-v23 { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }

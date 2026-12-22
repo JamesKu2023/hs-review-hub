@@ -138,14 +138,16 @@ def test_archive_real_write_in_repo_copy(repo):
     assert case["r_multiple"] == "+1.35R"
     assert case["return_pct"] == "+4.30%"
     assert case["error_tags"] == ["missed_be_lock"]
-    assert len(ledger["cases"]) == 49
+    # 账本会随自动入库增长，按「原有数量 + 1」校验，不写死总数
+    base_n = len(json.load(open(os.path.join(ROOT, "data", "review_ledger.json"), encoding="utf-8"))["cases"])
+    assert len(ledger["cases"]) == base_n + 1
     rules = json.load(open(os.path.join(repo, "data", "lesson_rules.json"), encoding="utf-8"))
-    assert rules["total_cases"] == 49
+    assert rules["total_cases"] == base_n + 1
     # idempotent second run
     r2 = run(BASE + ALL_YES, cwd=repo)
     assert "[SKIP]" in r2.stdout
     ledger2 = json.load(open(os.path.join(repo, "data", "review_ledger.json"), encoding="utf-8"))
-    assert len(ledger2["cases"]) == 49
+    assert len(ledger2["cases"]) == base_n + 1
     chk = run(["scripts/privacy_check.py", "--root", repo], cwd=repo)
     assert chk.returncode == 0, chk.stdout
 

@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="交易思想库" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1120%27/%3E%3Cpath d=%27M8 44 L20 26 L30 36 L42 16 L56 40%27 fill=%27none%27 stroke=%27%2338bdf8%27 stroke-width=%276%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <title>头肩交易思想库 · HS Review Hub</title>
@@ -18,7 +20,7 @@
       <div class="brand">
         <img src="./assets/icon-192.png" alt="Logo" class="brand-logo" />
         <div>
-          <h1>头肩交易思想库 <span class="badge-live">PWA</span> <span class="badge-live badge-v21">v2.1</span> <span class="badge-live badge-v22">v2.2</span></h1>
+          <h1>头肩交易思想库 <span class="badge-live">PWA</span> <span class="badge-live badge-v21">v2.1</span> <span class="badge-live badge-v22">v2.2</span> <span class="badge-live badge-v23">v2.3</span></h1>
           <p class="subtitle" id="headerMeta">加载中...</p>
         </div>
       </div>
@@ -40,10 +42,10 @@
           <h2>🛰️ 当前待评估新机会 <span class="badge-live badge-v22">v2.2 联动</span></h2>
           <span class="muted-note" id="activeSignalsMeta" style="margin:0"></span>
         </div>
-        <p class="muted-note">系统推送过门新机会时自动同步上墙，并按思想库 12 条雷达与历史案例自动做开仓前评估；机会走到终态后自动摘牌并回流为新样本。评估仅作参考，不替代任何硬门。</p>
+        <p class="muted-note" id="liveEvalIntro">系统推送过门新机会时自动同步上墙，并按思想库 12 条雷达与历史案例自动做开仓前评估；机会走到终态后自动摘牌并回流为新样本。评估仅作参考，不替代任何硬门。</p>
         <div id="activeSignalsList" class="active-list"></div>
         <details class="trial-box" id="trialBox">
-          <summary>🧪 开仓前即时试算评估器（随时可用）</summary>
+          <summary id="trialSummary">🧪 开仓前即时试算评估器（随时可用）</summary>
           <div class="calc-form trial-form">
             <label><span>币种（可选预设）</span>
               <input id="tSymbol" type="text" list="tSymbolList" placeholder="如 ENAUSDT" />
@@ -129,7 +131,7 @@
       <div class="filter-bar">
         <select id="filterLedger" aria-label="来源账本">
           <option value="all">全部来源账本</option>
-          <option value="official_oos">官方信号主账 (OOS)</option>
+          <option value="official_oos">官方信号主账（样本外）</option>
           <option value="live_manual">实盘副账</option>
           <option value="ad_hoc_shot">历史截图档案</option>
         </select>
@@ -167,13 +169,13 @@
           <button class="pill active" data-mode="weekly">按周复盘 (ISO 周)</button>
           <button class="pill" data-mode="monthly">按月复盘 (自然月)</button>
         </div>
-        <span class="muted-note">自动按 review_ledger.json 动态统计 + 叠加结构化周报/月报结论</span>
+        <span class="muted-note">按案例账本自动统计，并叠加每周/每月复盘结论</span>
       </div>
       <div class="periodic-list" id="periodicList"></div>
       <!-- v2.2：事前评估闭环统计 -->
       <div class="card eval-acc-card" id="evalAccCard" data-module="v2.2-eval-accuracy">
         <div class="card-head"><h2>🔁 事前评估闭环统计 <span class="badge-live badge-v22">v2.2</span></h2></div>
-        <p class="muted-note">统计已结案并携带开仓前评估（pre_trade_eval）的样本：按三档建议分别汇总样本数、成功/失败分布与平均净 R，用来检验「建议放弃」是否真的更容易亏。</p>
+        <p class="muted-note">统计已结案并带有开仓前评估结论的样本：按三档建议分别汇总样本数、成功/失败分布与平均净 R，用来检验「建议放弃」是否真的更容易亏。</p>
         <div id="evalAccBody"></div>
       </div>
     </section>
@@ -254,11 +256,11 @@
             <summary>⚙️ 合约规格（可手动修改任意币种）</summary>
             <div class="calc-form spec-form">
               <label><span>币安合约名</span><input id="sBnSym" type="text" /></label>
-              <label><span>币安数量步长 qtyStep</span><input id="sBnStep" type="number" step="any" min="0" /></label>
+              <label><span>币安数量步长</span><input id="sBnStep" type="number" step="any" min="0" /></label>
               <label><span>币安最小名义额 (USDT)</span><input id="sBnMinNotional" type="number" step="any" min="0" /></label>
               <label><span>欧易合约名</span><input id="sOkxSym" type="text" /></label>
-              <label><span>欧易面值 ctVal（币/张）</span><input id="sOkxCtVal" type="number" step="any" min="0" /></label>
-              <label><span>欧易下单步长 lotSz（张）</span><input id="sOkxLot" type="number" step="any" min="0" /></label>
+              <label><span>欧易每张面值（币/张）</span><input id="sOkxCtVal" type="number" step="any" min="0" /></label>
+              <label><span>欧易下单步长（张）</span><input id="sOkxLot" type="number" step="any" min="0" /></label>
             </div>
             <p class="muted-note" id="specNote">规格取自 2026-12-22 币安 exchangeInfo 与欧易 instruments 公开数据；交易所调整后请手动核对。</p>
           </details>

@@ -5,7 +5,7 @@
     failure_lesson: '03 失败教训',
   };
   const LEDGER_LABELS = {
-    official_oos: '官方主账 OOS',
+    official_oos: '官方主账（样本外）',
     live_manual: '实盘副账',
     ad_hoc_shot: '历史截图',
   };
@@ -48,6 +48,42 @@
   }
   function saveChecked() {
     localStorage.setItem('hs_checked_tags', JSON.stringify(state.checkedTags));
+  }
+
+  // 前台一律展示直白中文：把自动入库文案里的内部英文枚举与代码名翻译掉（不改账本原始数据）
+  const PLAIN_CN = [
+    [/invalidated_before_valid_break/g, '有效突破前形态失效'],
+    [/missed_reached_fib10/g, '未入场先触斐波那契 1.0（错失）'],
+    [/horizon_expired_stale|horizon_expired/g, '超过跟踪时限'],
+    [/already_realized_skip|already_realized/g, '行情已走完'],
+    [/分类 good_practice/g, '归类：成功经验'],
+    [/分类 good_imperfect/g, '归类：成功未最大化'],
+    [/分类 failure_lesson/g, '归类：失败教训'],
+    [/\bgood_practice\b/g, '成功经验'],
+    [/\bgood_imperfect\b/g, '成功未最大化'],
+    [/\bfailure_lesson\b/g, '失败教训'],
+    [/\bcull_decision\b/g, '形态淘汰门'],
+    [/\bSTOP_MARKET\b/g, '市价止损单'],
+    [/\bstage_first_entry_hint\b/g, '首次入场提示'],
+    [/\bOOS\b/g, '样本外'],
+    [/\bfirst_break_prep\b/g, '15m 首破预备预警'],
+    [/\bretest_ready\b/g, '回踩颈线可入'],
+  ];
+  function plain(s) {
+    let t = String(s ?? '');
+    for (const [re, cn] of PLAIN_CN) t = t.replace(re, cn);
+    return t;
+  }
+  // 未成交就结束的官方终态：不算成功，前台单独标「未入场结束」
+  const NO_ENTRY_RE = /missed_reached_fib10|invalidated_before_valid_break|already_realized/;
+  function isNoEntry(c) {
+    return c.ledger_type === 'official_oos' && c.r_multiple == null &&
+      NO_ENTRY_RE.test(String(c.title || '') + ' ' + String(c.summary || ''));
+  }
+  function dispId(id) { return String(id || '').replace(/^OOS_/, '样本外_'); }
+  function catBadgeHtml(c) {
+    if (isNoEntry(c)) return '<span class="tag cat-noentry" title="信号未入场即结束，不计入成功">未入场结束</span>';
+    return '<span class="tag cat-' + c.category + '">' + CAT_LABELS[c.category] + '</span>';
   }
 
   function esc(s) {
@@ -262,7 +298,7 @@
           .filter(Boolean).join(' · ');
         return '<label class="chk-item ' + (ck ? 'done' : '') + '">' +
           '<input type="checkbox" data-redchk="' + r.tag + '" ' + (ck ? 'checked' : '') + ' />' +
-          '<div><strong>[' + esc(r.name) + ']</strong> ' + esc(r.checklist_prompt) +
+          '<div><strong>[' + esc(r.name) + ']</strong> ' + esc(plain(r.checklist_prompt)) +
           '<span class="chk-meta"><span class="st-' + r.status + '">' + esc(why) + '</span> · 累计 ' + r.count +
           ' 次 · 最近 ' + esc(r.last_seen || '无') + '</span></div></label>';
       }).join('');
@@ -337,8 +373,8 @@
       '<span class="tag vf-' + esc(it.verification) + '">' + (VF_LABELS[it.verification] || esc(it.verification)) + '</span>' +
       '<span class="tag">' + esc(it.date) + ' · ' + esc(it.symbol) + ' · ' + esc(it.tf) + ' · ' + esc(it.side) + '</span>' +
       '<span class="tag err-tag" data-avoid-tag="' + esc(it.related_tag) + '">#' + esc((ruleMap[it.related_tag] && ruleMap[it.related_tag].name) || it.related_tag) + '</span>' +
-      '</div><strong>' + esc(it.title) + '</strong><p>' + esc(it.summary) + '</p>' +
-      (it.evidence ? '<details><summary>核对依据</summary>' + esc(it.evidence) + '</details>' : '') +
+      '</div><strong>' + esc(plain(it.title)) + '</strong><p>' + esc(plain(it.summary)) + '</p>' +
+      (it.evidence ? '<details><summary>核对依据</summary>' + esc(plain(it.evidence)) + '</details>' : '') +
       '</div>').join('');
     box.querySelectorAll('[data-avoid-tag]').forEach((el) => {
       el.addEventListener('click', () => jumpToTag(el.dataset.avoidTag));
@@ -369,7 +405,7 @@
           <div class="rc-head">
             <div>
               <h3 class="rc-title">${esc(r.name)}</h3>
-              <span class="rc-group">${r.group === 'pattern' ? '形态结构红线' : '风控执行红线'} · <code>${r.tag}</code></span>
+              <span class="rc-group">${r.group === 'pattern' ? '形态结构红线' : '风控执行红线'}</span>
             </div>
             <span class="status-badge ${r.status}">${STATUS_LABELS[r.status]}</span>
           </div>
@@ -380,7 +416,7 @@
             <div><span>连零复发</span><b>${r.zero_recurrence_streak} / 20</b></div>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${barColor}"></div></div>
-          <div class="rc-guard">封堵状态：<strong>${esc(r.guard_status)}</strong>（${esc(r.pr_ref)}）</div>
+          <div class="rc-guard">封堵状态：<strong>${esc(r.guard_status)}</strong>（${esc(plain(r.pr_ref))}）</div>
           <div class="rc-actions">
             <button class="btn-sm" data-jump-tag="${r.tag}">查看关联案例 (${r.count})</button>
             <button class="btn-sm ${isPinned ? 'checked' : ''}" data-pin-tag="${r.tag}">
@@ -421,18 +457,22 @@
     const all = ledgerData.cases;
     const cAll = all.length;
     const cGood = all.filter((c) => c.category === 'good_practice').length;
-    const cImp = all.filter((c) => c.category === 'good_imperfect').length;
+    const cNo = all.filter((c) => isNoEntry(c)).length;
+    const cImp = all.filter((c) => c.category === 'good_imperfect' && !isNoEntry(c)).length;
     const cFail = all.filter((c) => c.category === 'failure_lesson').length;
 
     document.getElementById('catPills').innerHTML = `
       <button class="pill ${state.cat === 'all' ? 'active' : ''}" data-cat="all">全部 (${cAll})</button>
       <button class="pill cat-good ${state.cat === 'good_practice' ? 'active' : ''}" data-cat="good_practice">01 成功经验 (${cGood})</button>
       <button class="pill cat-imp ${state.cat === 'good_imperfect' ? 'active' : ''}" data-cat="good_imperfect">02 成功未最大化 (${cImp})</button>
+      ${cNo ? `<button class="pill cat-no ${state.cat === 'no_entry' ? 'active' : ''}" data-cat="no_entry">未入场结束 (${cNo})</button>` : ''}
       <button class="pill cat-fail ${state.cat === 'failure_lesson' ? 'active' : ''}" data-cat="failure_lesson">03 失败教训 (${cFail})</button>
     `;
 
     const filtered = all.filter((c) => {
-      if (state.cat !== 'all' && c.category !== state.cat) return false;
+      if (state.cat === 'no_entry') { if (!isNoEntry(c)) return false; }
+      else if (state.cat === 'good_imperfect') { if (c.category !== 'good_imperfect' || isNoEntry(c)) return false; }
+      else if (state.cat !== 'all' && c.category !== state.cat) return false;
       if (state.ledger !== 'all' && c.ledger_type !== state.ledger) return false;
       if (state.tf !== 'all' && c.tf !== state.tf) return false;
       if (state.side !== 'all' && c.side !== state.side) return false;
@@ -477,30 +517,30 @@
     ).join('');
     return '<article class="case-card">' +
       (thumb ? '<div class="case-thumb-wrap" data-open-lb="' + c.case_id + '">' +
-        '<img class="case-thumb" src="' + thumb + '" alt="' + esc(c.title) + '" loading="lazy" />' +
+        '<img class="case-thumb" src="' + thumb + '" alt="' + esc(plain(c.title)) + '" loading="lazy" />' +
         (c.images.length > 1 ? '<span class="img-count-badge">共 ' + c.images.length + ' 张 · 点击全屏</span>' : '<span class="img-count-badge">点击全屏看图</span>') +
         '</div>' : '') +
       '<div class="case-body"><div class="case-badges">' +
-      '<span class="tag cat-' + c.category + '">' + CAT_LABELS[c.category] + '</span>' +
+      catBadgeHtml(c) +
       '<span class="tag ledger-' + c.ledger_type + '">' + LEDGER_LABELS[c.ledger_type] + '</span>' +
       '<span class="tag">' + esc(c.tf) + ' · ' + esc(c.side) + '</span>' +
       (c.r_multiple ? '<span class="tag">' + esc(c.r_multiple) + '</span>' : '') +
       (c.cluster_id ? '<span class="tag">同批簇</span>' : '') +
       (c.return_pct && c.return_pct !== '未记录' ? '<span class="tag">收益率 ' + esc(c.return_pct) + '</span>' : '') +
       '</div>' +
-      '<h3 class="case-title">[' + esc(c.case_id) + '] ' + esc(c.symbol) + ' · ' + esc(c.title) + '</h3>' +
+      '<h3 class="case-title">[' + esc(dispId(c.case_id)) + '] ' + esc(c.symbol) + ' · ' + esc(plain(c.title)) + '</h3>' +
       '<div class="case-meta-line"><span>📅 ' + esc(c.date) + ' (' + esc(c.iso_week) + ')</span></div>' +
       (errBadges ? '<div class="case-badges">' + errBadges + '</div>' : '') +
-      '<p class="case-summary">' + esc(c.summary) + '</p>' +
+      '<p class="case-summary">' + esc(plain(c.summary)) + '</p>' +
       '<details class="sva-box"><summary>📋 官方剧本 vs 实际路径（5 行对照）</summary>' +
       '<table class="sva-table">' +
-      '<tr><td>入场价</td><td>' + esc(sva.entry || '-') + '</td></tr>' +
-      '<tr><td>仓位/容亏</td><td>' + esc(sva.sizing || '-') + '</td></tr>' +
-      '<tr><td>止损/移损</td><td>' + esc(sva.sl_move || '-') + '</td></tr>' +
-      '<tr><td>50/30/20</td><td>' + esc(sva.tp_split || '-') + '</td></tr>' +
-      '<tr><td>撤单双清</td><td>' + esc(sva.cleanup || '-') + '</td></tr>' +
+      '<tr><td>入场价</td><td>' + esc(plain(sva.entry || '-')) + '</td></tr>' +
+      '<tr><td>仓位/容亏</td><td>' + esc(plain(sva.sizing || '-')) + '</td></tr>' +
+      '<tr><td>止损/移损</td><td>' + esc(plain(sva.sl_move || '-')) + '</td></tr>' +
+      '<tr><td>50/30/20</td><td>' + esc(plain(sva.tp_split || '-')) + '</td></tr>' +
+      '<tr><td>撤单双清</td><td>' + esc(plain(sva.cleanup || '-')) + '</td></tr>' +
       '</table></details>' +
-      '<div class="case-absorbed">✅ ' + esc(c.absorbed) + '</div>' +
+      '<div class="case-absorbed">✅ ' + esc(plain(c.absorbed)) + '</div>' +
       '</div></article>';
   }
 
@@ -508,7 +548,7 @@
     grid.querySelectorAll('[data-open-lb]').forEach((el) => {
       el.addEventListener('click', () => {
         const c = ledgerData.cases.find((x) => x.case_id === el.dataset.openLb);
-        if (c && c.images.length) openLightbox(c.images, '[' + c.case_id + '] ' + c.symbol + ' · ' + c.title, 0);
+        if (c && c.images.length) openLightbox(c.images, '[' + dispId(c.case_id) + '] ' + c.symbol + ' · ' + plain(c.title), 0);
       });
     });
     grid.querySelectorAll('[data-filter-tag]').forEach((el) => {
@@ -597,16 +637,18 @@
     const oosTarget = ledgerData.oos_target || 50;
     const oosPct = Math.min(100, Math.round((oosCases.length / oosTarget) * 100));
     const cGood = all.filter((c) => c.category === 'good_practice').length;
-    const cImp = all.filter((c) => c.category === 'good_imperfect').length;
+    const cNo = all.filter((c) => isNoEntry(c)).length;
+    const cImp = all.filter((c) => c.category === 'good_imperfect' && !isNoEntry(c)).length;
     const cFail = all.filter((c) => c.category === 'failure_lesson').length;
+    const oosEntered = oosCases.filter((c) => !isNoEntry(c)).length;
 
     document.getElementById('oosOverview').innerHTML = `
       <div class="oos-head">
         <div>
-          <h2 style="margin:0;font-size:16px">📈 可持续样本积累总览 & OOS 独立样本进度</h2>
-          <p class="muted-note" style="margin:4px 0 0">总计 ${all.length} 组案例（成功 ${cGood} · 未最大化 ${cImp} · 失败教训 ${cFail}）｜实盘副账与历史截图硬隔离，绝不污染官方 OOS 分母</p>
+          <h2 style="margin:0;font-size:16px">📈 样本积累总览 · 官方样本外进度</h2>
+          <p class="muted-note" style="margin:4px 0 0">总计 ${all.length} 组案例（成功 ${cGood} · 未最大化 ${cImp} · 未入场结束 ${cNo} · 失败教训 ${cFail}）｜实盘副账与历史截图硬隔离，绝不混入官方样本外统计</p>
         </div>
-        <div style="font-size:14px;font-weight:700;color:var(--accent)">官方主账 OOS：${oosCases.length} / ${oosTarget} 单（${oosPct}%）</div>
+        <div style="font-size:14px;font-weight:700;color:var(--accent)">官方主账（样本外）：${oosCases.length} / ${oosTarget} 单（${oosPct}%）· 其中实际走出交易路径 ${oosEntered} 单，未入场结束 ${oosCases.length - oosEntered} 单</div>
       </div>
       <div class="oos-bar-wrap">
         <div class="progress-track" style="height:10px"><div class="progress-fill" style="width:${oosPct}%;background:var(--accent)"></div></div>
@@ -614,6 +656,7 @@
       <div class="cat-ratio-bar" title="成功 / 未最大化 / 失败教训 占比">
         <div style="width:${(cGood/all.length)*100}%;background:var(--green)"></div>
         <div style="width:${(cImp/all.length)*100}%;background:var(--yellow)"></div>
+        <div style="width:${(cNo/all.length)*100}%;background:#94a3b8"></div>
         <div style="width:${(cFail/all.length)*100}%;background:var(--red)"></div>
       </div>
     `;
@@ -634,7 +677,8 @@
     document.getElementById('periodicList').innerHTML = keys.map((k) => {
       const items = groups[k];
       const g = items.filter((x) => x.category === 'good_practice').length;
-      const imp = items.filter((x) => x.category === 'good_imperfect').length;
+      const imp = items.filter((x) => x.category === 'good_imperfect' && !isNoEntry(x)).length;
+      const noEnt = items.filter((x) => isNoEntry(x)).length;
       const f = items.filter((x) => x.category === 'failure_lesson').length;
 
       const tagFreq = {};
@@ -654,6 +698,7 @@
             <div class="period-stats">
               <span class="tag cat-good_practice">成功 ${g}</span>
               <span class="tag cat-good_imperfect">未最大化 ${imp}</span>
+              ${noEnt ? `<span class="tag cat-noentry">未入场结束 ${noEnt}</span>` : ''}
               <span class="tag cat-failure_lesson">失败 ${f}</span>
               <button class="btn-sm" data-view-period="${k}">查看本${mode === 'weekly' ? '周' : '月'}案例</button>
             </div>
@@ -664,10 +709,10 @@
           </div>
           ${sum ? `
             <div class="period-grid">
-              <div class="period-block"><h4>🔴 最大教训</h4><p style="margin:0">${esc(sum.biggest_lesson)}</p></div>
-              <div class="period-block"><h4>🟢 最值钱经验</h4><p style="margin:0">${esc(sum.most_valuable_practice)}</p></div>
-              <div class="period-block"><h4>🛡️ 已落地硬门与规则</h4><ul>${(sum.guards_shipped || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-              <div class="period-block"><h4>🎯 下阶段盯防重点</h4><p style="margin:0">${esc(sum.next_focus)}</p></div>
+              <div class="period-block"><h4>🔴 最大教训</h4><p style="margin:0">${esc(plain(sum.biggest_lesson))}</p></div>
+              <div class="period-block"><h4>🟢 最值钱经验</h4><p style="margin:0">${esc(plain(sum.most_valuable_practice))}</p></div>
+              <div class="period-block"><h4>🛡️ 已落地硬门与规则</h4><ul>${(sum.guards_shipped || []).map((x) => `<li>${esc(plain(x))}</li>`).join('')}</ul></div>
+              <div class="period-block"><h4>🎯 下阶段盯防重点</h4><p style="margin:0">${esc(plain(sum.next_focus))}</p></div>
             </div>
           ` : '<p class="muted-note">该时段暂未写入人工复盘总结卡，上方数据由账本自动统计生成。</p>'}
         </article>
@@ -699,7 +744,7 @@
         <label class="chk-item ${done ? 'done' : ''}">
           <input type="checkbox" data-chk-tag="${tag}" ${done ? 'checked' : ''} />
           <div>
-            <strong>[${esc(r.name)}]</strong> ${esc(r.checklist_prompt)}
+            <strong>[${esc(r.name)}]</strong> ${esc(plain(r.checklist_prompt))}
           </div>
         </label>
       `;
@@ -781,6 +826,28 @@
     return { mode: 3, units, a, b, c };
   }
 
+  const LEV_CAP = 125;
+
+  function calcInputProblem() {
+    const side = document.getElementById('cSide').value;
+    const isShort = side === 'short';
+    const raw = (id) => document.getElementById(id).value.trim();
+    const num = (id) => { const v = parseFloat(raw(id)); return isFinite(v) ? v : null; };
+    const entry = num('cEntry'), stop = num('cStop'), risk = num('cRisk');
+    const exTxt = document.getElementById('cPriceEx').value === 'okx' ? '欧易' : '币安';
+    const probs = [];
+    if (raw('cEntry') === '') probs.push('请填写入场价（按' + exTxt + '报价）');
+    else if (!(entry > 0)) probs.push('入场价必须大于 0');
+    if (raw('cStop') === '') probs.push('请填写官方止损价');
+    else if (!(stop > 0)) probs.push('止损价必须大于 0');
+    if (raw('cRisk') !== '' && !(risk > 0)) probs.push('单笔最大可亏必须大于 0');
+    if (entry > 0 && stop > 0) {
+      if (isShort && stop <= entry) probs.push('做空时止损价必须高于入场价（现在止损 ' + fmtPrice(stop) + ' ≤ 入场 ' + fmtPrice(entry) + '），请检查方向或是否填反');
+      if (!isShort && stop >= entry) probs.push('做多时止损价必须低于入场价（现在止损 ' + fmtPrice(stop) + ' ≥ 入场 ' + fmtPrice(entry) + '），请检查方向或是否填反');
+    }
+    return probs;
+  }
+
   function computeCalc() {
     const side = document.getElementById('cSide').value;
     const risk = parseFloat(document.getElementById('cRisk').value) || 0;
@@ -806,13 +873,15 @@
     const slPct = slDist / entry;
     const effSlPct = slPct + feePct;
     const notional = risk / effSlPct;
-    const maxSafeLev = Math.max(1, Math.floor(1 / (slPct * 1.25)));
+    // 1.25× 缓冲最高安全整数杠杆；最低 1x，且不超过常见交易所上限 125x
+    const rawSafeLev = Math.max(1, Math.floor(1 / (slPct * 1.25)));
+    const maxSafeLev = Math.min(LEV_CAP, rawSafeLev);
     const dir = side === 'short' ? -1 : 1;
 
     const warn = [];
     let tp1 = entry + dir * slDist * 1.272;
     let tp2 = entry + dir * slDist * 1.618;
-    const tp3 = entry + dir * slDist * 2.0;
+    let tp3 = entry + dir * slDist * 2.0;
     if (inTp1 > 0) {
       const v = inTp1 * toBn;
       if ((side === 'short' && v < entry) || (side === 'long' && v > entry)) tp1 = v;
@@ -822,6 +891,18 @@
       const v = inTp2 * toBn;
       if ((side === 'short' && v < entry) || (side === 'long' && v > entry)) tp2 = v;
       else warn.push('目标 TP2 不在盈利方向，已改用 1.618 自动值');
+    }
+    // TP2（30%）必须比 TP1（50%）更远；自定义 TP1 比自动 TP2 更远时，TP2 顺延到 TP1 之外
+    if ((side === 'short' && tp2 >= tp1) || (side === 'long' && tp2 <= tp1)) {
+      tp2 = tp1 + dir * slDist * (1.618 - 1.272);
+      warn.push('TP1 已比默认 TP2 更远，TP2 已顺延到 TP1 之外（TP1 再延伸 0.346 倍止损距）');
+    }
+    if ((side === 'short' && tp3 >= tp2) || (side === 'long' && tp3 <= tp2)) {
+      tp3 = tp2 + dir * slDist * (2.0 - 1.618);
+    }
+    // 做空目标价不可能 ≤ 0
+    if (side === 'short' && (tp1 <= 0 || tp2 <= 0 || tp3 <= 0)) {
+      warn.push('止损距离过大，按比例推算的止盈价 ≤ 0，请核对入场价与止损价');
     }
     // 含费保本：空 entry×(1−费率)，多 entry×(1+费率)；默认费率 0.15%
     const bePrice = entry * (1 + dir * feePct);
@@ -843,6 +924,8 @@
     const bnSplit = splitThree(bnQty, spec.bnStep);
     const okxSplit = splitThree(okxQty, spec.lotSz);
     const bnNotionalReal = bnQty * entry;
+    if (rawSafeLev > LEV_CAP) warn.push('按 1.25× 缓冲算出 ' + rawSafeLev + 'x，已按常见上限 ' + LEV_CAP + 'x 封顶；实际请以交易所该合约的最高杠杆为准');
+    else if (maxSafeLev > 50) warn.push('算出的安全杠杆较高，部分山寨合约最高只开放 20x–50x，请以交易所该合约上限为准');
     if (spec.bnMinNotional > 0 && bnQty > 0 && bnNotionalReal < spec.bnMinNotional) {
       warn.push('币安数量低于最小名义额 ' + spec.bnMinNotional + ' USDT，建议跳过或调整');
     }
@@ -864,7 +947,9 @@
     const out = document.getElementById('calcOutput');
     const r = computeCalc();
     if (!r) {
-      out.innerHTML = '<div class="muted-note" style="color:var(--red)">请输入有效价格（做空时止损须高于入场，做多时止损须低于入场）。</div>';
+      const probs = calcInputProblem();
+      out.innerHTML = '<div class="eval-error">⚠️ 暂时算不出结果：<ul>' +
+        (probs.length ? probs : ['请检查输入']).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
       return;
     }
     const m = r.mult;
@@ -885,7 +970,7 @@
       '</div>' +
       '<div class="ex-table-wrap"><table class="ex-table"><thead><tr><th>执行节点</th><th>币安 ' + esc(s.bnSym) + '（' + bnUnit + '）</th><th>欧易 ' + esc(s.okxSym) + '（单币计价）</th><th>操作说明</th></tr></thead><tbody>' +
       '<tr><td>入场参考</td><td>' + px(r.entry) + '</td><td>' + po(r.entry) + '</td><td>贴颈挂单 / 0.50–0.618 分批</td></tr>' +
-      '<tr><td class="c-red">官方止损</td><td class="c-red">' + px(r.stop) + '</td><td class="c-red">' + po(r.stop) + '</td><td>强平内侧原生 STOP_MARKET</td></tr>' +
+      '<tr><td class="c-red">官方止损</td><td class="c-red">' + px(r.stop) + '</td><td class="c-red">' + po(r.stop) + '</td><td>强平价内侧的原生市价止损单</td></tr>' +
       '<tr><td class="c-green">TP1 (50%)</td><td>' + px(r.tp1) + '</td><td>' + po(r.tp1) + '</td><td>成交后无空窗推含费保本</td></tr>' +
       '<tr><td class="c-green">TP2 (30%)</td><td>' + px(r.tp2) + '</td><td>' + po(r.tp2) + '</td><td>成交后无空窗推至 TP1 锁正盈</td></tr>' +
       '<tr><td class="c-accent">TP3 (20%) · 2.0H</td><td>' + px(r.tp3) + '</td><td>' + po(r.tp3) + '</td><td>固定上限 + 小周期结构移动止损双轨</td></tr>' +
@@ -1099,7 +1184,9 @@
       half = true;
     }
     const verdict = skip ? 'skip' : (half ? 'half_size' : 'pass');
-    if (verdict === 'pass') reasons.push('无红/黄灯踩雷，盈亏比 ' + rr.toFixed(2) + ' ≥ 1.0');
+    if (verdict === 'pass') {
+      reasons.push((hits.length ? '未触发减半或放弃条件' : '无红/黄灯踩雷') + '，盈亏比 ' + rr.toFixed(2) + ' ≥ 1.0');
+    }
     return { verdict, rr, matched_rules: matched, reasons, hits, similar_case_ids: v22Similar(sig, matched, 3) };
   }
 
@@ -1109,12 +1196,12 @@
     const thumb = c.images && c.images.length ? './' + c.images[0] : '';
     const lesson = c.absorbed || c.summary || '';
     return '<button type="button" class="sim-card" data-open-case="' + esc(c.case_id) + '" title="点击查看案例详情">' +
-      (thumb ? '<img src="' + thumb + '" alt="' + esc(c.title) + '" loading="lazy" />' : '<div class="sim-noimg">无图</div>') +
+      (thumb ? '<img src="' + thumb + '" alt="' + esc(plain(c.title)) + '" loading="lazy" />' : '<div class="sim-noimg">无图</div>') +
       '<div class="sim-body">' +
-      '<div class="case-badges"><span class="tag cat-' + c.category + '">' + CAT_LABELS[c.category] + '</span>' +
+      '<div class="case-badges">' + catBadgeHtml(c) +
       (c.r_multiple ? '<span class="tag">' + esc(c.r_multiple) + '</span>' : '') + '</div>' +
-      '<div class="sim-title">[' + esc(c.case_id) + '] ' + esc(c.symbol) + ' · ' + esc(c.tf) + '</div>' +
-      '<div class="sim-lesson">' + esc(lesson.length > 70 ? lesson.slice(0, 70) + '…' : lesson) + '</div>' +
+      '<div class="sim-title">[' + esc(dispId(c.case_id)) + '] ' + esc(c.symbol) + ' · ' + esc(c.tf) + '</div>' +
+      '<div class="sim-lesson">' + esc(plain(lesson.length > 70 ? lesson.slice(0, 70) + '…' : lesson)) + '</div>' +
       '</div></button>';
   }
 
@@ -1137,14 +1224,17 @@
 
   const v22FillStore = {};
 
+  function v22BaseOf(symbol) {
+    let x = String(symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    x = x.replace(/SWAP$/, '').replace(/USDT$/, '');
+    return x.replace(/^1000/, '');
+  }
+
   function v22MatchPreset(symbol, exchange) {
-    const s = String(symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!s) return 'custom';
+    const base = v22BaseOf(symbol);
+    if (!base) return 'custom';
     for (const p of SPEC_PRESETS) {
-      const bn = p.bn.toUpperCase();
-      const okx = p.okx.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      const base = bn.replace(/^1000/, '').replace(/USDT$/, '');
-      if (s === bn || s === okx || s.startsWith(base)) return p.id;
+      if (base === v22BaseOf(p.bn) || base === v22BaseOf(p.okx)) return p.id;
     }
     return 'custom';
   }
@@ -1152,6 +1242,10 @@
   function v22FillCalc(key) {
     let f = v22FillStore[key];
     if (!f) return;
+    if (!(f.entry_price > 0) || !(f.stop_loss > 0)) {
+      window.alert('请先填好入场价和止损价，再带入抄单器。');
+      return;
+    }
     if (key === 'trial') f = Object.assign({}, f, { symbol: document.getElementById('tSymbol').value.trim() });
     const preset = v22MatchPreset(f.symbol, f.exchange);
     document.getElementById('cPreset').value = preset;
@@ -1164,6 +1258,12 @@
     document.getElementById('cTp2').value = '';
     renderCalc();
     switchTab('calc');
+    const outEl = document.getElementById('calcOutput');
+    if (outEl) {
+      outEl.classList.remove('calc-flash');
+      void outEl.offsetWidth;
+      outEl.classList.add('calc-flash');
+    }
     const card = document.querySelector('#tab-calc .calc-card');
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -1204,17 +1304,35 @@
       '</article>';
   }
 
+  let trialUserToggled = false;
+
   function renderActiveSignals() {
     const list = document.getElementById('activeSignalsList');
     const meta = document.getElementById('activeSignalsMeta');
     const sigs = (activeSignalsData && Array.isArray(activeSignalsData.signals)) ? activeSignalsData.signals : [];
     const trial = document.getElementById('trialBox');
+    const intro = document.getElementById('liveEvalIntro');
     if (!sigs.length) {
-      list.innerHTML = '<div class="active-empty">当前暂无待评估的活跃过门机会（新信号触发时自动上墙）。可展开下方「开仓前即时试算评估器」手动评估任意一笔。</div>';
-      meta.textContent = '活跃 0 条' + (activeSignalsData && activeSignalsData.updated_at_bj ? ' · 更新 ' + String(activeSignalsData.updated_at_bj).replace('T', ' ').replace('+08:00', '') : '');
-      trial.open = true;
+      // 无活跃机会：收成一条极简横幅，试算器默认折叠，首屏直接看到红灯必检与雷达
+      list.innerHTML = '<div class="active-empty active-empty-compact"><span>当前暂无待评估新机会</span>' +
+        '<button type="button" class="btn-sm btn-primary" id="btnOpenTrial">+ 手动评估一笔新机会</button></div>';
+      meta.textContent = '';
+      if (intro) intro.classList.add('hidden');
+      if (!trialUserToggled) trial.open = false;
+      const btn = document.getElementById('btnOpenTrial');
+      if (btn) btn.addEventListener('click', () => {
+        trialUserToggled = true;
+        trial.open = !trial.open;
+        btn.textContent = trial.open ? '收起手动评估' : '+ 手动评估一笔新机会';
+        if (trial.open) {
+          trial.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const first = document.getElementById('tSymbol');
+          if (first && window.innerWidth > 768) first.focus({ preventScroll: true });
+        }
+      });
       return;
     }
+    if (intro) intro.classList.remove('hidden');
     meta.textContent = '活跃 ' + sigs.length + ' 条';
     trial.open = false;
     list.innerHTML = sigs.map(v22SignalCardHtml).join('');
@@ -1242,10 +1360,35 @@
       defect_flags: flags,
     };
     const rrEl = document.getElementById('tRr');
+    const box = document.getElementById('trialResult');
+    const isShort = sig.direction === 'short';
+    const dirTxt = isShort ? '做空' : '做多';
+    const probs = [];
+    const rawOf = (id) => document.getElementById(id).value.trim();
+    [['tEntry', '入场价', sig.entry_price], ['tStop', '止损价', sig.stop_loss], ['tTp1', 'TP1', sig.tp1]].forEach(([id, name, v]) => {
+      if (rawOf(id) !== '' && !(v > 0)) probs.push(name + '必须大于 0');
+    });
+    if (rawOf('tRemain') !== '' && sig.remaining_to_fib10_pct < 0) probs.push('距 fib 1.0 剩余空间不能是负数');
+    if (sig.entry_price > 0 && sig.stop_loss > 0) {
+      if (isShort && sig.stop_loss <= sig.entry_price) probs.push('做空时止损价必须高于入场价（现在止损 ' + fmtPrice(sig.stop_loss) + ' ≤ 入场 ' + fmtPrice(sig.entry_price) + '），请检查是否填反');
+      if (!isShort && sig.stop_loss >= sig.entry_price) probs.push('做多时止损价必须低于入场价（现在止损 ' + fmtPrice(sig.stop_loss) + ' ≥ 入场 ' + fmtPrice(sig.entry_price) + '），请检查是否填反');
+    }
+    if (sig.entry_price > 0 && sig.tp1 > 0) {
+      if (isShort && sig.tp1 >= sig.entry_price) probs.push('做空时 TP1 必须低于入场价（现在 TP1 ' + fmtPrice(sig.tp1) + ' ≥ 入场 ' + fmtPrice(sig.entry_price) + '）');
+      if (!isShort && sig.tp1 <= sig.entry_price) probs.push('做多时 TP1 必须高于入场价（现在 TP1 ' + fmtPrice(sig.tp1) + ' ≤ 入场 ' + fmtPrice(sig.entry_price) + '）');
+    }
+    if (probs.length) {
+      rrEl.value = '价格有误';
+      delete box.dataset.verdict;
+      delete v22FillStore.trial;
+      box.innerHTML = '<div class="eval-error">⚠️ ' + dirTxt + '价格填写有误，请先改正：<ul>' +
+        probs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+        '<div class="muted-note" style="margin:4px 0 0">' + (isShort ? '做空应满足：止损价 ＞ 入场价 ＞ TP1' : '做多应满足：TP1 ＞ 入场价 ＞ 止损价') + '</div></div>';
+      return;
+    }
     const rr = v22CalcRr(sig.direction, sig.entry_price, sig.stop_loss, sig.tp1);
     const anyPx = sig.entry_price || sig.stop_loss || sig.tp1;
-    rrEl.value = rr !== null ? rr.toFixed(2) : (anyPx && sig.entry_price && sig.stop_loss && sig.tp1 ? '方向不符' : '');
-    const box = document.getElementById('trialResult');
+    rrEl.value = rr !== null ? rr.toFixed(2) : '';
     if (!anyPx && !flags.length && sig.market_regime === 'neutral' && sig.cluster_count < 2 && sig.remaining_to_fib10_pct === null) {
       box.innerHTML = '<div class="active-empty">填入入场价、止损价、TP1，或勾选结构风险，即实时给出历史教训碰撞结果。</div>';
       return;
@@ -1264,6 +1407,10 @@
       el.addEventListener('change', renderTrial);
     });
     document.querySelectorAll('#tFlags input').forEach((el) => el.addEventListener('change', renderTrial));
+    document.getElementById('trialBox').addEventListener('toggle', (e) => {
+      if (e.isTrusted) trialUserToggled = true;
+    });
+    document.getElementById('trialBox').querySelector('summary').addEventListener('click', () => { trialUserToggled = true; });
     document.getElementById('tSymbolList').innerHTML = SPEC_PRESETS.map((p) => '<option value="' + esc(p.bn) + '"></option>').join('');
     document.getElementById('caseModalClose').addEventListener('click', closeCaseModal);
     document.getElementById('caseModal').addEventListener('click', (e) => {

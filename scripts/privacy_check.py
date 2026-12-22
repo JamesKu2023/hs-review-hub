@@ -77,10 +77,24 @@ def _walk_strings(obj, path=""):
         yield ("__num__", obj, path)
 
 
+KEY64_RULE = "疑似币安 API 密钥(64位)"
+# hs-scanner 自动入库写入的事件指纹形如 evt-<64位十六进制>，是去重用的公开哈希，不是密钥。
+EVENT_ID_RE = re.compile(r"evt-[0-9a-f]{64}")
+
+
+def _is_event_fingerprint(text, m, name):
+    if name != KEY64_RULE:
+        return False
+    start = m.start()
+    return start >= 4 and text[start - 4:start] == "evt-" and bool(re.fullmatch(r"[0-9a-f]{64}", m.group(0)))
+
+
 def scan_text(text, where, findings):
     for lineno, line in enumerate(text.splitlines(), start=1):
         for name, pat in RULES:
             for m in pat.finditer(line):
+                if _is_event_fingerprint(line, m, name):
+                    continue
                 findings.append({"file": where, "line": lineno, "rule": name, "match": m.group(0)[:80]})
 
 
@@ -91,7 +105,7 @@ def scan_json(obj, where, findings):
                 findings.append({"file": where, "line": path, "rule": "禁止的隐私字段名", "match": val})
         elif kind == "__str__":
             for name, pat in RULES:
-                m = pat.search(val)
+                m = next((x for x in pat.finditer(val) if not _is_event_fingerprint(val, x, name)), None)
                 if m:
                     findings.append({"file": where, "line": path, "rule": name, "match": m.group(0)[:80]})
 

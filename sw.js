@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hs-review-hub-v2-2';
+const CACHE_NAME = 'hs-review-hub-v2-3';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
