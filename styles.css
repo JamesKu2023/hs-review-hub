@@ -278,3 +278,70 @@ html, body {
   .cases-grid, .radar-grid { grid-template-columns: 1fr; }
   .tab-btn { flex: 1; text-align: center; padding: 8px 6px; font-size: 12px; }
 }
+
+/* ===== v2.1 ===== */
+.badge-v21 { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+.hidden { display: none !important; }
+.redcheck-card { border-left: 4px solid var(--red); }
+.redcheck-card.all-pass { border-left-color: var(--green); }
+.redcheck-pass {
+  margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-weight: 700; font-size: 14px;
+  background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4);
+}
+.chk-item .chk-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.chk-item .chk-meta .st-red { color: #fca5a5; }
+.chk-item .chk-meta .st-yellow { color: #fcd34d; }
+.recur7d { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; }
+.recur7d .case-badges { margin-top: 6px; }
+.avoid-card { border-left: 4px solid var(--accent); }
+.avoid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.avoid-list { display: flex; flex-direction: column; gap: 8px; }
+.avoid-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13px; }
+.avoid-item .avoid-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.avoid-item p { margin: 4px 0 0; color: #dbeafe; }
+.avoid-item details { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.avoid-item summary { cursor: pointer; }
+.tag.vf-verified_avoided { background: var(--green-bg); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+.tag.vf-not_avoided { background: var(--red-bg); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+.tag.vf-rule_adopted_only, .tag.vf-unverified { background: var(--yellow-bg); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+
+.defect-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+.chip {
+  background: var(--surface); color: #fda4af; border: 1px solid rgba(239,68,68,0.3);
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.chip.active { background: var(--red); color: #fff; border-color: var(--red); }
+.chip.st-yellow { color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+.chip.st-yellow.active { background: var(--yellow); color: #451a03; }
+.chip.st-green { color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+.chip.st-green.active { background: var(--green); color: #022c22; }
+.toggle-inline {
+  display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; cursor: pointer;
+}
+.toggle-inline input { accent-color: var(--accent); }
+.cluster-card {
+  grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--border-hi);
+  border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px;
+}
+.cluster-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.cluster-head h3 { margin: 0; font-size: 14px; }
+.cluster-thumbs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.cluster-thumbs img { width: 84px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); cursor: zoom-in; }
+.cluster-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 12px; }
+
+.spec-box { margin: -4px 0 12px; font-size: 12px; }
+.spec-box summary { cursor: pointer; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.spec-form { grid-template-columns: repeat(3, 1fr); margin-bottom: 6px; }
+@media (max-width: 640px) { .spec-form { grid-template-columns: repeat(2, 1fr); } }
+.unit-banner {
+  margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  background: var(--yellow-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4);
+}
+.split-table td, .split-table th { font-size: 12px; }
+.calc-warn { color: #fcd34d; font-size: 12px; margin: 6px 0 0; }
+.ex-table-wrap { overflow-x: auto; }
+
+.redcheck-card .card-head { flex-wrap: wrap; }
+.redcheck-card .card-head h2 { flex: 1 1 auto; }
+#redCheckProgress, .toggle-inline { white-space: nowrap; }

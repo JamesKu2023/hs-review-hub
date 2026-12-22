@@ -18,7 +18,7 @@
       <div class="brand">
         <img src="./assets/icon-192.png" alt="Logo" class="brand-logo" />
         <div>
-          <h1>头肩交易思想库 <span class="badge-live">PWA</span></h1>
+          <h1>头肩交易思想库 <span class="badge-live">PWA</span> <span class="badge-live badge-v21">v2.1</span></h1>
           <p class="subtitle" id="headerMeta">加载中...</p>
         </div>
       </div>
@@ -34,6 +34,25 @@
   <main class="container">
     <!-- TAB 1: 重复犯错雷达 -->
     <section id="tab-radar" class="tab-panel active">
+      <!-- v2.1：开仓前 30 秒红灯必检清单 + 7 天复发 + 避坑正向统计 -->
+      <div class="card redcheck-card" id="redCheckCard" data-module="v2.1-red-checklist">
+        <div class="card-head">
+          <h2>🚦 开仓前 30 秒红灯必检清单</h2>
+          <div class="head-actions">
+            <span class="muted-note" id="redCheckProgress" style="margin:0"></span>
+            <button id="btnResetRedCheck" class="btn-sm btn-ghost">重置新一笔检查</button>
+          </div>
+        </div>
+        <p class="muted-note">自动列出当前红灯项与近 7 天复发 ≥2 次的错因；开仓前逐条勾选，勾选状态保存在本机。</p>
+        <div id="redCheckList" class="checklist-items"></div>
+        <div id="redCheckPass" class="redcheck-pass hidden">✅ 本次红灯必检已通过</div>
+        <div id="recur7d" class="recur7d"></div>
+      </div>
+      <div class="card avoid-card" id="avoidCard" data-module="v2.1-avoided-traps">
+        <div class="card-head"><h2>🛡️ 避坑正向统计 · 复发 vs 成功避坑</h2></div>
+        <div id="avoidStats" class="avoid-stats"></div>
+        <div id="avoidList" class="avoid-list"></div>
+      </div>
       <div class="kpi-grid" id="radarKpis"></div>
       <div class="toolbar">
         <div class="pill-group" id="radarGroupFilter">
@@ -75,9 +94,13 @@
         <select id="filterTag" aria-label="错误标签">
           <option value="all">全部错误标签</option>
         </select>
+        <label class="toggle-inline" title="同日同向且带同批簇标记，或同日同向 ≥3 笔，折叠为一组">
+          <input type="checkbox" id="toggleClusterFold" /> 同批簇折叠
+        </label>
         <input id="filterSearch" type="search" placeholder="搜币种 / 标题 / 摘要..." />
         <button id="btnResetFilters" class="btn-ghost">重置</button>
       </div>
+      <div class="defect-chips" id="defectChips" data-module="v2.1-defect-filter" aria-label="形态缺陷/错因一键筛选"></div>
       <div class="result-meta" id="casesMeta"></div>
       <div class="cases-grid" id="casesGrid"></div>
     </section>
@@ -112,10 +135,21 @@
 
         <div class="card calc-card">
           <div class="card-head">
-            <h2>🧮 跨所零心算抄单器</h2>
-            <button id="btnCopyPlan" class="btn-sm btn-primary">复制抄单摘要</button>
+            <h2>🧮 跨所零心算抄单器 <span class="badge-live badge-v21">v2.1</span></h2>
+            <button id="btnCopyPlan" class="btn-sm btn-primary">一键复制执行摘要</button>
           </div>
-          <div class="calc-form">
+          <div class="calc-form" data-module="v2.1-calc">
+            <label>
+              <span>合约规格预设</span>
+              <select id="cPreset"></select>
+            </label>
+            <label>
+              <span>输入价格所属交易所</span>
+              <select id="cPriceEx">
+                <option value="binance">币安（按币安合约报价）</option>
+                <option value="okx">欧易（按欧易合约报价）</option>
+              </select>
+            </label>
             <label>
               <span>交易方向</span>
               <select id="cSide">
@@ -147,7 +181,27 @@
                 <option value="10000">10000×（万倍计价对照）</option>
               </select>
             </label>
+            <label>
+              <span>目标 TP1（可选，留空按 1.272）</span>
+              <input id="cTp1" type="number" step="any" placeholder="自动" />
+            </label>
+            <label>
+              <span>目标 TP2（可选，留空按 1.618）</span>
+              <input id="cTp2" type="number" step="any" placeholder="自动" />
+            </label>
           </div>
+          <details class="spec-box" id="specBox">
+            <summary>⚙️ 合约规格（可手动修改任意币种）</summary>
+            <div class="calc-form spec-form">
+              <label><span>币安合约名</span><input id="sBnSym" type="text" /></label>
+              <label><span>币安数量步长 qtyStep</span><input id="sBnStep" type="number" step="any" min="0" /></label>
+              <label><span>币安最小名义额 (USDT)</span><input id="sBnMinNotional" type="number" step="any" min="0" /></label>
+              <label><span>欧易合约名</span><input id="sOkxSym" type="text" /></label>
+              <label><span>欧易面值 ctVal（币/张）</span><input id="sOkxCtVal" type="number" step="any" min="0" /></label>
+              <label><span>欧易下单步长 lotSz（张）</span><input id="sOkxLot" type="number" step="any" min="0" /></label>
+            </div>
+            <p class="muted-note" id="specNote">规格取自 2026-12-22 币安 exchangeInfo 与欧易 instruments 公开数据；交易所调整后请手动核对。</p>
+          </details>
           <div id="calcOutput" class="calc-output"></div>
         </div>
       </div>

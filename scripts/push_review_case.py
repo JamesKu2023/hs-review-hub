@@ -30,9 +30,24 @@ def sanitize_text(s: str) -> str:
     return s
 
 
+def _is_same_file(a: str, b: str) -> bool:
+    """True when two paths resolve to the same file on disk (incl. symlinks / hardlinks)."""
+    try:
+        if os.path.exists(a) and os.path.exists(b):
+            return os.path.samefile(a, b)
+    except OSError:
+        pass
+    return os.path.realpath(a) == os.path.realpath(b)
+
+
 def process_image(src_path: str, dest_name: str, crop_top: int = 0) -> str:
     os.makedirs(CHARTS_DIR, exist_ok=True)
     out_path = os.path.join(CHARTS_DIR, dest_name)
+    # v2.1 fix: when the source already IS the destination chart (same path), never
+    # re-open/re-save it (Pillow/shutil would truncate or raise SameFileError and
+    # could wipe the image). Keep it untouched and just reference it.
+    if _is_same_file(src_path, out_path):
+        return f"assets/charts/{dest_name}"
     try:
         from PIL import Image
         im = Image.open(src_path).convert("RGB")

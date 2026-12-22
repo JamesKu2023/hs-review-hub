@@ -19,6 +19,7 @@
   let rulesData = null;
   let periodicData = null;
   let ruleMap = {};
+  let avoidedData = null;
 
   const state = {
     tab: 'radar',
@@ -33,6 +34,9 @@
     periodicMode: 'weekly',
     pinnedTags: JSON.parse(localStorage.getItem('hs_pinned_tags') || 'null'),
     checkedTags: JSON.parse(localStorage.getItem('hs_checked_tags') || '{}'),
+    redChecks: JSON.parse(localStorage.getItem('hs_redcheck_v21') || '{}'),
+    foldClusters: localStorage.getItem('hs_fold_clusters_v21') === '1',
+    expandedClusters: {},
     lbImages: [],
     lbTitle: '',
     lbIndex: 0,
@@ -60,14 +64,22 @@
   }
 
   async function init() {
-    const [lRes, rRes, pRes] = await Promise.all([
+    const [lRes, rRes, pRes, aRes] = await Promise.all([
       fetch('./data/review_ledger.json'),
       fetch('./data/lesson_rules.json'),
       fetch('./data/periodic_summaries.json'),
+      fetch('./data/avoided_traps.json').catch(() => null),
     ]);
     ledgerData = await lRes.json();
     rulesData = await rRes.json();
     periodicData = await pRes.json();
+    try {
+      avoidedData = aRes && aRes.ok ? await aRes.json() : { items: [] };
+    } catch (_) {
+      avoidedData = { items: [] };
+    }
+    document.getElementById('toggleClusterFold').checked = state.foldClusters;
+    initCalcPresets();
 
     ruleMap = {};
     for (const r of rulesData.rules) ruleMap[r.tag] = r;
@@ -131,6 +143,17 @@
       });
     });
 
+    document.getElementById('toggleClusterFold').addEventListener('change', (e) => {
+      state.foldClusters = e.target.checked;
+      localStorage.setItem('hs_fold_clusters_v21', state.foldClusters ? '1' : '0');
+      renderCases();
+    });
+    document.getElementById('btnResetRedCheck').addEventListener('click', () => {
+      state.redChecks = {};
+      localStorage.setItem('hs_redcheck_v21', '{}');
+      renderRedChecklist();
+    });
+
     document.getElementById('filterSearch').addEventListener('input', (e) => {
       state.search = e.target.value.trim().toLowerCase();
       renderCases();
@@ -156,8 +179,18 @@
     });
 
     // Calculator inputs
-    ['cSide', 'cRisk', 'cEntry', 'cStop', 'cFee', 'cMult'].forEach((id) => {
+    ['cSide', 'cRisk', 'cEntry', 'cStop', 'cFee', 'cMult', 'cTp1', 'cTp2', 'cPriceEx',
+     'sBnStep', 'sBnMinNotional', 'sOkxCtVal', 'sOkxLot', 'sBnSym', 'sOkxSym'].forEach((id) => {
       document.getElementById(id).addEventListener('input', renderCalc);
+    });
+    document.getElementById('cPreset').addEventListener('change', (e) => {
+      applyPreset(e.target.value);
+      renderCalc();
+    });
+    document.getElementById('cPriceEx').addEventListener('change', () => {
+      // 切换报价交易所时清空价格，避免把币安 1000× 报价误当欧易单币价
+      ['cEntry', 'cStop', 'cTp1', 'cTp2'].forEach((id) => { document.getElementById(id).value = ''; });
+      renderCalc();
     });
 
     document.getElementById('btnCheckAll').addEventListener('click', () => {
@@ -188,11 +221,117 @@
   }
 
   function renderAll() {
+    renderRedChecklist();
+    renderAvoided();
     renderRadar();
     renderCases();
     renderPeriodic();
     renderChecklist();
     renderCalc();
+  }
+
+
+  /* ===== v2.1: 开仓前 30 秒红灯必检清单 + 7 天复发 ===== */
+  function redCheckRules() {
+    return rulesData.rules.filter((r) => r.status === 'red' || (r.hits_7d || 0) >= 2);
+  }
+
+  function renderRedChecklist() {
+    const list = redCheckRules();
+    const box = document.getElementById('redCheckList');
+    const card = document.getElementById('redCheckCard');
+    const done = list.filter((r) => state.redChecks[r.tag]).length;
+    document.getElementById('redCheckProgress').textContent = list.length ? '已勾 ' + done + ' / ' + list.length : '';
+    if (!list.length) {
+      box.innerHTML = '<div class="muted-note">当前无红灯项，也无近 7 天复发 ≥2 次的错因。</div>';
+    } else {
+      box.innerHTML = list.map((r) => {
+        const ck = !!state.redChecks[r.tag];
+        const why = [r.status === 'red' ? '红灯' : '', (r.hits_7d || 0) >= 2 ? '近7天复发 ' + r.hits_7d + ' 次' : '']
+          .filter(Boolean).join(' · ');
+        return '<label class="chk-item ' + (ck ? 'done' : '') + '">' +
+          '<input type="checkbox" data-redchk="' + r.tag + '" ' + (ck ? 'checked' : '') + ' />' +
+          '<div><strong>[' + esc(r.name) + ']</strong> ' + esc(r.checklist_prompt) +
+          '<span class="chk-meta"><span class="st-' + r.status + '">' + esc(why) + '</span> · 累计 ' + r.count +
+          ' 次 · 最近 ' + esc(r.last_seen || '无') + '</span></div></label>';
+      }).join('');
+    }
+    const allPass = list.length > 0 && done === list.length;
+    document.getElementById('redCheckPass').classList.toggle('hidden', !allPass);
+    card.classList.toggle('all-pass', allPass);
+    box.querySelectorAll('[data-redchk]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        state.redChecks[inp.dataset.redchk] = inp.checked;
+        localStorage.setItem('hs_redcheck_v21', JSON.stringify(state.redChecks));
+        renderRedChecklist();
+      });
+    });
+
+    const rec = rulesData.rules.filter((r) => (r.hits_7d || 0) >= 1).sort((a, b) => b.hits_7d - a.hits_7d);
+    const total7 = rec.reduce((s, r) => s + r.hits_7d, 0);
+    document.getElementById('recur7d').innerHTML =
+      '<div><strong>📅 近 7 天复发提示：</strong>' + (rec.length ? rec.length + ' 项错因共复发 ' + total7 + ' 次' : '近 7 天无错因复发') +
+      (rec.some((r) => r.hits_7d >= 2) ? '；<span class="c-red">复发 ≥2 次的项已自动列入上方必检</span>' : '') + '</div>' +
+      '<div class="case-badges">' + rec.map((r) =>
+        '<span class="tag err-tag" data-recur-tag="' + r.tag + '">' + (r.hits_7d >= 2 ? '🔴' : '🟠') + ' ' + esc(r.name) + ' ×' + r.hits_7d + '</span>').join('') + '</div>';
+    document.querySelectorAll('#recur7d [data-recur-tag]').forEach((el) => {
+      el.addEventListener('click', () => jumpToTag(el.dataset.recurTag));
+    });
+  }
+
+  function jumpToTag(tag) {
+    state.tag = tag;
+    state.cat = 'all';
+    state.periodFilter = null;
+    document.getElementById('filterTag').value = tag;
+    switchTab('cases');
+    renderCases();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ===== v2.1: 避坑正向统计 ===== */
+  const VF_LABELS = {
+    verified_avoided: '✅ 核实成功避坑',
+    not_avoided: '🟥 线上记录显示未拦下',
+    rule_adopted_only: '🟡 规则已落地 · 暂无实际避坑记录',
+    unverified: '🟡 待核实',
+  };
+
+  function within7d(dateStr, latest) {
+    const diff = (latest - new Date(dateStr + 'T00:00:00Z')) / 86400000;
+    return diff <= 7 && diff >= 0;
+  }
+
+  function renderAvoided() {
+    const items = (avoidedData && avoidedData.items) || [];
+    const dates = ledgerData.cases.map((c) => c.date).concat(items.map((i) => i.date)).sort();
+    const latest = new Date((dates[dates.length - 1] || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
+    const redRules = rulesData.rules.filter((r) => r.status === 'red');
+    const redRecur7 = redRules.reduce((s, r) => s + (r.hits_7d || 0), 0);
+    const allRecur7 = rulesData.rules.reduce((s, r) => s + (r.hits_7d || 0), 0);
+    const recent = items.filter((i) => within7d(i.date, latest));
+    const verified = recent.filter((i) => i.verification === 'verified_avoided').length;
+    document.getElementById('avoidStats').innerHTML =
+      '<div class="calc-kpi"><span>近 7 天红灯错因复发</span><strong class="c-red">' + redRecur7 + ' 次</strong><span>' + redRules.length + ' 项红灯</span></div>' +
+      '<div class="calc-kpi"><span>近 7 天全部错因复发</span><strong>' + allRecur7 + ' 次</strong></div>' +
+      '<div class="calc-kpi"><span>近 7 天已记录成功避坑</span><strong class="c-green">' + verified + ' 次</strong><span>仅计核实记录</span></div>' +
+      '<div class="calc-kpi"><span>近 7 天避坑记录条数</span><strong>' + recent.length + ' 条</strong><span>含未拦下 / 待核实</span></div>';
+    const box = document.getElementById('avoidList');
+    if (!items.length) {
+      box.innerHTML = '<div class="muted-note">暂无避坑记录。</div>';
+      return;
+    }
+    box.innerHTML = items.map((it) =>
+      '<div class="avoid-item"><div class="avoid-head">' +
+      '<span class="tag vf-' + esc(it.verification) + '">' + (VF_LABELS[it.verification] || esc(it.verification)) + '</span>' +
+      '<span class="tag">' + esc(it.date) + ' · ' + esc(it.symbol) + ' · ' + esc(it.tf) + ' · ' + esc(it.side) + '</span>' +
+      '<span class="tag err-tag" data-avoid-tag="' + esc(it.related_tag) + '">#' + esc((ruleMap[it.related_tag] && ruleMap[it.related_tag].name) || it.related_tag) + '</span>' +
+      '</div><strong>' + esc(it.title) + '</strong><p>' + esc(it.summary) + '</p>' +
+      (it.evidence ? '<details><summary>核对依据</summary>' + esc(it.evidence) + '</details>' : '') +
+      '</div>').join('');
+    box.querySelectorAll('[data-avoid-tag]').forEach((el) => {
+      el.addEventListener('click', () => jumpToTag(el.dataset.avoidTag));
+    });
   }
 
   /* ===== TAB 1: RADAR ===== */
@@ -298,8 +437,12 @@
       return true;
     });
 
-    const periodNote = state.periodFilter ? ` · 时段限定：${state.periodFilter.id}` : '';
-    document.getElementById('casesMeta').textContent = `当前匹配 ${filtered.length} / ${all.length} 组案例${periodNote}`;
+    const periodNote = state.periodFilter ? ' · 时段限定：' + state.periodFilter.id : '';
+    const tagNote = state.tag !== 'all' ? ' · 缺陷/错因：' + ((ruleMap[state.tag] && ruleMap[state.tag].name) || state.tag) : '';
+    document.getElementById('casesMeta').textContent = '当前匹配 ' + filtered.length + ' / ' + all.length + ' 组案例' + periodNote + tagNote
+      + (state.foldClusters ? ' · 同批簇折叠已开启' : '');
+
+    renderDefectChips(all);
 
     const grid = document.getElementById('casesGrid');
     if (!filtered.length) {
@@ -307,54 +450,54 @@
       return;
     }
 
-    grid.innerHTML = filtered.map((c) => {
-      const thumb = c.images && c.images.length ? './' + c.images[0] : '';
-      const sva = c.script_vs_actual || {};
-      const errBadges = (c.error_tags || []).map((t) =>
-        `<span class="tag err-tag" data-filter-tag="${t}">#${esc(ruleMap[t]?.name || t)}</span>`
-      ).join('');
-      return `
-        <article class="case-card">
-          ${thumb ? `
-            <div class="case-thumb-wrap" data-open-lb="${c.case_id}">
-              <img class="case-thumb" src="${thumb}" alt="${esc(c.title)}" loading="lazy" />
-              ${c.images.length > 1 ? `<span class="img-count-badge">共 ${c.images.length} 张 · 点击全屏</span>` : '<span class="img-count-badge">点击全屏看图</span>'}
-            </div>
-          ` : ''}
-          <div class="case-body">
-            <div class="case-badges">
-              <span class="tag cat-${c.category}">${CAT_LABELS[c.category]}</span>
-              <span class="tag ledger-${c.ledger_type}">${LEDGER_LABELS[c.ledger_type]}</span>
-              <span class="tag">${esc(c.tf)} · ${esc(c.side)}</span>
-              ${c.r_multiple ? `<span class="tag">${esc(c.r_multiple)}</span>` : ''}
-              ${c.cluster_id ? `<span class="tag">同批簇</span>` : ''}
-            </div>
-            <h3 class="case-title">[${esc(c.case_id)}] ${esc(c.symbol)} · ${esc(c.title)}</h3>
-            <div class="case-meta-line">
-              <span>📅 ${esc(c.date)} (${esc(c.iso_week)})</span>
-            </div>
-            ${errBadges ? `<div class="case-badges">${errBadges}</div>` : ''}
-            <p class="case-summary">${esc(c.summary)}</p>
-            <details class="sva-box">
-              <summary>📋 官方剧本 vs 实际路径（5 行对照）</summary>
-              <table class="sva-table">
-                <tr><td>入场价</td><td>${esc(sva.entry || '-')}</td></tr>
-                <tr><td>仓位/容亏</td><td>${esc(sva.sizing || '-')}</td></tr>
-                <tr><td>止损/移损</td><td>${esc(sva.sl_move || '-')}</td></tr>
-                <tr><td>50/30/20</td><td>${esc(sva.tp_split || '-')}</td></tr>
-                <tr><td>撤单双清</td><td>${esc(sva.cleanup || '-')}</td></tr>
-              </table>
-            </details>
-            <div class="case-absorbed">✅ ${esc(c.absorbed)}</div>
-          </div>
-        </article>
-      `;
-    }).join('');
+    if (state.foldClusters) {
+      grid.innerHTML = buildClusterFoldedHtml(filtered);
+    } else {
+      grid.innerHTML = filtered.map(caseCardHtml).join('');
+    }
+    bindCaseGridEvents(grid);
+  }
 
+  function caseCardHtml(c) {
+    const thumb = c.images && c.images.length ? './' + c.images[0] : '';
+    const sva = c.script_vs_actual || {};
+    const errBadges = (c.error_tags || []).map((t) =>
+      '<span class="tag err-tag" data-filter-tag="' + t + '">#' + esc((ruleMap[t] && ruleMap[t].name) || t) + '</span>'
+    ).join('');
+    return '<article class="case-card">' +
+      (thumb ? '<div class="case-thumb-wrap" data-open-lb="' + c.case_id + '">' +
+        '<img class="case-thumb" src="' + thumb + '" alt="' + esc(c.title) + '" loading="lazy" />' +
+        (c.images.length > 1 ? '<span class="img-count-badge">共 ' + c.images.length + ' 张 · 点击全屏</span>' : '<span class="img-count-badge">点击全屏看图</span>') +
+        '</div>' : '') +
+      '<div class="case-body"><div class="case-badges">' +
+      '<span class="tag cat-' + c.category + '">' + CAT_LABELS[c.category] + '</span>' +
+      '<span class="tag ledger-' + c.ledger_type + '">' + LEDGER_LABELS[c.ledger_type] + '</span>' +
+      '<span class="tag">' + esc(c.tf) + ' · ' + esc(c.side) + '</span>' +
+      (c.r_multiple ? '<span class="tag">' + esc(c.r_multiple) + '</span>' : '') +
+      (c.cluster_id ? '<span class="tag">同批簇</span>' : '') +
+      (c.return_pct && c.return_pct !== '未记录' ? '<span class="tag">收益率 ' + esc(c.return_pct) + '</span>' : '') +
+      '</div>' +
+      '<h3 class="case-title">[' + esc(c.case_id) + '] ' + esc(c.symbol) + ' · ' + esc(c.title) + '</h3>' +
+      '<div class="case-meta-line"><span>📅 ' + esc(c.date) + ' (' + esc(c.iso_week) + ')</span></div>' +
+      (errBadges ? '<div class="case-badges">' + errBadges + '</div>' : '') +
+      '<p class="case-summary">' + esc(c.summary) + '</p>' +
+      '<details class="sva-box"><summary>📋 官方剧本 vs 实际路径（5 行对照）</summary>' +
+      '<table class="sva-table">' +
+      '<tr><td>入场价</td><td>' + esc(sva.entry || '-') + '</td></tr>' +
+      '<tr><td>仓位/容亏</td><td>' + esc(sva.sizing || '-') + '</td></tr>' +
+      '<tr><td>止损/移损</td><td>' + esc(sva.sl_move || '-') + '</td></tr>' +
+      '<tr><td>50/30/20</td><td>' + esc(sva.tp_split || '-') + '</td></tr>' +
+      '<tr><td>撤单双清</td><td>' + esc(sva.cleanup || '-') + '</td></tr>' +
+      '</table></details>' +
+      '<div class="case-absorbed">✅ ' + esc(c.absorbed) + '</div>' +
+      '</div></article>';
+  }
+
+  function bindCaseGridEvents(grid) {
     grid.querySelectorAll('[data-open-lb]').forEach((el) => {
       el.addEventListener('click', () => {
         const c = ledgerData.cases.find((x) => x.case_id === el.dataset.openLb);
-        if (c && c.images.length) openLightbox(c.images, `[${c.case_id}] ${c.symbol} · ${c.title}`, 0);
+        if (c && c.images.length) openLightbox(c.images, '[' + c.case_id + '] ' + c.symbol + ' · ' + c.title, 0);
       });
     });
     grid.querySelectorAll('[data-filter-tag]').forEach((el) => {
@@ -364,6 +507,76 @@
         renderCases();
       });
     });
+    grid.querySelectorAll('[data-cluster-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.clusterToggle;
+        state.expandedClusters[k] = !state.expandedClusters[k];
+        renderCases();
+      });
+    });
+  }
+
+  /* ===== v2.1: 形态缺陷/错因一键筛选 chips ===== */
+  function renderDefectChips(all) {
+    const box = document.getElementById('defectChips');
+    const counts = {};
+    for (const c of all) for (const t of c.error_tags || []) counts[t] = (counts[t] || 0) + 1;
+    const rules = rulesData.rules.filter((r) => counts[r.tag]);
+    box.innerHTML = '<span class="muted-note" style="margin:0">缺陷/错因一键筛选：</span>' +
+      '<button class="chip st-green ' + (state.tag === 'all' ? 'active' : '') + '" data-chip-tag="all">全部</button>' +
+      rules.map((r) => '<button class="chip st-' + r.status + ' ' + (state.tag === r.tag ? 'active' : '') +
+        '" data-chip-tag="' + r.tag + '">#' + esc(r.name) + ' ×' + counts[r.tag] + '</button>').join('');
+    box.querySelectorAll('[data-chip-tag]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.tag = b.dataset.chipTag;
+        document.getElementById('filterTag').value = state.tag;
+        renderCases();
+      });
+    });
+  }
+
+  /* ===== v2.1: 同日同向同批簇折叠 ===== */
+  function dirKey(side) {
+    const s = String(side || '');
+    if (s.includes('做空')) return 'short';
+    if (s.includes('做多')) return 'long';
+    return s;
+  }
+  function dirLabel(k) {
+    return k === 'short' ? '做空' : k === 'long' ? '做多' : k;
+  }
+
+  function buildClusterFoldedHtml(filtered) {
+    const groups = {};
+    const order = [];
+    for (const c of filtered) {
+      const k = c.date + '|' + dirKey(c.side);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(c);
+    }
+    const out = [];
+    for (const k of order) {
+      const items = groups[k];
+      const clusterMarked = items.some((c) => c.cluster_id || (c.error_tags || []).includes('counter_trend_cluster'));
+      const isCluster = items.length >= 2 && (clusterMarked || items.length >= 3);
+      if (!isCluster) {
+        items.forEach((c) => out.push(caseCardHtml(c)));
+        continue;
+      }
+      const [date, dk] = k.split('|');
+      const expanded = !!state.expandedClusters[k];
+      const fails = items.filter((c) => c.category === 'failure_lesson').length;
+      const thumbs = items.filter((c) => c.images && c.images.length).map((c) =>
+        '<img src="./' + c.images[0] + '" alt="' + esc(c.symbol) + '" data-open-lb="' + c.case_id + '" loading="lazy" />').join('');
+      out.push('<section class="cluster-card">' +
+        '<div class="cluster-head"><div><h3>🧩 同批簇 · ' + esc(date) + ' · ' + esc(dirLabel(dk)) + ' · ' + items.length + ' 笔</h3>' +
+        '<span class="muted-note">' + items.map((c) => esc(c.symbol.split(' ')[0])).join(' / ') + (fails ? ' · 失败教训 ' + fails + ' 笔' : '') + '</span></div>' +
+        '<button class="btn-sm" data-cluster-toggle="' + esc(k) + '">' + (expanded ? '收起 ▴' : '展开 ' + items.length + ' 笔 ▾') + '</button></div>' +
+        (expanded ? '<div class="cluster-body">' + items.map(caseCardHtml).join('') + '</div>'
+                  : '<div class="cluster-thumbs">' + thumbs + '</div>') +
+        '</section>');
+    }
+    return out.join('');
   }
 
   /* ===== TAB 3: WEEKLY / MONTHLY PERIODIC ===== */
@@ -490,13 +703,88 @@
     });
   }
 
+  /* ===== TAB 4: 跨所零心算抄单器 v2.1 ===== */
+  // 规格来源：2026-12-22 币安 U 本位 exchangeInfo 缓存 与 欧易 public/instruments（SWAP）。可在页面手动修改。
+  const SPEC_PRESETS = [
+    { id: 'ENAUSDT', bn: 'ENAUSDT', okx: 'ENA-USDT-SWAP', bnStep: 1, bnMinNotional: 5, ctVal: 10, lotSz: 1, mult: 1 },
+    { id: 'BTCUSDT', bn: 'BTCUSDT', okx: 'BTC-USDT-SWAP', bnStep: 0.001, bnMinNotional: 50, ctVal: 0.01, lotSz: 0.01, mult: 1 },
+    { id: 'ETHUSDT', bn: 'ETHUSDT', okx: 'ETH-USDT-SWAP', bnStep: 0.001, bnMinNotional: 20, ctVal: 0.1, lotSz: 0.01, mult: 1 },
+    { id: 'SOLUSDT', bn: 'SOLUSDT', okx: 'SOL-USDT-SWAP', bnStep: 0.01, bnMinNotional: 5, ctVal: 1, lotSz: 0.01, mult: 1 },
+    { id: 'SHIB', bn: '1000SHIBUSDT', okx: 'SHIB-USDT-SWAP', bnStep: 1, bnMinNotional: 5, ctVal: 1000000, lotSz: 0.1, mult: 1000 },
+    { id: 'PEPE', bn: '1000PEPEUSDT', okx: 'PEPE-USDT-SWAP', bnStep: 1, bnMinNotional: 5, ctVal: 10000000, lotSz: 0.1, mult: 1000 },
+    { id: 'DOGEUSDT', bn: 'DOGEUSDT', okx: 'DOGE-USDT-SWAP', bnStep: 1, bnMinNotional: 5, ctVal: 1000, lotSz: 0.01, mult: 1 },
+    { id: 'WIFUSDT', bn: 'WIFUSDT', okx: 'WIF-USDT-SWAP', bnStep: 0.1, bnMinNotional: 5, ctVal: 1, lotSz: 1, mult: 1 },
+    { id: 'XLMUSDT', bn: 'XLMUSDT', okx: 'XLM-USDT-SWAP', bnStep: 1, bnMinNotional: 5, ctVal: 100, lotSz: 0.1, mult: 1 },
+    { id: 'TAOUSDT', bn: 'TAOUSDT', okx: 'TAO-USDT-SWAP', bnStep: 0.001, bnMinNotional: 5, ctVal: 0.01, lotSz: 1, mult: 1 },
+    { id: 'ETCUSDT', bn: 'ETCUSDT', okx: 'ETC-USDT-SWAP', bnStep: 0.01, bnMinNotional: 20, ctVal: 10, lotSz: 0.01, mult: 1 },
+  ];
+
+  function initCalcPresets() {
+    const sel = document.getElementById('cPreset');
+    sel.innerHTML = SPEC_PRESETS.map((p) =>
+      '<option value="' + p.id + '">' + esc(p.bn) + ' / ' + esc(p.okx) + (p.mult > 1 ? '（' + p.mult + '× 计价差）' : '') + '</option>'
+    ).join('') + '<option value="custom">自定义（手动填规格）</option>';
+    applyPreset(SPEC_PRESETS[0].id);
+  }
+
+  function applyPreset(id) {
+    const p = SPEC_PRESETS.find((x) => x.id === id);
+    if (!p) { document.getElementById('specBox').open = true; return; }
+    document.getElementById('sBnSym').value = p.bn;
+    document.getElementById('sBnStep').value = p.bnStep;
+    document.getElementById('sBnMinNotional').value = p.bnMinNotional;
+    document.getElementById('sOkxSym').value = p.okx;
+    document.getElementById('sOkxCtVal').value = p.ctVal;
+    document.getElementById('sOkxLot').value = p.lotSz;
+    document.getElementById('cMult').value = String(p.mult);
+  }
+
+  function decimalsOf(step) {
+    const s = String(step);
+    if (s.includes('e-')) return parseInt(s.split('e-')[1], 10);
+    const i = s.indexOf('.');
+    return i < 0 ? 0 : s.length - i - 1;
+  }
+  function floorTo(v, step) {
+    if (!(step > 0)) return v;
+    const n = Math.floor(v / step + 1e-9);
+    return Number((n * step).toFixed(Math.min(12, decimalsOf(step))));
+  }
+  function fmtQty(v, step) {
+    if (!isFinite(v)) return '-';
+    return v.toFixed(Math.min(8, decimalsOf(step)));
+  }
+
+  // 50/30/20 按步长向下取整，余数归 20% 底仓；不足 5 步长降级
+  function splitThree(total, step) {
+    if (!(total > 0) || !(step > 0)) return null;
+    const units = Math.round(total / step);
+    if (units < 2) return { mode: 1, units, a: total, b: 0, c: 0 };
+    if (units < 5) {
+      const a = floorTo(total * 0.5, step) || step;
+      return { mode: 2, units, a, b: Number((total - a).toFixed(12)), c: 0 };
+    }
+    const a = floorTo(total * 0.5, step);
+    const b = floorTo(total * 0.3, step);
+    const c = Number((total - a - b).toFixed(12));
+    return { mode: 3, units, a, b, c };
+  }
+
   function computeCalc() {
     const side = document.getElementById('cSide').value;
     const risk = parseFloat(document.getElementById('cRisk').value) || 0;
-    const entry = parseFloat(document.getElementById('cEntry').value) || 0;
-    const stop = parseFloat(document.getElementById('cStop').value) || 0;
+    const inEntry = parseFloat(document.getElementById('cEntry').value) || 0;
+    const inStop = parseFloat(document.getElementById('cStop').value) || 0;
+    const inTp1 = parseFloat(document.getElementById('cTp1').value) || 0;
+    const inTp2 = parseFloat(document.getElementById('cTp2').value) || 0;
     const feePct = (parseFloat(document.getElementById('cFee').value) || 0) / 100;
     const mult = parseFloat(document.getElementById('cMult').value) || 1;
+    const priceEx = document.getElementById('cPriceEx').value;
+
+    // 统一换算到币安报价口径
+    const toBn = priceEx === 'okx' ? mult : 1;
+    const entry = inEntry * toBn;
+    const stop = inStop * toBn;
 
     const valid = risk > 0 && entry > 0 && stop > 0 && (
       (side === 'short' && stop > entry) || (side === 'long' && stop < entry)
@@ -510,12 +798,55 @@
     const maxSafeLev = Math.max(1, Math.floor(1 / (slPct * 1.25)));
     const dir = side === 'short' ? -1 : 1;
 
-    const tp1 = entry + dir * slDist * 1.272;
-    const tp2 = entry + dir * slDist * 1.618;
+    const warn = [];
+    let tp1 = entry + dir * slDist * 1.272;
+    let tp2 = entry + dir * slDist * 1.618;
     const tp3 = entry + dir * slDist * 2.0;
+    if (inTp1 > 0) {
+      const v = inTp1 * toBn;
+      if ((side === 'short' && v < entry) || (side === 'long' && v > entry)) tp1 = v;
+      else warn.push('目标 TP1 不在盈利方向，已改用 1.272 自动值');
+    }
+    if (inTp2 > 0) {
+      const v = inTp2 * toBn;
+      if ((side === 'short' && v < entry) || (side === 'long' && v > entry)) tp2 = v;
+      else warn.push('目标 TP2 不在盈利方向，已改用 1.618 自动值');
+    }
+    // 含费保本：空 entry×(1−费率)，多 entry×(1+费率)；默认费率 0.15%
     const bePrice = entry * (1 + dir * feePct);
 
-    return { side, risk, entry, stop, feePct, mult, slPct, effSlPct, notional, maxSafeLev, tp1, tp2, tp3, bePrice };
+    const spec = {
+      bnSym: document.getElementById('sBnSym').value.trim() || '币安合约',
+      bnStep: parseFloat(document.getElementById('sBnStep').value) || 0,
+      bnMinNotional: parseFloat(document.getElementById('sBnMinNotional').value) || 0,
+      okxSym: document.getElementById('sOkxSym').value.trim() || '欧易合约',
+      ctVal: parseFloat(document.getElementById('sOkxCtVal').value) || 0,
+      lotSz: parseFloat(document.getElementById('sOkxLot').value) || 0,
+    };
+    // 币数量：名义 / 欧易单币价；币安数量单位 = 币数量 / mult（1000SHIB 的 1 单位 = 1000 SHIB）
+    const okxUnitPrice = entry / mult;
+    const coins = okxUnitPrice > 0 ? notional / okxUnitPrice : 0;
+    let bnQty = 0, okxQty = 0;
+    if (spec.bnStep > 0) bnQty = floorTo(coins / mult, spec.bnStep);
+    if (spec.ctVal > 0 && spec.lotSz > 0) okxQty = floorTo(coins / spec.ctVal, spec.lotSz);
+    const bnSplit = splitThree(bnQty, spec.bnStep);
+    const okxSplit = splitThree(okxQty, spec.lotSz);
+    const bnNotionalReal = bnQty * entry;
+    if (spec.bnMinNotional > 0 && bnQty > 0 && bnNotionalReal < spec.bnMinNotional) {
+      warn.push('币安数量低于最小名义额 ' + spec.bnMinNotional + ' USDT，建议跳过或调整');
+    }
+    if (spec.bnStep > 0 && bnQty <= 0) warn.push('按币安步长向下取整后不足 1 个步长，建议跳过');
+    if (spec.ctVal > 0 && okxQty <= 0) warn.push('按欧易最小下单步长向下取整后不足 1 步，建议跳过');
+
+    return { side, risk, entry, stop, feePct, mult, slPct, effSlPct, notional, maxSafeLev, tp1, tp2, tp3, bePrice,
+      spec, coins, bnQty, okxQty, bnSplit, okxSplit, warn, priceEx };
+  }
+
+  function splitText(sp, step, unit) {
+    if (!sp) return step > 0 ? '不足 1 个最小步长，建议跳过' : '规格缺失';
+    if (sp.mode === 1) return '不足 2 步长 → 不拆分，单段一次离场 ' + fmtQty(sp.a, step) + ' ' + unit;
+    if (sp.mode === 2) return '不足 5 步长 → 降级二段：' + fmtQty(sp.a, step) + ' / ' + fmtQty(sp.b, step) + ' ' + unit;
+    return fmtQty(sp.a, step) + ' / ' + fmtQty(sp.b, step) + ' / ' + fmtQty(sp.c, step) + ' ' + unit;
   }
 
   function renderCalc() {
@@ -525,42 +856,82 @@
       out.innerHTML = '<div class="muted-note" style="color:var(--red)">请输入有效价格（做空时止损须高于入场，做多时止损须低于入场）。</div>';
       return;
     }
-    const okxDiv = r.mult;
-    out.innerHTML = `
-      <div class="calc-kpis">
-        <div class="calc-kpi"><span>建议名义仓位</span><strong>${r.notional.toFixed(2)} USDT</strong></div>
-        <div class="calc-kpi"><span>1.25× 最高安全整数杠杆</span><strong class="c-accent">${r.maxSafeLev}x</strong></div>
-        <div class="calc-kpi"><span>官方止损距（含费）</span><strong>${(r.slPct*100).toFixed(2)}% (${(r.effSlPct*100).toFixed(2)}%)</strong></div>
-        <div class="calc-kpi"><span>TP1后含费保本移损</span><strong class="c-green">${fmtPrice(r.bePrice)}</strong></div>
-      </div>
-      <table class="ex-table">
-        <thead>
-          <tr><th>执行节点</th><th>币安参考价 (${r.mult}×)</th><th>欧易单币对照价 (1×)</th><th>操作说明</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>入场参考</td><td>${fmtPrice(r.entry)}</td><td>${fmtPrice(r.entry / okxDiv)}</td><td>贴颈挂单 / 0.50–0.618 分批</td></tr>
-          <tr><td class="c-red">官方止损</td><td class="c-red">${fmtPrice(r.stop)}</td><td class="c-red">${fmtPrice(r.stop / okxDiv)}</td><td>强平内侧原生 STOP_MARKET</td></tr>
-          <tr><td class="c-green">TP1 (50%) · 1.272</td><td>${fmtPrice(r.tp1)}</td><td>${fmtPrice(r.tp1 / okxDiv)}</td><td>成交后无空窗推含费保本</td></tr>
-          <tr><td class="c-green">TP2 (30%) · 1.618</td><td>${fmtPrice(r.tp2)}</td><td>${fmtPrice(r.tp2 / okxDiv)}</td><td>成交后无空窗推至 TP1 锁正盈</td></tr>
-          <tr><td class="c-accent">TP3 (20%) · 2.0H</td><td>${fmtPrice(r.tp3)}</td><td>${fmtPrice(r.tp3 / okxDiv)}</td><td>固定上限 + 小周期结构移动止损双轨</td></tr>
-        </tbody>
-      </table>
-    `;
+    const m = r.mult;
+    const bnUnit = m > 1 ? '币安 ' + m + '× 计价' : '与欧易同计价';
+    const px = (v) => fmtPrice(v);
+    const po = (v) => fmtPrice(v / m);
+    const banner = m > 1
+      ? '<div class="unit-banner">⚠️ 计价单位差异：' + esc(r.spec.bnSym) + ' 按 ' + m + '× 单位报价，' + esc(r.spec.okxSym) +
+        ' 按单币报价；下表两所价格已分别换算，勿直接照抄另一所数字。</div>'
+      : '';
+    const s = r.spec;
+    out.innerHTML = banner +
+      '<div class="calc-kpis">' +
+      '<div class="calc-kpi"><span>建议名义仓位</span><strong>' + r.notional.toFixed(2) + ' USDT</strong></div>' +
+      '<div class="calc-kpi"><span>1.25× 最高安全整数杠杆</span><strong class="c-accent">' + r.maxSafeLev + 'x</strong></div>' +
+      '<div class="calc-kpi"><span>官方止损距（含费）</span><strong>' + (r.slPct * 100).toFixed(2) + '% (' + (r.effSlPct * 100).toFixed(2) + '%)</strong></div>' +
+      '<div class="calc-kpi"><span>含费保本止损（±' + (r.feePct * 100).toFixed(2) + '%）</span><strong class="c-green">' + px(r.bePrice) + (m > 1 ? ' / ' + po(r.bePrice) : '') + '</strong></div>' +
+      '</div>' +
+      '<div class="ex-table-wrap"><table class="ex-table"><thead><tr><th>执行节点</th><th>币安 ' + esc(s.bnSym) + '（' + bnUnit + '）</th><th>欧易 ' + esc(s.okxSym) + '（单币计价）</th><th>操作说明</th></tr></thead><tbody>' +
+      '<tr><td>入场参考</td><td>' + px(r.entry) + '</td><td>' + po(r.entry) + '</td><td>贴颈挂单 / 0.50–0.618 分批</td></tr>' +
+      '<tr><td class="c-red">官方止损</td><td class="c-red">' + px(r.stop) + '</td><td class="c-red">' + po(r.stop) + '</td><td>强平内侧原生 STOP_MARKET</td></tr>' +
+      '<tr><td class="c-green">TP1 (50%)</td><td>' + px(r.tp1) + '</td><td>' + po(r.tp1) + '</td><td>成交后无空窗推含费保本</td></tr>' +
+      '<tr><td class="c-green">TP2 (30%)</td><td>' + px(r.tp2) + '</td><td>' + po(r.tp2) + '</td><td>成交后无空窗推至 TP1 锁正盈</td></tr>' +
+      '<tr><td class="c-accent">TP3 (20%) · 2.0H</td><td>' + px(r.tp3) + '</td><td>' + po(r.tp3) + '</td><td>固定上限 + 小周期结构移动止损双轨</td></tr>' +
+      '<tr><td>含费保本</td><td>' + px(r.bePrice) + '</td><td>' + po(r.bePrice) + '</td><td>' + (r.side === 'short' ? '空单 = 入场 × ' + (1 - r.feePct).toFixed(4) : '多单 = 入场 × ' + (1 + r.feePct).toFixed(4)) + '</td></tr>' +
+      '</tbody></table></div>' +
+      '<div class="ex-table-wrap" style="margin-top:10px"><table class="ex-table split-table"><thead><tr><th>50 / 30 / 20 整数拆分</th><th>总量</th><th>TP1 平 50%</th><th>TP2 平 30%</th><th>底仓 20%</th></tr></thead><tbody>' +
+      splitRow('币安 ' + s.bnSym, r.bnSplit, r.bnQty, s.bnStep, m > 1 ? '×' + m + '单位' : '币') +
+      splitRow('欧易 ' + s.okxSym, r.okxSplit, r.okxQty, s.lotSz, '张') +
+      '</tbody></table></div>' +
+      '<p class="muted-note" style="margin-top:6px">拆分按最小步长向下取整，余数归 20% 底仓；总量不足 5 步长降级为二段，不足 2 步长不拆分。数量按「单笔最大容亏 ÷（止损距 + 费率）」向下取整。</p>' +
+      r.warn.map((w) => '<p class="calc-warn">⚠️ ' + esc(w) + '</p>').join('');
+  }
+
+  function splitRow(label, sp, total, step, unit) {
+    if (!sp) {
+      const missing = !(step > 0);
+      return '<tr><td>' + esc(label) + '</td><td colspan="4">' + (missing ? '规格缺失，请在上方填写步长/面值' : '不足 1 个最小步长，建议跳过') + '</td></tr>';
+    }
+    const note = sp.mode === 3 ? '' : (sp.mode === 2 ? ' <span class="c-yellow">（降级二段）</span>' : ' <span class="c-yellow">（不拆分）</span>');
+    return '<tr><td>' + esc(label) + note + '</td><td>' + fmtQty(total, step) + ' ' + unit + '</td>' +
+      '<td>' + fmtQty(sp.a, step) + '</td><td>' + (sp.mode >= 2 ? fmtQty(sp.b, step) : '—') + '</td><td>' + (sp.mode === 3 ? fmtQty(sp.c, step) : '—') + '</td></tr>';
   }
 
   function copyCalcPlan() {
     const r = computeCalc();
     if (!r) return;
-    const text = [
-      `[${r.side === 'short' ? '头肩顶做空' : '倒头肩做多'}] 单笔最大可亏 ${r.risk}U | 名义仓位 ${r.notional.toFixed(2)}U | 1.25×安全杠杆 ${r.maxSafeLev}x`,
-      `币安(${r.mult}×)：入场 ${fmtPrice(r.entry)} | 止损 ${fmtPrice(r.stop)} | TP1(50%) ${fmtPrice(r.tp1)} | TP2(30%) ${fmtPrice(r.tp2)} | TP3(20%) ${fmtPrice(r.tp3)} | 保本 ${fmtPrice(r.bePrice)}`,
-      r.mult > 1 ? `欧易(1×)：入场 ${fmtPrice(r.entry/r.mult)} | 止损 ${fmtPrice(r.stop/r.mult)} | TP1 ${fmtPrice(r.tp1/r.mult)} | TP2 ${fmtPrice(r.tp2/r.mult)} | TP3 ${fmtPrice(r.tp3/r.mult)}` : '',
-    ].filter(Boolean).join('\n');
-    navigator.clipboard?.writeText(text).then(() => {
+    const m = r.mult;
+    const s = r.spec;
+    const sideTxt = r.side === 'short' ? '头肩顶做空' : '倒头肩做多';
+    const lines = [
+      '[' + sideTxt + '] 单笔最大容亏 ' + r.risk + ' U | 名义仓位 ' + r.notional.toFixed(2) + ' U | 1.25×安全整数杠杆 ' + r.maxSafeLev + 'x',
+      '币安 ' + s.bnSym + (m > 1 ? '（' + m + '×计价）' : '') + '：入场 ' + fmtPrice(r.entry) + ' | 止损 ' + fmtPrice(r.stop) + ' | TP1(50%) ' + fmtPrice(r.tp1) + ' | TP2(30%) ' + fmtPrice(r.tp2) + ' | TP3(20%) ' + fmtPrice(r.tp3) + ' | 含费保本 ' + fmtPrice(r.bePrice),
+      '欧易 ' + s.okxSym + '（单币计价）：入场 ' + fmtPrice(r.entry / m) + ' | 止损 ' + fmtPrice(r.stop / m) + ' | TP1(50%) ' + fmtPrice(r.tp1 / m) + ' | TP2(30%) ' + fmtPrice(r.tp2 / m) + ' | TP3(20%) ' + fmtPrice(r.tp3 / m) + ' | 含费保本 ' + fmtPrice(r.bePrice / m),
+      '币安拆分 50/30/20：' + splitText(r.bnSplit, s.bnStep, '') + '（总量 ' + fmtQty(r.bnQty, s.bnStep) + '）',
+      '欧易拆分 50/30/20：' + splitText(r.okxSplit, s.lotSz, '张') + '（总量 ' + fmtQty(r.okxQty, s.lotSz) + ' 张）',
+    ];
+    if (r.warn.length) lines.push('提示：' + r.warn.join('；'));
+    const text = lines.join('\n');
+    const done = () => {
       const btn = document.getElementById('btnCopyPlan');
       btn.textContent = '已复制 ✓';
-      setTimeout(() => { btn.textContent = '复制抄单摘要'; }, 1500);
-    });
+      setTimeout(() => { btn.textContent = '一键复制执行摘要'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (_) { window.prompt('复制以下执行摘要', text); }
+    document.body.removeChild(ta);
   }
 
   /* ===== LIGHTBOX ===== */

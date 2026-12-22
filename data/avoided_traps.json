@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.1",
+  "updated_at_bj": "2026-12-22 17:40 (UTC+8)",
+  "note": "避坑正向统计：记录系统或规则层面拦下/降级的弱形与同批风险。只收录有线上记录可核对的事实；verification=verified_avoided 才计入「成功避坑数」，rule_adopted_only 表示规则已拍板但当时没有可核对的实际避坑记录，not_avoided 表示线上记录显示并未拦下。",
+  "items": [
+    {
+      "id": "A01",
+      "date": "2026-12-22",
+      "symbol": "CYSUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "related_tag": "weak_pattern_chase",
+      "claimed": "首根破颈预备预警触发时，因结构硬错（左肩峰与回落低点同根，无独立左回调区间）被系统自动拦截淘汰、未推送未入场",
+      "verification": "not_avoided",
+      "title": "CYS 15m 头肩顶 · 左肩峰与回落低点同根，但线上记录显示未被拦下",
+      "summary": "结构核对：票据左肩 L 与左颈线锚点 lt 同为 12-22 11:00 一根，命中结构硬错「左肩峰与回落低点同根」。线上记录：16:46 首根破颈预备预警已送达并进入小周期跟踪；17:15 连续 3 根收盘确认有效破颈，并发出首次入场提示（stage_first_entry_hint）。因此本例不能算作成功避坑，反而说明该结构硬错在首破预备/入场提示链路上没有拦住，列为待修缺口。",
+      "evidence": "hs-scanner state/pushed_state.json（CYS 15m first_pushed 16:46:29，first_break_prep_sent=true）；state/stage_tracking/stage_tracking_followup_state.json（delivered 16:46:30，valid_break_confirmed 17:15，first_entry_hinted=true）；hs-stage-watch-fast 日志 16:48–17:16 持续列出活跃票 binance:CYSUSDT:15m:short",
+      "images": []
+    },
+    {
+      "id": "A02",
+      "date": "2026-12-22",
+      "symbol": "ETCUSDT 等逆风同批簇",
+      "exchange": "binance/okx",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "related_tag": "counter_trend_cluster",
+      "claimed": "逆大盘批次同源山寨按相关性风险组规则仅限单笔降档，避免多币齐损",
+      "verification": "rule_adopted_only",
+      "title": "逆风同批簇限选 1 笔 · 规则已拍板切产，尚无可核对的实际避坑样本",
+      "summary": "12-22 04:15 同批的 ETC/ETH/TAO/DOGE/SHIB 5 笔倒头肩做多在 13:2x–13:35 全线触损（见 T02–T06），属于复发而非避坑。11:53 拍板「逆风期同批同源全组最多只选 1 笔、封顶减半风险档」，14:42 PR #17 切产后通知会标注「同批相关簇」。截至本次核对，线上尚无切产后逆风同批簇被实际限为单笔的记录，因此暂不计为成功避坑，待后续出现真实样本再补录。",
+      "evidence": "data/review_ledger.json T02–T06（cluster_id 2026-12-22_0415_15m_IHS，均 -1.0R）；hs-scanner PR #17（851c151，14:42 合并）backtest/notify_display_policy.py CLUSTER_RISK",
+      "related_case_ids": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "images": []
+    }
+  ]
+}
