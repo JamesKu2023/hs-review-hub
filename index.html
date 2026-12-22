@@ -18,7 +18,7 @@
       <div class="brand">
         <img src="./assets/icon-192.png" alt="Logo" class="brand-logo" />
         <div>
-          <h1>头肩交易思想库 <span class="badge-live">PWA</span> <span class="badge-live badge-v21">v2.1</span></h1>
+          <h1>头肩交易思想库 <span class="badge-live">PWA</span> <span class="badge-live badge-v21">v2.1</span> <span class="badge-live badge-v22">v2.2</span></h1>
           <p class="subtitle" id="headerMeta">加载中...</p>
         </div>
       </div>
@@ -34,6 +34,60 @@
   <main class="container">
     <!-- TAB 1: 重复犯错雷达 -->
     <section id="tab-radar" class="tab-panel active">
+      <!-- v2.2：当前待评估新机会 + 开仓前历史教训自动评估引擎 -->
+      <div class="card live-eval-card" id="liveEvalCard" data-module="v2.2-live-eval">
+        <div class="card-head">
+          <h2>🛰️ 当前待评估新机会 <span class="badge-live badge-v22">v2.2 联动</span></h2>
+          <span class="muted-note" id="activeSignalsMeta" style="margin:0"></span>
+        </div>
+        <p class="muted-note">系统推送过门新机会时自动同步上墙，并按思想库 12 条雷达与历史案例自动做开仓前评估；机会走到终态后自动摘牌并回流为新样本。评估仅作参考，不替代任何硬门。</p>
+        <div id="activeSignalsList" class="active-list"></div>
+        <details class="trial-box" id="trialBox">
+          <summary>🧪 开仓前即时试算评估器（随时可用）</summary>
+          <div class="calc-form trial-form">
+            <label><span>币种（可选预设）</span>
+              <input id="tSymbol" type="text" list="tSymbolList" placeholder="如 ENAUSDT" />
+              <datalist id="tSymbolList"></datalist>
+            </label>
+            <label><span>周期</span>
+              <select id="tTf"><option value="15m">15m</option><option value="1H">1H</option><option value="4H">4H</option></select>
+            </label>
+            <label><span>方向</span>
+              <select id="tDir"><option value="short">头肩顶做空</option><option value="long">倒头肩做多</option></select>
+            </label>
+            <label><span>阶段</span>
+              <select id="tStage">
+                <option value="stage_first_entry_hint">有效突破 · 首次入场提示</option>
+                <option value="retest_ready">回踩颈线可入</option>
+                <option value="first_break_prep">15m 首破预备（未满确认）</option>
+              </select>
+            </label>
+            <label><span>入场价</span><input id="tEntry" type="number" step="any" min="0" /></label>
+            <label><span>止损价</span><input id="tStop" type="number" step="any" min="0" /></label>
+            <label><span>TP1</span><input id="tTp1" type="number" step="any" min="0" /></label>
+            <label><span>盈亏比 RR（自动）</span><input id="tRr" type="text" readonly placeholder="填入场/止损/TP1 自动算" /></label>
+            <label><span>大盘顺逆风</span>
+              <select id="tRegime">
+                <option value="neutral">震荡 / 中性</option>
+                <option value="with_btc">顺 BTC/ETH</option>
+                <option value="counter_btc">逆大盘</option>
+              </select>
+            </label>
+            <label><span>同日同向批次数</span><input id="tCluster" type="number" step="1" min="1" value="1" /></label>
+            <label><span>距 fib 1.0 剩余空间 %</span><input id="tRemain" type="number" step="any" min="0" placeholder="可不填" /></label>
+          </div>
+          <div class="trial-flags" id="tFlags">
+            <span class="muted-note" style="margin:0">结构风险：</span>
+            <label class="flag-chk"><input type="checkbox" value="steep_neckline" />颈线明显斜</label>
+            <label class="flag-chk"><input type="checkbox" value="weak_pattern" />弱形</label>
+            <label class="flag-chk"><input type="checkbox" value="downtrend_bounce" />下跌反弹伪头肩</label>
+            <label class="flag-chk"><input type="checkbox" value="low_liquidity" />低成交量小币</label>
+            <label class="flag-chk"><input type="checkbox" value="fake_volume" />无量突破</label>
+            <label class="flag-chk"><input type="checkbox" value="chasing_away" />偏离颈线追单</label>
+          </div>
+          <div id="trialResult" class="eval-result-wrap"></div>
+        </details>
+      </div>
       <!-- v2.1：开仓前 30 秒红灯必检清单 + 7 天复发 + 避坑正向统计 -->
       <div class="card redcheck-card" id="redCheckCard" data-module="v2.1-red-checklist">
         <div class="card-head">
@@ -116,6 +170,12 @@
         <span class="muted-note">自动按 review_ledger.json 动态统计 + 叠加结构化周报/月报结论</span>
       </div>
       <div class="periodic-list" id="periodicList"></div>
+      <!-- v2.2：事前评估闭环统计 -->
+      <div class="card eval-acc-card" id="evalAccCard" data-module="v2.2-eval-accuracy">
+        <div class="card-head"><h2>🔁 事前评估闭环统计 <span class="badge-live badge-v22">v2.2</span></h2></div>
+        <p class="muted-note">统计已结案并携带开仓前评估（pre_trade_eval）的样本：按三档建议分别汇总样本数、成功/失败分布与平均净 R，用来检验「建议放弃」是否真的更容易亏。</p>
+        <div id="evalAccBody"></div>
+      </div>
     </section>
 
     <!-- TAB 4: 跨所零心算抄单器 & 开单前核对条 -->
@@ -217,6 +277,14 @@
       <div class="lb-caption" id="lbCaption"></div>
     </div>
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+  </div>
+
+  <!-- v2.2 案例详情弹窗 -->
+  <div id="caseModal" class="case-modal hidden" role="dialog" aria-modal="true" aria-label="案例详情">
+    <div class="case-modal-inner">
+      <button class="lb-close cm-close" id="caseModalClose" aria-label="关闭">✕</button>
+      <div id="caseModalBody"></div>
+    </div>
   </div>
 
   <footer class="footer">

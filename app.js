@@ -20,6 +20,7 @@
   let periodicData = null;
   let ruleMap = {};
   let avoidedData = null;
+  let activeSignalsData = null;
 
   const state = {
     tab: 'radar',
@@ -64,11 +65,12 @@
   }
 
   async function init() {
-    const [lRes, rRes, pRes, aRes] = await Promise.all([
+    const [lRes, rRes, pRes, aRes, sRes] = await Promise.all([
       fetch('./data/review_ledger.json'),
       fetch('./data/lesson_rules.json'),
       fetch('./data/periodic_summaries.json'),
       fetch('./data/avoided_traps.json').catch(() => null),
+      fetch('./data/active_signals.json').catch(() => null),
     ]);
     ledgerData = await lRes.json();
     rulesData = await rRes.json();
@@ -77,6 +79,11 @@
       avoidedData = aRes && aRes.ok ? await aRes.json() : { items: [] };
     } catch (_) {
       avoidedData = { items: [] };
+    }
+    try {
+      activeSignalsData = sRes && sRes.ok ? await sRes.json() : { signals: [] };
+    } catch (_) {
+      activeSignalsData = { signals: [] };
     }
     document.getElementById('toggleClusterFold').checked = state.foldClusters;
     initCalcPresets();
@@ -94,6 +101,7 @@
 
     populateTagSelect();
     bindEvents();
+    bindV22Events();
     renderAll();
 
     if ('serviceWorker' in navigator) {
@@ -228,6 +236,9 @@
     renderPeriodic();
     renderChecklist();
     renderCalc();
+    renderActiveSignals();
+    renderTrial();
+    renderEvalAccuracy();
   }
 
 
@@ -963,4 +974,347 @@
   init().catch((err) => {
     document.getElementById('headerMeta').textContent = '加载数据失败：' + err.message;
   });
+
+  /* ===== v2.2: 新机会上墙 → 开仓前历史教训自动评估 → 终态回流样本 ===== */
+  // 评估规则与 scripts/sync_active_signal.py 完全一致（多空镜像）。仅作开仓前参考，不替代任何硬门。
+  const V22_RISK_MAP = {
+    weak_pattern: ['weak_pattern_chase', '弱形', true],
+    steep_neckline: ['weak_pattern_chase', '颈线明显斜', true],
+    downtrend_bounce: ['weak_pattern_chase', '下跌反弹伪头肩', true],
+    low_liquidity: ['fake_volume_break', '低成交量小币', false],
+    fake_volume: ['fake_volume_break', '无量突破', false],
+    chasing_away: ['tail_wave_chase', '偏离颈线追单', true],
+  };
+  const V22_FLAG_ORDER = ['weak_pattern', 'steep_neckline', 'downtrend_bounce', 'low_liquidity', 'fake_volume', 'chasing_away'];
+  const V22_VERDICT = {
+    pass: { label: '标准放行', icon: '✅' },
+    half_size: { label: '减半慎试', icon: '⚠️' },
+    skip: { label: '建议放弃', icon: '⛔' },
+  };
+  const V22_STAGE = {
+    first_break_prep: '15m 首破预备',
+    stage_first_entry_hint: '有效突破 · 首次入场',
+    retest_ready: '回踩颈线可入',
+  };
+  const V22_REGIME = { with_btc: '顺 BTC/ETH', counter_btc: '逆大盘', neutral: '震荡/中性' };
+
+  function v22CalcRr(direction, entry, stop, tp1) {
+    if (!(entry > 0) || !(stop > 0) || !(tp1 > 0)) return null;
+    const risk = direction === 'short' ? stop - entry : entry - stop;
+    const reward = direction === 'short' ? entry - tp1 : tp1 - entry;
+    if (risk <= 0 || reward <= 0) return null;
+    return Math.round((reward / risk) * 100) / 100;
+  }
+
+  function v22CaseDir(side) {
+    const s = String(side || '');
+    if (s.includes('做空')) return 'short';
+    if (s.includes('做多')) return 'long';
+    return '';
+  }
+
+  function v22Similar(sig, matchedTags, limit) {
+    const cases = (ledgerData && ledgerData.cases) || [];
+    const base = String(sig.symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace('SWAP', '');
+    const scored = cases.map((c, idx) => {
+      let score = 0;
+      if (v22CaseDir(c.side) === sig.direction) score += 3;
+      const tags = new Set(c.error_tags || []);
+      matchedTags.forEach((t) => { if (tags.has(t)) score += 2; });
+      if (sig.tf && String(c.tf || '').includes(sig.tf)) score += 1;
+      if (base.length >= 4 && String(c.symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '').includes(base.slice(0, 4))) score += 1;
+      if (!matchedTags.length && !tags.size && c.category === 'good_practice') score += 1;
+      return { score, idx, id: c.case_id };
+    });
+    scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+    return scored.filter((x) => x.score > 0).slice(0, limit || 3).map((x) => x.id);
+  }
+
+  function v22Evaluate(sig) {
+    const rules = ruleMap || {};
+    const reasons = [];
+    const matched = [];
+    const hits = [];
+    let coreRed = 0;
+    const addRule = (t) => { if (rules[t] && !matched.includes(t)) matched.push(t); };
+    let rr = (typeof sig.rr === 'number' && isFinite(sig.rr)) ? sig.rr : null;
+    if (rr === null) rr = v22CalcRr(sig.direction, sig.entry_price, sig.stop_loss, sig.tp1);
+    const flags = (sig.defect_flags || []).slice();
+    const angle = sig.neckline_angle_deg;
+    if (typeof angle === 'number' && Math.abs(angle) >= 15 && !flags.includes('steep_neckline')) flags.push('steep_neckline');
+    const remaining = sig.remaining_to_fib10_pct;
+    if (typeof remaining === 'number' && remaining < 20 && !flags.includes('near_fib10')) flags.push('near_fib10');
+
+    let skip = false;
+    let half = false;
+    if (rr === null) {
+      reasons.push('盈亏比无法计算（缺入场/止损/TP1 或方向不符），按不放行处理');
+      half = true;
+    } else if (rr < 1.0) {
+      reasons.push('盈亏比 ' + rr.toFixed(2) + ' < 1.0，低于硬门');
+      skip = true;
+    }
+    if (flags.includes('near_fib10')) {
+      const txt = typeof remaining === 'number' ? '距 fib 1.0 剩余空间 ' + remaining + '%' : '距 fib 1.0 空间近尽';
+      reasons.push(txt + ' < 20%，空间近尽，已兑现放弃');
+      skip = true;
+    }
+    const lightName = { red: '红灯', yellow: '黄灯', green: '绿灯' };
+    V22_FLAG_ORDER.forEach((f) => {
+      if (!flags.includes(f)) return;
+      const [tag, label, core] = V22_RISK_MAP[f];
+      const r = rules[tag] || {};
+      const st = r.status || 'green';
+      addRule(tag);
+      hits.push({ flag: f, tag, label, status: st, count: r.count || 0, name: r.name || tag });
+      reasons.push(label + ' → #' + (r.name || tag) + '（' + (lightName[st] || st) + '，历史 ' + (r.count || 0) + ' 次）');
+      if (st === 'red' && core) coreRed += 1;
+      else if (st === 'red' || st === 'yellow') half = true;
+    });
+    const regime = sig.market_regime || 'neutral';
+    const cluster = sig.cluster_count || 1;
+    if (regime === 'counter_btc') {
+      addRule('counter_trend_cluster');
+      const r = rules.counter_trend_cluster || {};
+      const st = r.status || 'red';
+      hits.push({ flag: 'counter_btc', tag: 'counter_trend_cluster', label: '逆大盘', status: st, count: r.count || 0, name: r.name || 'counter_trend_cluster' });
+      reasons.push('逆大盘（逆 BTC/ETH）→ #逆大盘同源扎堆（历史 ' + (r.count || 0) + ' 次）');
+      if (st === 'red') coreRed += 1; else half = true;
+    }
+    if (cluster >= 2) {
+      addRule('cluster_overexposure');
+      const r = rules.cluster_overexposure || {};
+      hits.push({ flag: 'cluster', tag: 'cluster_overexposure', label: '同向同批 ' + cluster + ' 笔', status: r.status || 'red', count: r.count || 0, name: r.name || 'cluster_overexposure' });
+      reasons.push('同向同批 ' + cluster + ' 笔 → #同源批簇/跨所叠加，全组最多选 1 笔');
+      if (cluster >= 3 || regime === 'counter_btc') half = true;
+    }
+    if (sig.stage === 'first_break_prep') {
+      reasons.push('15m 首破预备：尚未满有效突破确认根数，仅预备观察');
+      half = true;
+    }
+    if (coreRed >= 2) {
+      reasons.push('命中 ' + coreRed + ' 条红灯核心结构缺陷');
+      skip = true;
+    } else if (coreRed === 1) {
+      half = true;
+    }
+    const verdict = skip ? 'skip' : (half ? 'half_size' : 'pass');
+    if (verdict === 'pass') reasons.push('无红/黄灯踩雷，盈亏比 ' + rr.toFixed(2) + ' ≥ 1.0');
+    return { verdict, rr, matched_rules: matched, reasons, hits, similar_case_ids: v22Similar(sig, matched, 3) };
+  }
+
+  function v22SimCardHtml(cid) {
+    const c = ((ledgerData && ledgerData.cases) || []).find((x) => x.case_id === cid);
+    if (!c) return '';
+    const thumb = c.images && c.images.length ? './' + c.images[0] : '';
+    const lesson = c.absorbed || c.summary || '';
+    return '<button type="button" class="sim-card" data-open-case="' + esc(c.case_id) + '" title="点击查看案例详情">' +
+      (thumb ? '<img src="' + thumb + '" alt="' + esc(c.title) + '" loading="lazy" />' : '<div class="sim-noimg">无图</div>') +
+      '<div class="sim-body">' +
+      '<div class="case-badges"><span class="tag cat-' + c.category + '">' + CAT_LABELS[c.category] + '</span>' +
+      (c.r_multiple ? '<span class="tag">' + esc(c.r_multiple) + '</span>' : '') + '</div>' +
+      '<div class="sim-title">[' + esc(c.case_id) + '] ' + esc(c.symbol) + ' · ' + esc(c.tf) + '</div>' +
+      '<div class="sim-lesson">' + esc(lesson.length > 70 ? lesson.slice(0, 70) + '…' : lesson) + '</div>' +
+      '</div></button>';
+  }
+
+  function v22EvalHtml(sig, ev, key) {
+    const v = V22_VERDICT[ev.verdict] || V22_VERDICT.half_size;
+    const chips = ev.hits.length
+      ? ev.hits.map((h) => '<span class="chip st-' + h.status + ' eval-hit">' +
+          (h.status === 'red' ? '🔴' : h.status === 'yellow' ? '🟡' : '🟢') + ' ' + esc(h.label) + ' · #' + esc(h.name) + ' ×' + h.count + '</span>').join('')
+      : '<span class="chip st-green eval-hit">🟢 未踩中历史红/黄灯教训</span>';
+    const sims = (ev.similar_case_ids || []).map(v22SimCardHtml).join('');
+    return '<div class="eval-block">' +
+      '<div class="eval-verdict-row"><span class="verdict-badge v-' + ev.verdict + '">' + v.icon + ' ' + v.label + '</span>' +
+      '<span class="eval-rr">盈亏比 ' + (ev.rr === null || ev.rr === undefined ? '—' : Number(ev.rr).toFixed(2)) + '</span></div>' +
+      '<div class="eval-sub">踩中的历史教训</div><div class="eval-hits">' + chips + '</div>' +
+      '<ul class="eval-reasons">' + ev.reasons.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+      (sims ? '<div class="eval-sub">最相似历史正/反面案例（点击看详情）</div><div class="sim-grid">' + sims + '</div>' : '') +
+      '<div class="eval-actions"><button type="button" class="btn-sm btn-primary" data-fill-calc="' + esc(key) + '">🧮 一键带入跨所抄单器</button></div>' +
+      '</div>';
+  }
+
+  const v22FillStore = {};
+
+  function v22MatchPreset(symbol, exchange) {
+    const s = String(symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!s) return 'custom';
+    for (const p of SPEC_PRESETS) {
+      const bn = p.bn.toUpperCase();
+      const okx = p.okx.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const base = bn.replace(/^1000/, '').replace(/USDT$/, '');
+      if (s === bn || s === okx || s.startsWith(base)) return p.id;
+    }
+    return 'custom';
+  }
+
+  function v22FillCalc(key) {
+    let f = v22FillStore[key];
+    if (!f) return;
+    if (key === 'trial') f = Object.assign({}, f, { symbol: document.getElementById('tSymbol').value.trim() });
+    const preset = v22MatchPreset(f.symbol, f.exchange);
+    document.getElementById('cPreset').value = preset;
+    applyPreset(preset);
+    document.getElementById('cPriceEx').value = f.exchange === 'okx' ? 'okx' : 'binance';
+    document.getElementById('cSide').value = f.direction === 'long' ? 'long' : 'short';
+    document.getElementById('cEntry').value = f.entry_price > 0 ? f.entry_price : '';
+    document.getElementById('cStop').value = f.stop_loss > 0 ? f.stop_loss : '';
+    document.getElementById('cTp1').value = f.tp1 > 0 ? f.tp1 : '';
+    document.getElementById('cTp2').value = '';
+    renderCalc();
+    switchTab('calc');
+    const card = document.querySelector('#tab-calc .calc-card');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function v22BindEvalEvents(root) {
+    root.querySelectorAll('[data-fill-calc]').forEach((b) => {
+      b.addEventListener('click', () => v22FillCalc(b.dataset.fillCalc));
+    });
+    root.querySelectorAll('[data-open-case]').forEach((b) => {
+      b.addEventListener('click', () => openCaseModal(b.dataset.openCase));
+    });
+  }
+
+  function v22SignalCardHtml(s, i) {
+    const key = 'sig:' + i;
+    v22FillStore[key] = s;
+    // 页面当场按最新雷达重算评估（与同步脚本同规则），保证雷达状态变化后评估同步更新
+    const ev = v22Evaluate(s);
+    const dirTxt = s.direction === 'long' ? '倒头肩做多' : '头肩顶做空';
+    const px = (x) => (typeof x === 'number' && x > 0 ? fmtPrice(x) : '—');
+    return '<article class="active-signal">' +
+      '<div class="as-head"><div class="as-title">' + esc(s.symbol) + ' <span class="tag">' + esc(s.tf) + '</span>' +
+      '<span class="tag ' + (s.direction === 'long' ? 'dir-long' : 'dir-short') + '">' + dirTxt + '</span></div>' +
+      '<span class="verdict-badge v-' + ev.verdict + '">' + V22_VERDICT[ev.verdict].icon + ' ' + V22_VERDICT[ev.verdict].label + '</span></div>' +
+      '<div class="as-grid">' +
+      '<div><span>阶段</span><b>' + esc(V22_STAGE[s.stage] || s.stage) + '</b></div>' +
+      '<div><span>交易所</span><b>' + (s.exchange === 'okx' ? '欧易' : '币安') + '</b></div>' +
+      '<div><span>入场</span><b>' + px(s.entry_price) + '</b></div>' +
+      '<div><span>止损</span><b>' + px(s.stop_loss) + '</b></div>' +
+      '<div><span>TP1</span><b>' + px(s.tp1) + '</b></div>' +
+      '<div><span>盈亏比</span><b>' + (ev.rr === null ? '—' : ev.rr.toFixed(2)) + '</b></div>' +
+      '<div><span>大盘</span><b>' + esc(V22_REGIME[s.market_regime] || '—') + '</b></div>' +
+      '<div><span>同批数</span><b>' + esc(s.cluster_count || 1) + '</b></div>' +
+      '</div>' +
+      (s.chart_path ? '<img class="as-chart" src="./' + esc(s.chart_path) + '" alt="' + esc(s.symbol) + ' 信号图" loading="lazy" data-chart="' + esc(s.chart_path) + '" />' : '') +
+      '<div class="as-time muted-note">发现于 ' + esc(String(s.detected_at_bj || '').replace('T', ' ').replace('+08:00', '')) + '（北京时间）</div>' +
+      v22EvalHtml(s, ev, key) +
+      '</article>';
+  }
+
+  function renderActiveSignals() {
+    const list = document.getElementById('activeSignalsList');
+    const meta = document.getElementById('activeSignalsMeta');
+    const sigs = (activeSignalsData && Array.isArray(activeSignalsData.signals)) ? activeSignalsData.signals : [];
+    const trial = document.getElementById('trialBox');
+    if (!sigs.length) {
+      list.innerHTML = '<div class="active-empty">当前暂无待评估的活跃过门机会（新信号触发时自动上墙）。可展开下方「开仓前即时试算评估器」手动评估任意一笔。</div>';
+      meta.textContent = '活跃 0 条' + (activeSignalsData && activeSignalsData.updated_at_bj ? ' · 更新 ' + String(activeSignalsData.updated_at_bj).replace('T', ' ').replace('+08:00', '') : '');
+      trial.open = true;
+      return;
+    }
+    meta.textContent = '活跃 ' + sigs.length + ' 条';
+    trial.open = false;
+    list.innerHTML = sigs.map(v22SignalCardHtml).join('');
+    v22BindEvalEvents(list);
+    list.querySelectorAll('[data-chart]').forEach((img) => {
+      img.addEventListener('click', () => openLightbox([img.dataset.chart], img.alt, 0));
+    });
+  }
+
+  function renderTrial() {
+    const num = (id) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : null; };
+    const flags = Array.from(document.querySelectorAll('#tFlags input:checked')).map((x) => x.value);
+    const sig = {
+      symbol: document.getElementById('tSymbol').value.trim(),
+      exchange: 'binance',
+      tf: document.getElementById('tTf').value,
+      direction: document.getElementById('tDir').value,
+      stage: document.getElementById('tStage').value,
+      entry_price: num('tEntry'),
+      stop_loss: num('tStop'),
+      tp1: num('tTp1'),
+      market_regime: document.getElementById('tRegime').value,
+      cluster_count: Math.max(1, parseInt(document.getElementById('tCluster').value, 10) || 1),
+      remaining_to_fib10_pct: num('tRemain'),
+      defect_flags: flags,
+    };
+    const rrEl = document.getElementById('tRr');
+    const rr = v22CalcRr(sig.direction, sig.entry_price, sig.stop_loss, sig.tp1);
+    const anyPx = sig.entry_price || sig.stop_loss || sig.tp1;
+    rrEl.value = rr !== null ? rr.toFixed(2) : (anyPx && sig.entry_price && sig.stop_loss && sig.tp1 ? '方向不符' : '');
+    const box = document.getElementById('trialResult');
+    if (!anyPx && !flags.length && sig.market_regime === 'neutral' && sig.cluster_count < 2 && sig.remaining_to_fib10_pct === null) {
+      box.innerHTML = '<div class="active-empty">填入入场价、止损价、TP1，或勾选结构风险，即实时给出历史教训碰撞结果。</div>';
+      return;
+    }
+    const ev = v22Evaluate(sig);
+    v22FillStore.trial = sig;
+    box.innerHTML = v22EvalHtml(sig, ev, 'trial');
+    box.dataset.verdict = ev.verdict;
+    v22BindEvalEvents(box);
+  }
+
+  function bindV22Events() {
+    ['tSymbol', 'tTf', 'tDir', 'tStage', 'tEntry', 'tStop', 'tTp1', 'tRegime', 'tCluster', 'tRemain'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', renderTrial);
+      el.addEventListener('change', renderTrial);
+    });
+    document.querySelectorAll('#tFlags input').forEach((el) => el.addEventListener('change', renderTrial));
+    document.getElementById('tSymbolList').innerHTML = SPEC_PRESETS.map((p) => '<option value="' + esc(p.bn) + '"></option>').join('');
+    document.getElementById('caseModalClose').addEventListener('click', closeCaseModal);
+    document.getElementById('caseModal').addEventListener('click', (e) => {
+      if (e.target.id === 'caseModal') closeCaseModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('caseModal').classList.contains('hidden') &&
+          document.getElementById('lightbox').classList.contains('hidden')) closeCaseModal();
+    });
+  }
+
+  function openCaseModal(cid) {
+    const c = ((ledgerData && ledgerData.cases) || []).find((x) => x.case_id === cid);
+    if (!c) return;
+    const body = document.getElementById('caseModalBody');
+    body.innerHTML = caseCardHtml(c);
+    bindCaseGridEvents(body);
+    document.getElementById('caseModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCaseModal() {
+    document.getElementById('caseModal').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function v22ParseR(v) {
+    const m = String(v || '').match(/([+-]?\d+(?:\.\d+)?)\s*R/);
+    return m ? parseFloat(m[1]) : null;
+  }
+
+  function renderEvalAccuracy() {
+    const box = document.getElementById('evalAccBody');
+    if (!box) return;
+    const cases = ((ledgerData && ledgerData.cases) || []).filter((c) => c.pre_trade_eval && c.pre_trade_eval.verdict);
+    if (!cases.length) {
+      box.innerHTML = '<div class="active-empty">0 笔带事前评估的新结案样本（随后续新信号闭环自动累计）。</div>';
+      return;
+    }
+    const rows = ['pass', 'half_size', 'skip'].map((k) => {
+      const arr = cases.filter((c) => c.pre_trade_eval.verdict === k);
+      const good = arr.filter((c) => c.category === 'good_practice').length;
+      const imp = arr.filter((c) => c.category === 'good_imperfect').length;
+      const fail = arr.filter((c) => c.category === 'failure_lesson').length;
+      const rs = arr.map((c) => v22ParseR(c.r_multiple)).filter((x) => x !== null);
+      const avg = rs.length ? (rs.reduce((a, b) => a + b, 0) / rs.length) : null;
+      const v = V22_VERDICT[k];
+      return '<tr><td><span class="verdict-badge v-' + k + '">' + v.icon + ' ' + v.label + '</span></td>' +
+        '<td>' + arr.length + '</td><td class="c-green">' + good + '</td><td class="c-yellow">' + imp + '</td><td class="c-red">' + fail + '</td>' +
+        '<td>' + (avg === null ? '—' : (avg >= 0 ? '+' : '') + avg.toFixed(2) + 'R') + '</td></tr>';
+    }).join('');
+    box.innerHTML = '<div class="ex-table-wrap"><table class="ex-table eval-acc-table"><thead><tr><th>事前建议</th><th>样本</th><th>成功</th><th>未最大化</th><th>失败</th><th>平均净 R</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div><p class="muted-note" style="margin-top:6px">共 ' + cases.length + ' 笔带事前评估的结案样本；平均净 R 仅统计记录了 R 倍数的样本。</p>';
+  }
 })();

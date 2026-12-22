@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-privacy_check.py — hs-review-hub 公开站隐私硬门 + 数据完整性校验（v2.1）
+privacy_check.py — hs-review-hub 公开站隐私硬门 + 数据完整性校验（v2.2，含 active_signals.json）
 
 扫描范围：
   * data/*.json        —— 零容忍严格校验（绝对金额、余额/保证金数字、持仓张数、UID、订单号、
@@ -179,6 +179,110 @@ def check_schema(root, data, errors, info):
                         errors.append(f"avoided_traps.json: {it.get('id')} 引用图片不存在 {img}")
             info["avoided_items"] = len(avoided["items"])
             info["avoided_verified"] = sum(1 for it in avoided["items"] if it.get("verification") == "verified_avoided")
+    valid_tags_all = {r.get("tag") for r in rules["rules"]}
+    check_active_signals(root, data, errors, info, valid_tags_all)
+
+
+ACTIVE_STAGES = {"first_break_prep", "stage_first_entry_hint", "retest_ready"}
+ACTIVE_REGIMES = {"with_btc", "counter_btc", "neutral"}
+ACTIVE_DEFECTS = {"steep_neckline", "downtrend_bounce", "weak_pattern", "low_liquidity",
+                  "fake_volume", "chasing_away", "near_fib10"}
+VERDICTS = {"pass", "half_size", "skip"}
+ACTIVE_REQUIRED = ("signal_id", "symbol", "exchange", "tf", "direction", "stage", "entry_price", "stop_loss",
+                   "detected_at_bj", "pre_trade_eval")
+ACTIVE_ALLOWED = set(ACTIVE_REQUIRED) | {"tp1", "rr", "neckline_angle_deg", "market_regime", "cluster_count",
+                                         "remaining_to_fib10_pct", "defect_flags", "chart_path"}
+
+
+def _check_eval(ev, where, errors, valid_tags):
+    if not isinstance(ev, dict):
+        errors.append(f"{where}: pre_trade_eval 须为对象")
+        return
+    if ev.get("verdict") not in VERDICTS:
+        errors.append(f"{where}: pre_trade_eval.verdict 非法 {ev.get('verdict')}")
+    for k in ("matched_rules", "reasons", "similar_case_ids"):
+        if not isinstance(ev.get(k), list):
+            errors.append(f"{where}: pre_trade_eval.{k} 须为数组")
+    for t in ev.get("matched_rules") or []:
+        if valid_tags and t not in valid_tags:
+            errors.append(f"{where}: pre_trade_eval 未知 matched_rule {t}")
+
+
+def check_active_signals(root, data, errors, info, valid_tags):
+    """v2.2：data/active_signals.json Schema 校验（文件不存在时跳过，兼容旧副本）。"""
+    obj = data.get("active_signals.json")
+    if obj is None:
+        return
+    w = "active_signals.json"
+    if not isinstance(obj, dict):
+        errors.append(f"{w}: 顶层须为对象")
+        return
+    if obj.get("schema_version") != "2.2":
+        errors.append(f"{w}: schema_version 须为 \"2.2\"")
+    if not isinstance(obj.get("updated_at_bj"), str):
+        errors.append(f"{w}: 缺少 updated_at_bj")
+    extra = set(obj) - {"schema_version", "updated_at_bj", "signals"}
+    if extra:
+        errors.append(f"{w}: 顶层出现未定义字段 {sorted(extra)}")
+    sigs = obj.get("signals")
+    if not isinstance(sigs, list):
+        errors.append(f"{w}: signals 须为数组")
+        return
+    ids = set()
+    for i, s in enumerate(sigs):
+        if not isinstance(s, dict):
+            errors.append(f"{w}: signals[{i}] 须为对象")
+            continue
+        sid = s.get("signal_id", f"#{i}")
+        for k in ACTIVE_REQUIRED:
+            if k not in s:
+                errors.append(f"{w}: {sid} 缺少字段 {k}")
+        ex = set(s) - ACTIVE_ALLOWED
+        if ex:
+            errors.append(f"{w}: {sid} 出现未定义字段 {sorted(ex)}（公开站只允许脱敏白名单字段）")
+        if sid in ids:
+            errors.append(f"{w}: signal_id 重复 {sid}")
+        ids.add(sid)
+        if not re.match(r"^[A-Za-z0-9_.:\-]{3,120}$", str(sid)):
+            errors.append(f"{w}: {sid} signal_id 格式非法")
+        if s.get("exchange") not in ("binance", "okx"):
+            errors.append(f"{w}: {sid} exchange 非法 {s.get('exchange')}")
+        if s.get("tf") not in ("15m", "1H", "4H"):
+            errors.append(f"{w}: {sid} tf 非法 {s.get('tf')}")
+        if s.get("direction") not in ("short", "long"):
+            errors.append(f"{w}: {sid} direction 非法 {s.get('direction')}")
+        if s.get("stage") not in ACTIVE_STAGES:
+            errors.append(f"{w}: {sid} stage 非法 {s.get('stage')}")
+        if "market_regime" in s and s.get("market_regime") not in ACTIVE_REGIMES:
+            errors.append(f"{w}: {sid} market_regime 非法 {s.get('market_regime')}")
+        for f in s.get("defect_flags") or []:
+            if f not in ACTIVE_DEFECTS:
+                errors.append(f"{w}: {sid} 未知 defect_flag {f}")
+        for k in ("entry_price", "stop_loss"):
+            v = s.get(k)
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0:
+                errors.append(f"{w}: {sid} {k} 须为正数")
+        for k in ("tp1", "rr", "neckline_angle_deg", "remaining_to_fib10_pct", "cluster_count"):
+            v = s.get(k)
+            if v is not None and (not isinstance(v, (int, float)) or isinstance(v, bool)):
+                errors.append(f"{w}: {sid} {k} 须为数字或 null")
+        cp = s.get("chart_path")
+        if cp is not None:
+            if not isinstance(cp, str) or not cp.startswith("assets/charts/") or ".." in cp:
+                errors.append(f"{w}: {sid} chart_path 非法 {cp}")
+            elif not os.path.isfile(os.path.join(root, cp)):
+                errors.append(f"{w}: {sid} chart_path 不存在 {cp}")
+        if "pre_trade_eval" in s:
+            _check_eval(s["pre_trade_eval"], f"{w}: {sid}", errors, valid_tags)
+    info["active_signals"] = len(sigs)
+
+    ledger = data.get("review_ledger.json") or {}
+    n_eval = 0
+    for c in ledger.get("cases", []) if isinstance(ledger, dict) else []:
+        if "pre_trade_eval" in c:
+            n_eval += 1
+            _check_eval(c["pre_trade_eval"], f"review_ledger.json: {c.get('case_id')}", errors, valid_tags)
+    info["ledger_with_eval"] = n_eval
 
 
 def run(root):
@@ -220,6 +324,8 @@ def main(argv=None):
               f"（去重 {info.get('unique_images')}）· 磁盘图 {info.get('images_on_disk')} 张"
               + (f" · 避坑记录 {info.get('avoided_items')} 条（核实成功避坑 {info.get('avoided_verified')}）"
                  if "avoided_items" in info else ""))
+        if "active_signals" in info:
+            print(f"[privacy-guard] 活跃待评估机会 {info['active_signals']} 条 · 带事前评估的结案样本 {info.get('ledger_with_eval', 0)} 笔")
         if info.get("orphan_images"):
             print(f"[privacy-guard] 提示：未被引用的孤儿图 {len(info['orphan_images'])} 张：{info['orphan_images']}")
         for f in findings:
