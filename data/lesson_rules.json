@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-22 16:35 (UTC+8)",
-  "total_cases": 46,
+  "updated_at_bj": "2026-12-22 16:47 (UTC+8)",
+  "total_cases": 48,
   "rules": [
     {
       "tag": "weak_pattern_chase",
       "name": "弱形硬做",
       "group": "pattern",
       "description": "单针左肩、头过宽、逆向肩差、微调凑数右肩或未破颈提前赌单仍硬做。",
-      "count": 12,
-      "hits_7d": 3,
+      "count": 14,
+      "hits_7d": 4,
       "last_seen": "2026-12-19",
       "zero_recurrence_streak": 7,
       "status": "red",
@@ -20,6 +20,7 @@
         "X11",
         "X10",
         "X09",
+        "X14",
         "X06",
         "M10",
         "M09",
@@ -28,6 +29,7 @@
         "H02",
         "H12",
         "M06",
+        "X13",
         "M12"
       ]
     },
@@ -133,6 +135,25 @@
       ]
     },
     {
+      "tag": "fake_volume_break",
+      "name": "假量破颈",
+      "group": "pattern",
+      "description": "低流动性控盘插针合约，或破颈即缩量十字星/巨量长影止跌仍硬接。",
+      "count": 3,
+      "hits_7d": 1,
+      "last_seen": "2026-12-16",
+      "zero_recurrence_streak": 16,
+      "status": "yellow",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "流动性池塘剔除 + 破颈量能实体分阶段标注",
+      "checklist_prompt": "剔除低量控盘插针币，无量破颈/十字星止跌绝不市价硬接",
+      "case_ids": [
+        "X07",
+        "M13",
+        "M05"
+      ]
+    },
+    {
       "tag": "tail_wave_chase",
       "name": "尾波追接",
       "group": "pattern",
@@ -140,8 +161,8 @@
       "count": 5,
       "hits_7d": 0,
       "last_seen": "2026-12-11",
-      "zero_recurrence_streak": 19,
-      "status": "yellow",
+      "zero_recurrence_streak": 20,
+      "status": "green",
       "guard_status": "代码硬门已封堵",
       "pr_ref": "PR #18 触 fib 1.0 静默作废 + 空间近尽降级",
       "checklist_prompt": "核实距 fib 1.0 剩余空间 ≥20%，未入场前一旦触及 fib 1.0 立即撤单",
@@ -154,25 +175,6 @@
       ]
     },
     {
-      "tag": "fake_volume_break",
-      "name": "假量破颈",
-      "group": "pattern",
-      "description": "低流动性控盘插针合约，或破颈即缩量十字星/巨量长影止跌仍硬接。",
-      "count": 3,
-      "hits_7d": 1,
-      "last_seen": "2026-12-16",
-      "zero_recurrence_streak": 15,
-      "status": "yellow",
-      "guard_status": "代码硬门已封堵",
-      "pr_ref": "流动性池塘剔除 + 破颈量能实体分阶段标注",
-      "checklist_prompt": "剔除低量控盘插针币，无量破颈/十字星止跌绝不市价硬接",
-      "case_ids": [
-        "X07",
-        "M13",
-        "M05"
-      ]
-    },
-    {
       "tag": "residual_orders",
       "name": "残单未清/资金费硬扛",
       "group": "risk_exec",
@@ -180,7 +182,7 @@
       "count": 3,
       "hits_7d": 0,
       "last_seen": "2026-12-10",
-      "zero_recurrence_streak": 20,
+      "zero_recurrence_streak": 21,
       "status": "green",
       "guard_status": "规则已拍板执行中",
       "pr_ref": "全平归零双清普通单与条件单",
@@ -199,7 +201,7 @@
       "count": 2,
       "hits_7d": 0,
       "last_seen": "2026-12-10",
-      "zero_recurrence_streak": 22,
+      "zero_recurrence_streak": 23,
       "status": "green",
       "guard_status": "代码硬门已封堵",
       "pr_ref": "主周期破站回线预警 + 夹角门 [-6°,+9°]",
@@ -217,7 +219,7 @@
       "count": 1,
       "hits_7d": 0,
       "last_seen": "2026-11-23",
-      "zero_recurrence_streak": 45,
+      "zero_recurrence_streak": 47,
       "status": "green",
       "guard_status": "代码硬门已封堵",
       "pr_ref": "禁亏损加仓硬铁律 + 加仓独立 RR≥1.0 门",
@@ -234,7 +236,7 @@
       "count": 1,
       "hits_7d": 0,
       "last_seen": "2026-11-23",
-      "zero_recurrence_streak": 45,
+      "zero_recurrence_streak": 47,
       "status": "green",
       "guard_status": "代码硬门已封堵",
       "pr_ref": "单笔最大可亏硬顶（含 0.15% 费用）",
