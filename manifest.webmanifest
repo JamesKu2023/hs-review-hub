@@ -1,0 +1,21 @@
+{
+  "name": "头肩交易思想库 · HS Review Hub",
+  "short_name": "交易思想库",
+  "description": "三栋与团队的长期头肩合约复盘思想库：重复犯错红黄绿雷达、三类图文档案、周/月复盘与跨所抄单器。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

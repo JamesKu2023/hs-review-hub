@@ -1,0 +1,239 @@
+{
+  "schema_version": "2.0",
+  "updated_at_bj": "2026-12-22 16:05 (UTC+8)",
+  "total_cases": 34,
+  "rules": [
+    {
+      "tag": "counter_trend_cluster",
+      "name": "逆大盘同源扎堆",
+      "group": "pattern",
+      "description": "同头同谷逆 BTC 高周期趋势连开多币，大盘一跳水全线共振扫损。",
+      "count": 6,
+      "hits_7d": 5,
+      "last_seen": "2026-12-22",
+      "zero_recurrence_streak": 0,
+      "status": "red",
+      "guard_status": "预警拦截 + 规则落地",
+      "pr_ref": "1H EMA20/60 趋势门 + 同批簇限选 1 笔",
+      "checklist_prompt": "核对 BTC 1H/15m 趋势方向，逆大盘同批同源形态全组最多只选 1 笔",
+      "case_ids": [
+        "T06",
+        "T05",
+        "T04",
+        "T03",
+        "T02",
+        "M13"
+      ]
+    },
+    {
+      "tag": "cluster_overexposure",
+      "name": "同源批簇/跨所叠加",
+      "group": "risk_exec",
+      "description": "短时间同向多币同源并发或币安/欧易双所重复开同向仓位，放大组合回撤。",
+      "count": 5,
+      "hits_7d": 5,
+      "last_seen": "2026-12-22",
+      "zero_recurrence_streak": 0,
+      "status": "red",
+      "guard_status": "预警拦截 + 规则落地",
+      "pr_ref": "同源相关性风险组 + 双所合并主卡",
+      "checklist_prompt": "同一相关性风险组只保留最优 1 笔，严禁币安与欧易重复开同向仓",
+      "case_ids": [
+        "T06",
+        "T05",
+        "T04",
+        "T03",
+        "T02"
+      ]
+    },
+    {
+      "tag": "tail_wave_chase",
+      "name": "尾波追接",
+      "group": "pattern",
+      "description": "推送滞后或逼近 fib 1.0 追单，或先触 fib 1.0 后未撤原颈线挂单反接反转。",
+      "count": 5,
+      "hits_7d": 0,
+      "last_seen": "2026-12-11",
+      "zero_recurrence_streak": 8,
+      "status": "red",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "PR #18 触 fib 1.0 静默作废 + 空间近尽降级",
+      "checklist_prompt": "核实距 fib 1.0 剩余空间 ≥20%，未入场前一旦触及 fib 1.0 立即撤单",
+      "case_ids": [
+        "H07",
+        "M11",
+        "M08",
+        "H10",
+        "M07"
+      ]
+    },
+    {
+      "tag": "no_native_sl_liq_risk",
+      "name": "无原生止损/强平缓冲不足",
+      "group": "risk_exec",
+      "description": "未在强平内侧挂原生 STOP_MARKET，或杠杆过高导致强平缓冲 <1.25× 触发强平预警。",
+      "count": 3,
+      "hits_7d": 2,
+      "last_seen": "2026-12-22",
+      "zero_recurrence_streak": 2,
+      "status": "red",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "1.25× 最高安全整数杠杆公式 + 原生止损铁律",
+      "checklist_prompt": "先算 1.25× 安全整数杠杆，入场即挂强平内侧原生 STOP_MARKET",
+      "case_ids": [
+        "T04",
+        "T03",
+        "M15"
+      ]
+    },
+    {
+      "tag": "residual_orders",
+      "name": "残单未清/资金费硬扛",
+      "group": "risk_exec",
+      "description": "触发 fib 1.0/超时效或全平归零后遗留普通挂单/条件单，导致反抽误成交。",
+      "count": 3,
+      "hits_7d": 0,
+      "last_seen": "2026-12-10",
+      "zero_recurrence_streak": 9,
+      "status": "red",
+      "guard_status": "规则已拍板执行中",
+      "pr_ref": "全平归零双清普通单与条件单",
+      "checklist_prompt": "触 fib 1.0、超时效或仓位归零后，立即双清普通委托与条件单",
+      "case_ids": [
+        "M11",
+        "M08",
+        "M07"
+      ]
+    },
+    {
+      "tag": "fake_volume_break",
+      "name": "假量破颈",
+      "group": "pattern",
+      "description": "低流动性控盘插针合约，或破颈即缩量十字星/巨量长影止跌仍硬接。",
+      "count": 2,
+      "hits_7d": 0,
+      "last_seen": "2026-12-11",
+      "zero_recurrence_streak": 6,
+      "status": "red",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "流动性池塘剔除 + 破颈量能实体分阶段标注",
+      "checklist_prompt": "剔除低量控盘插针币，无量破颈/十字星止跌绝不市价硬接",
+      "case_ids": [
+        "M13",
+        "M05"
+      ]
+    },
+    {
+      "tag": "counter_trend_full_size",
+      "name": "逆风满仓",
+      "group": "risk_exec",
+      "description": "逆高周期大盘或宏观红灯时段仍用常规满档仓位，未降半档。",
+      "count": 1,
+      "hits_7d": 1,
+      "last_seen": "2026-12-22",
+      "zero_recurrence_streak": 4,
+      "status": "red",
+      "guard_status": "预警拦截 + 规则落地",
+      "pr_ref": "逆风期减半风险档",
+      "checklist_prompt": "逆风期只轻试不重仓，严格降半档并严守日亏与回撤熔断",
+      "case_ids": [
+        "T02"
+      ]
+    },
+    {
+      "tag": "weak_pattern_chase",
+      "name": "弱形硬做",
+      "group": "pattern",
+      "description": "单针左肩、头过宽、逆向肩差、微调凑数右肩或未破颈提前赌单仍硬做。",
+      "count": 8,
+      "hits_7d": 0,
+      "last_seen": "2026-12-10",
+      "zero_recurrence_streak": 10,
+      "status": "yellow",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "cull_decision + 颈线夹角门 + 弱形慎试",
+      "checklist_prompt": "确认左/头/右横向与纵向对称，非单针/微调凑数，且已有效破颈",
+      "case_ids": [
+        "M10",
+        "M09",
+        "H04",
+        "H03",
+        "H02",
+        "H12",
+        "M06",
+        "M12"
+      ]
+    },
+    {
+      "tag": "missed_be_lock",
+      "name": "TP1/TP2 漏移损",
+      "group": "risk_exec",
+      "description": "跌到 fib 1.0/TP1/TP2 未分批落袋也未无空窗推含费保本/锁正盈，导致浮盈回吐变亏。",
+      "count": 3,
+      "hits_7d": 0,
+      "last_seen": "2026-12-10",
+      "zero_recurrence_streak": 10,
+      "status": "yellow",
+      "guard_status": "规则已拍板执行中",
+      "pr_ref": "两步移损 + 20% 底仓 2.0H TP3 双轨",
+      "checklist_prompt": "TP1(50%)成交无空窗推含费保本，TP2(30%)成交无空窗推至 TP1 锁正盈",
+      "case_ids": [
+        "M10",
+        "M14",
+        "M04"
+      ]
+    },
+    {
+      "tag": "stale_neckline_illusion",
+      "name": "失效斜线错觉",
+      "group": "pattern",
+      "description": "大周期已站回颈线或右肩选点分歧导致颈线失真，仍按外延斜线二次入场。",
+      "count": 2,
+      "hits_7d": 0,
+      "last_seen": "2026-12-10",
+      "zero_recurrence_streak": 11,
+      "status": "yellow",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "主周期破站回线预警 + 夹角门 [-6°,+9°]",
+      "checklist_prompt": "确认颈线夹角在 [-6°,+9°] 内且大周期未收盘站回颈线",
+      "case_ids": [
+        "M09",
+        "H11"
+      ]
+    },
+    {
+      "tag": "loss_averaging",
+      "name": "逆势浮亏加仓",
+      "group": "risk_exec",
+      "description": "持仓浮亏后逆势补仓摊平成本，叠加混淆大小头肩引发爆仓清算。",
+      "count": 1,
+      "hits_7d": 0,
+      "last_seen": "2026-11-23",
+      "zero_recurrence_streak": 33,
+      "status": "green",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "禁亏损加仓硬铁律 + 加仓独立 RR≥1.0 门",
+      "checklist_prompt": "严禁任何浮亏逆势加仓，加仓只允许顺势确认且前档已有保本缓冲",
+      "case_ids": [
+        "M15"
+      ]
+    },
+    {
+      "tag": "over_risk_cap",
+      "name": "超单笔可亏上限",
+      "group": "risk_exec",
+      "description": "单笔风险超过周期硬顶，单次止损导致账户重伤。",
+      "count": 1,
+      "hits_7d": 0,
+      "last_seen": "2026-11-23",
+      "zero_recurrence_streak": 33,
+      "status": "green",
+      "guard_status": "代码硬门已封堵",
+      "pr_ref": "单笔最大可亏硬顶（含 0.15% 费用）",
+      "checklist_prompt": "开单前用抄单器核算含 0.15% 费用真实最大可亏，绝不超硬顶",
+      "case_ids": [
+        "M15"
+      ]
+    }
+  ]
+}

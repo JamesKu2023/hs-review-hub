@@ -1,0 +1,998 @@
+{
+  "schema_version": "2.0",
+  "updated_at_bj": "2026-12-22 16:05 (UTC+8)",
+  "privacy_sanitized": true,
+  "oos_target": 50,
+  "cases": [
+    {
+      "case_id": "T06",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "ETCUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-22",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多失败 · ETC · 逆风同批触损",
+      "summary": "04:15 同批头部、10:15 破颈（RR 2.10），13:33 先出 15m 主周期收盘破站回线警示，2 分钟后 13:35 盘中最低 4.735 打穿官方止损 [已脱敏] 终态关闭。",
+      "absorbed": "反哺重点：主周期破站回线预警与最终止损仅差数分钟，同批 5 币若未在首波预警收口则全线吃损。",
+      "r_multiple": "-1.0R",
+      "cluster_id": "2026-12-22_0415_15m_IHS",
+      "error_tags": [
+        "counter_trend_cluster",
+        "cluster_overexposure"
+      ],
+      "images": [
+        "assets/charts/T06_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "04:15 同批头部、10:15 破颈（RR 2.10），同源 5 币共振做多",
+        "sizing": "同批簇多币并发，首波破站回线未及时整体收口",
+        "sl_move": "13:33 主周期破站回线警示，2 分钟后 13:35 打穿官方止损 4.73721",
+        "tp_split": "终态止损关闭",
+        "cleanup": "同批簇首币触发破站回线时须联动收口同组风险"
+      }
+    },
+    {
+      "case_id": "T05",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "ETH-USDT-SWAP",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-22",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多失败 · ETH · 逆风同批触损",
+      "summary": "04:15 同批头部、10:30 破颈（RR 1.25），欧易逐仓多单 [已脱敏仓位] 13:27:09 触损 1472.65（13:25 最低打到 1462.40）。证明逆风期主流大币一样无法幸免。",
+      "absorbed": "印证历史诊断：BTC 空头反抽期做多，主流币与山寨币同源共振扫损。",
+      "r_multiple": "-1.0R",
+      "cluster_id": "2026-12-22_0415_15m_IHS",
+      "error_tags": [
+        "counter_trend_cluster",
+        "cluster_overexposure"
+      ],
+      "images": [
+        "assets/charts/T05_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "04:15 同批头部、10:30 破颈（RR 1.25），主流币同样逆 BTC 空头",
+        "sizing": "与其余 4 币同向并发放大组合回撤",
+        "sl_move": "13:27:09 触损 1472.65（最低下探 1462.40）",
+        "tp_split": "未达 TP1 止损离场",
+        "cleanup": "证明逆风期主流大币一样无法幸免，须纳入同一风险组"
+      }
+    },
+    {
+      "case_id": "T04",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "TAOUSDT / TAO-USDT-SWAP",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-22",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多失败 · TAO · 逆风同批触损",
+      "summary": "04:15 同批头部、10:30 破颈（RR 2.16），欧易 39x 逐仓 [已脱敏仓位] 13:22 率先收强平预警（保证金率 298.66%），13:25:43 触损 165.51（官方止损 [已脱敏]）。",
+      "absorbed": "反哺重点：高弹性币种在 BTC 掉头时最先击穿止损，39x 杠杆需严格按 1.25× 强平安全缓冲核算。",
+      "r_multiple": "-1.0R",
+      "cluster_id": "2026-12-22_0415_15m_IHS",
+      "error_tags": [
+        "counter_trend_cluster",
+        "cluster_overexposure",
+        "no_native_sl_liq_risk"
+      ],
+      "images": [
+        "assets/charts/T04_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "04:15 同批头部、10:30 破颈（RR 2.16），高弹性山寨逆风做多",
+        "sizing": "欧易 39x 逐仓杠杆过高，13:22 率先收到强平预警（保证金率 298.66%）",
+        "sl_move": "13:25:43 触损 165.51（官方止损 165.512）",
+        "tp_split": "未及第一目标位即快速扫损",
+        "cleanup": "高弹性币种逆风期严控杠杆与相关性组限额"
+      }
+    },
+    {
+      "case_id": "T03",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "DOGEUSDT / DOGE-USDT-SWAP",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-22",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多失败 · DOGE · 逆风同批触损",
+      "summary": "04:15 同批头部、11:00 破颈（RR 1.23），欧易 33x 逐仓 [已脱敏仓位] 13:28 收强平预警（保证金率 297.69%），13:35:56 触及止损 [已脱敏]（币安官方止损 [已脱敏]）。",
+      "absorbed": "反哺重点：高杠杆虽未爆仓但接近强平预警线，叠加同批 5 币共振放大组合回撤。",
+      "r_multiple": "-1.0R",
+      "cluster_id": "2026-12-22_0415_15m_IHS",
+      "error_tags": [
+        "counter_trend_cluster",
+        "cluster_overexposure",
+        "no_native_sl_liq_risk"
+      ],
+      "images": [
+        "assets/charts/T03_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "04:15 同批头部、11:00 破颈（RR 1.23）逆 BTC 空头做多",
+        "sizing": "欧易 33x 高杠杆叠加同批 5 币共振，13:28 触发强平预警（保证金率 297.69%）",
+        "sl_move": "13:35:56 触及止损 0.04704（险些逼近强平线）",
+        "tp_split": "未达 TP1 即止损",
+        "cleanup": "反哺强化：严格按 1.25× 安全缓冲核定最高整数杠杆"
+      }
+    },
+    {
+      "case_id": "T02",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "SHIB (1000SHIBUSDT / SHIB-USDT-SWAP)",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-22",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多失败 · SHIB · 逆风同批触损",
+      "summary": "04:15 与其余4币同根头部、10:30 借 BTC 弱反抽破颈（RR 2.09），13:35 BTC 跳水同步打穿官方止损（币安 0.00309125 / 欧易单币 0.000003091，欧易 [已脱敏仓位] 13:35:57 触损）。",
+      "absorbed": "反哺落地：跨所计价倍数差异双列对照 + 逆风同批相关性风险组限选1笔（减半风险档）。",
+      "r_multiple": "-1.0R",
+      "cluster_id": "2026-12-22_0415_15m_IHS",
+      "error_tags": [
+        "counter_trend_cluster",
+        "cluster_overexposure",
+        "counter_trend_full_size"
+      ],
+      "images": [
+        "assets/charts/T02_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "04:15 同批头部、10:30 借 BTC 弱反抽破颈（RR 2.09），未识别跨所 1000× 计价差异前易混淆",
+        "sizing": "逆风期与其余 4 币同向叠加开多，组合风险放大",
+        "sl_move": "13:35 BTC 跳水同步击穿官方止损（币安 0.00309125 / 欧易 0.000003091）",
+        "tp_split": "未达 TP1 即全线触损",
+        "cleanup": "反哺落地：双所倍数对照 + 同批相关性风险组逆风限选 1 笔"
+      }
+    },
+    {
+      "case_id": "T01",
+      "category": "good_practice",
+      "ledger_type": "official_oos",
+      "symbol": "ENAUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-22",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m头肩顶做空成功 · ENA · 顺势TP1与TP2落袋锁盈",
+      "summary": "顺 BTC 1H/15m 空头排列，均价 0.12284（[已脱敏仓位]），TP1 0.11931(50%)成交推保本、扛住上午反抽后借 BTC 下砸成交 TP2 0.11751(30%)，20%底仓([已脱敏仓位])无空窗锁盈 0.11931 + 挂 2.0H TP3 0.11578。",
+      "absorbed": "已落地：2026-12-22 13:09 拍板「两步移损 + 20%底仓 2.0H TP3 双轨」并完成首次实战锁盈。",
+      "r_multiple": "+2.0R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/T01_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "顺 BTC 1H/15m 空头排列，15m 标准头肩顶破颈均价 0.12284 入场",
+        "sizing": "严守单笔最大可亏上限，逐仓原生止损在强平内侧",
+        "sl_move": "TP1 成交无空窗推含费保本；TP2 成交无空窗推至 0.11931 锁正盈",
+        "tp_split": "50% TP1(0.11931) + 30% TP2(0.11751) 落袋，20% 底仓挂 2.0H TP3(0.11578)",
+        "cleanup": "先挂新损生效再撤旧损，全程双轨托管零漏单"
+      }
+    },
+    {
+      "case_id": "M13",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "CASHCATUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-11",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m头肩顶失败 · CASHCAT · 高周期1H不看跌与低量与破颈十字星",
+      "summary": "图上蓝字三问：① 高维 1H 低点抬升并不看跌；② 合约不稳定、总成交量不足；③ 破颈十字星放量反抽。直接催生高周期趋势门、流动性过滤与破颈 K 线实体质量评分。",
+      "absorbed": "已吸收：15m 做空高周期 1H EMA20/60 否决门 + 破颈量能与实体分阶段标注。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "fake_volume_break",
+        "counter_trend_cluster"
+      ],
+      "images": [
+        "assets/charts/M13_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "15m 破颈十字星放量反抽 + 高维 1H 低点抬升并不看跌 + 流动性不足",
+        "sizing": "高周期逆势叠加低量合约不该开仓",
+        "sl_move": "破颈即止跌反抽打穿止损",
+        "tp_split": "无空头延续空间",
+        "cleanup": "催生 1H EMA20/60 趋势否决门 + 流动性过滤 + 破颈量能实体评分"
+      }
+    },
+    {
+      "case_id": "M05",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "DGAI",
+      "tf": "1H",
+      "side": "池塘过滤",
+      "date": "2026-12-11",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "1H控盘插针 · DGAI · 低成交量小资金控盘移出筛选池",
+      "summary": "文件名直定红线「不符合市场规律、成交量过低、可小资金控盘的都从筛选池移走」：DGAI 1H 横盘突拉天地针至 0.858 又砸回 0.76，技术形态完全失效。",
+      "absorbed": "反哺强化：在扫描池准入中持续剔除低流动性/异常天地针控盘合约。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "fake_volume_break"
+      ],
+      "images": [
+        "assets/charts/M05_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "DGAI 1H 低成交量小资金控盘，横盘突拉天地针至 0.858 又砸回 0.76",
+        "sizing": "此类控盘币严禁进入筛选与交易池",
+        "sl_move": "天地针令常规止损与技术结构彻底失效",
+        "tp_split": "无有效技术盈亏比",
+        "cleanup": "建立流动性/异常插针剔除池塘红线"
+      }
+    },
+    {
+      "case_id": "H07",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "STRKUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-11",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m头肩顶 · STRK · 推送滞后错失1272与颈线上翘优势总结",
+      "summary": "三栋红字：① 推送时已到 fib 1.272–1.618 错失入场；② 颈线上翘且右肩更低比颈线下翘更具止盈优势；③ 确立横向跨度 + 颈线水平夹角门 + 左右肩高度与颈线关系三项核心评估。",
+      "absorbed": "已吸收：未入场先触 fib 1.0 静默作废 + 空间近尽降级 + 夹角门 [-6°,+9°] 已切产。",
+      "r_multiple": "+0.5R",
+      "cluster_id": null,
+      "error_tags": [
+        "tail_wave_chase"
+      ],
+      "images": [
+        "assets/charts/H07_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "推送滞后，送达时已逼近 fib 1.272–1.618 错失最佳入场",
+        "sizing": "因空间近尽放弃追单",
+        "sl_move": "若追单则止损距过大、盈亏比恶化",
+        "tp_split": "错失主跌段，总结颈线上翘+右肩更低优势",
+        "cleanup": "已落地空间近尽降级与首破预警"
+      }
+    },
+    {
+      "case_id": "M11",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "ESPUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m头肩顶失败 · ESP · 不追空与触fib1不接回踩与横盘超时效三条纪律",
+      "summary": "图上蓝字立三条执行铁律：① 无回踩不错过追空；② 已到 fib 1–1.272 再回踩颈线禁入场；③ 破颈横盘时间跨度远大于形态自身跨度时必须超时效手动离场、严禁二次加挂。",
+      "absorbed": "已吸收：未回踩不追 + 触 fib 1.0 撤单 + 超时效关票与强撤挂单已切产。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "tail_wave_chase",
+        "residual_orders"
+      ],
+      "images": [
+        "assets/charts/M11_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "15m 头肩顶破颈横盘超形态自身跨度，立下不追空/触fib1不接/超时效离场三条铁律",
+        "sizing": "严禁超时效后二次加挂",
+        "sl_move": "横盘拖垮动能后反抽扫损",
+        "tp_split": "未在有效时间窗内走出延续",
+        "cleanup": "已切产未回踩不追 + 触 fib 1.0 撤单 + 超时效关票"
+      }
+    },
+    {
+      "case_id": "M10",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "JCTUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "1H头肩顶失败 · JCT · 颈线上翘过大右肩高于左肩且TP1太远",
+      "summary": "图上蓝字：颈线上翘角度过大 + 右肩高于左肩 + TP1 设超 1.618，走到 fib 1–1.272 直接反弹打到头部止损。",
+      "absorbed": "已吸收：颈线夹角门 [-6°, +9°] + 弱结构黄灯（高右肩/上倾颈线）+ 第一止盈落回 fib 1.272。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase",
+        "missed_be_lock"
+      ],
+      "images": [
+        "assets/charts/M10_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 头肩顶颈线上翘角度过大 + 右肩高于左肩（三弱结构）",
+        "sizing": "弱结构叠加 TP1 设超 1.618 过远",
+        "sl_move": "走到 fib 1.0–1.272 未落袋保护，直接反弹打到头部止损",
+        "tp_split": "贪远目标错失 1.0–1.272 落袋窗口",
+        "cleanup": "落地颈线夹角门 [-6°,+9°] + 弱结构黄灯 + TP1 落回 fib 1.272"
+      }
+    },
+    {
+      "case_id": "M09",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "PIEVERSEUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m头肩顶失败 · PIEVERSE · 紧凑不对称小头肩误入场未手动离场",
+      "summary": "图上蓝字：绿色紧凑小头肩不对称，后面红色大头肩更稳但从未破颈；前期按紧凑型限价入场且未手动止损离场导致扫损。",
+      "absorbed": "已吸收：横向对称度淘汰 + 主周期破站回线减仓/离场风控。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase",
+        "stale_neckline_illusion"
+      ],
+      "images": [
+        "assets/charts/M09_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "误按绿色紧凑不对称小头肩入场，后面红色大头肩从未破颈",
+        "sizing": "小结构不对称仍挂限价入场",
+        "sl_move": "站回颈线后未手动止损离场导致最终扫损",
+        "tp_split": "未达目标即被反向拉穿",
+        "cleanup": "已吸收横向对称度淘汰 + 主周期破站回线减仓/离场风控"
+      }
+    },
+    {
+      "case_id": "M08",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "SHIBUSDT",
+      "tf": "1H",
+      "side": "倒头肩做多",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "1H倒头肩失败 · SHIB · 走到fib1以上掉头反转误接挂单",
+      "summary": "图上蓝字「做多走到斐波那契 1 倍以上后掉头反转，而不是回攻颈线，时机已过不能入场，请仓位管理员和执行员千万注意」：与 IRYS 多空镜像一致的铁证。",
+      "absorbed": "已吸收：多空镜像「触 fib 1.0 即撤挂单/作废」已落地。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "tail_wave_chase",
+        "residual_orders"
+      ],
+      "images": [
+        "assets/charts/M08_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 倒头肩走到 fib 1.0 以上后掉头反转，误接原颈线挂单",
+        "sizing": "多空镜像同样违反触 fib 1.0 撤单规则",
+        "sl_move": "反转下跌直接打穿止损",
+        "tp_split": "行情已走完一倍延伸，时机已过",
+        "cleanup": "多空镜像统一触 fib 1.0 即撤单作废"
+      }
+    },
+    {
+      "case_id": "H04",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "ARBUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m倒头肩失败 · ARB · 上升小回调凑数当右肩导致止损",
+      "summary": "三栋蓝字：右肩跨度与头部价格相差太大，不是有效起落而是上升趋势小回调凑数，结果无法止盈反被止损；要求用横向/纵向/夹角/破位回踩打分淘汰不合格形态。",
+      "absorbed": "已吸收：cull_decision 淘汰门 + 弱形慎试（形态质量优先于贴颈，不凑数）已切产。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/H04_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "把上升小回调凑数当右肩，横向与头部比例失衡",
+        "sizing": "不该入场的弱形仍按常规入场",
+        "sl_move": "未能走出延续，直接反抽打穿止损",
+        "tp_split": "未达 TP1 即止损出局",
+        "cleanup": "已接入 cull_decision 淘汰门 + 弱形慎试"
+      }
+    },
+    {
+      "case_id": "H03",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "LITUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m倒头肩成功但不完美 · LIT · 右肩偏小但放量破颈走完",
+      "summary": "三栋蓝字：夜间推送成功案例，唯一缺点是右肩偏小不对称；但破颈成交量和价格完美，要求把破颈量能与回调（破/不破颈线）列为形态补充加分项。",
+      "absorbed": "已吸收：破颈分阶段量能标注 + 弱右肩黄灯标注已落地。",
+      "r_multiple": "+1.3R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/H03_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "夜间推送放量破颈入场，右肩偏小不对称",
+        "sizing": "弱右肩降档控风险",
+        "sl_move": "按官方止损执行",
+        "tp_split": "破颈量能强劲走完目标，但未达完美对称标准",
+        "cleanup": "正常归零"
+      }
+    },
+    {
+      "case_id": "H02",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "CTUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-10",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m倒头肩 · CTU · 形态认可但需补峰谷对称与反转K线标注",
+      "summary": "三栋蓝字：基本认可，但强调①左肩起点/右肩终点与头部横向跨度对称且丝滑起落；②峰谷若是单根极值不如吞没/乌云盖顶等结构性反转K线，识别到应标出并加分。",
+      "absorbed": "部分吸收：横向对称度已纳入评分；反转K线仅作辅助标注（实证反向，不设硬门）。",
+      "r_multiple": "+1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/H02_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "形态基本认可，但峰谷偏单根极值",
+        "sizing": "控制轻仓试单",
+        "sl_move": "按官方止损执行",
+        "tp_split": "走完基础目标但需补峰谷对称与反转K线标注",
+        "cleanup": "正常归零"
+      }
+    },
+    {
+      "case_id": "H12",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "FFUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-09",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m头肩顶淘汰反例 · FF · 纵横极度不对称需直接淘汰",
+      "summary": "三栋红字：纵横都极度不对称的伪头肩必须直接淘汰而非仅标注比例；明确 100 分权重原则「形态占最多，成交量次之，RSI/MACD 等技术指标更次」。",
+      "absorbed": "已吸收：形态质量权重主次原则与淘汰过滤门已固化。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/H12_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "纵横极度不对称的伪头肩反例",
+        "sizing": "明确必须直接淘汰不入场",
+        "sl_move": "伪结构无有效颈线支撑/压制",
+        "tp_split": "确立 100 分权重：形态 > 成交量 > 指标",
+        "cleanup": "已写入淘汰过滤硬门"
+      }
+    },
+    {
+      "case_id": "H10",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "JUPUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-09",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m倒头肩 · JUP · 形态完美但通知滞后快到TP1才推",
+      "summary": "三栋红字：认可每个认肩点，但通知严重滞后、快到 TP1 才推送，导致连回踩都不知道而错失机会。",
+      "absorbed": "已吸收：独立高频小周期盯盘 + 15m 首根破颈轻量预备预警 + 空间近尽标注已落地。",
+      "r_multiple": "+0.4R",
+      "cluster_id": null,
+      "error_tags": [
+        "tail_wave_chase"
+      ],
+      "images": [
+        "assets/charts/H10_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "形态完美但推送滞后至快到 TP1 才提醒",
+        "sizing": "未追高，错失回踩入场窗口",
+        "sl_move": "无机会以优盈亏比挂止损",
+        "tp_split": "未能吃到完整 50/30/20 盈利段",
+        "cleanup": "已拆分独立高频小周期盯盘提速"
+      }
+    },
+    {
+      "case_id": "H05",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "HBARUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-09",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m倒头肩做多成功 · HBAR · 左肩校准与破颈首推不踏空",
+      "summary": "三栋红字标注：① 左肩应取最低点更合适；② 破颈线第一时间通知，配合小级别形态入场，防止不回踩直接打到 fib 1.0/1.272/1.618 目标位。",
+      "absorbed": "已吸收：2026-12-22 10:00 放开 15m 首根收盘破颈发 1 条轻量挂单预备预警 + 左肩极值校准。",
+      "r_multiple": "+2.1R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/H05_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "左肩取极值校准，15m 首破即预警防踏空",
+        "sizing": "轻仓预备观察 + 小周期确认入场",
+        "sl_move": "右肩外侧止损未受威胁",
+        "tp_split": "直奔 fib 1.0 / 1.272 / 1.618 全段兑现",
+        "cleanup": "全平后清理条件单"
+      }
+    },
+    {
+      "case_id": "H01",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "BTCUSDT",
+      "tf": "1H",
+      "side": "倒头肩做多",
+      "date": "2026-12-07",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "1H倒头肩做多成功 · BTC · 标准结构破颈直达fib1272",
+      "summary": "标准左肩/头/右肩对称结构，破颈后回踩确认，放量拉升依次突破 fib 1.0(46,707) 与 fib 1.272(47,850)。",
+      "absorbed": "已吸收：作为倒头肩高周期标准形态与三段止盈（fib 1.272 第一止盈）范本。",
+      "r_multiple": "+1.8R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/H01_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "标准 1H 倒头肩破颈回踩确认入场",
+        "sizing": "按 1H 标准可亏上限分批入场",
+        "sl_move": "官方右肩外侧止损，破位后结构稳固",
+        "tp_split": "依次击穿 fib 1.0(46,707) 与 fib 1.272(47,850) 落袋",
+        "cleanup": "趋势延续后按计划完成平仓核零"
+      }
+    },
+    {
+      "case_id": "H09",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "MYXUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-05",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "1H头肩顶做空成功 · MYX · 大右肩嵌套小头肩共振暴跌",
+      "summary": "大 1H 头肩顶的右肩内部再套一个小头肩顶，大小周期共振破颈后暴跌 38.75%。",
+      "absorbed": "已吸收：右肩反转结构与大小周期共振加分参考。",
+      "r_multiple": "+3.0R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/H09_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 大右肩嵌套小头肩共振破颈入场",
+        "sizing": "共振高质量形态标准档",
+        "sl_move": "止损稳守小头肩右肩外侧，盈利后移损锁盈",
+        "tp_split": "主跌段跌幅 38.75%，20% 底仓充分奔跑",
+        "cleanup": "结构破坏后全平归零"
+      }
+    },
+    {
+      "case_id": "H08",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "AAVEUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-05",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "1H头肩顶做空成功 · AAVE · 高周期顺势放量破颈",
+      "summary": "1H 大周期标准头肩顶，右肩略低于左肩、颈线微下倾，破颈放量长阴配 MACD/RSI 空头共振。",
+      "absorbed": "已吸收：高周期头肩顶顺势做空质量基准。",
+      "r_multiple": "+1.9R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/H08_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 顺势放量长阴破颈配 MACD/RSI 共振",
+        "sizing": "高周期顺势标准档",
+        "sl_move": "右肩低于左肩，官方止损清晰",
+        "tp_split": "按 50/30/20 分批止盈兑现",
+        "cleanup": "平仓后双清残单"
+      }
+    },
+    {
+      "case_id": "M06",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "BERAUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-04",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "15m头肩顶失败 · BERA · 左肩不对称未破颈提前赌单",
+      "summary": "文件名自省「左肩极其不对称，没有破颈线，不要赌，委托过早」：未破颈线即提前挂 [已脱敏仓位]限价空单（风险已脱敏），属于违纪提前赌博入场。",
+      "absorbed": "已吸收：强制「未有效破颈线不进场、不进跟踪池」硬规则。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/M06_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "左肩极其不对称且尚未破颈线即提前挂限价单赌空",
+        "sizing": "违纪提前入场承担不必要止损",
+        "sl_move": "未破颈线被拉升直接扫损",
+        "tp_split": "未形成有效突破，谈不上止盈",
+        "cleanup": "锁死「未有效破颈不推送、不入场、不进跟踪池」硬规则"
+      }
+    },
+    {
+      "case_id": "H11",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "BLESSUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-04",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "15m头肩顶 · BLESS · 不同右肩选点导致颈线斜率分化",
+      "summary": "同一段行情中红/绿两种右肩与颈线画法对比，展示右肩选点偏差如何导致颈线角度与止损位截然不同。",
+      "absorbed": "已吸收：颈线夹角门与右肩对称性评分基准。",
+      "r_multiple": "+0.6R",
+      "cluster_id": null,
+      "error_tags": [
+        "stale_neckline_illusion"
+      ],
+      "images": [
+        "assets/charts/H11_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "红/绿两种右肩画法导致颈线斜率分化",
+        "sizing": "右肩选点分歧影响止损距与仓位核算",
+        "sl_move": "斜率不同造成官方止损位差异明显",
+        "tp_split": "方向正确但结构定义需统一夹角门",
+        "cleanup": "已固化颈线夹角门与右肩对称基准"
+      }
+    },
+    {
+      "case_id": "H06",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "BTCUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-03",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "15m头肩顶做空成功 · BTC · 破颈回踩后放量暴跌",
+      "summary": "教科书级 15m 头肩顶，破颈线 58,976.75 后窄幅回踩不破颈线，随后放量砸至 56,393。",
+      "absorbed": "已吸收：顺势头肩顶回踩颈线确认入场核心范本。",
+      "r_multiple": "+2.2R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/H06_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "15m 破颈 58,976.75 后窄幅回踩颈线入场",
+        "sizing": "顺势标准档位执行",
+        "sl_move": "回踩不破颈线，第一止盈后推含费保本",
+        "tp_split": "放量下砸至 56,393 兑现完整主跌段",
+        "cleanup": "止盈落袋并清零挂单"
+      }
+    },
+    {
+      "case_id": "M14",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "SUIUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-01",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "1H头肩顶失败 · SUI · 01入场挂单",
+      "summary": "1H 空单 [已脱敏仓位]（止损与止盈目标 0.6189），跌到 fib 1.0(0.638) 附近反复磨底未分批落袋与收紧保护，最终反抽突破右肩扫损。",
+      "absorbed": "已吸收：到 fib 1.0 后撤加仓单 + 收紧至最近反抽极值保护 + 50% 第一批提前落袋。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "missed_be_lock"
+      ],
+      "images": [
+        "assets/charts/M14_01.jpg",
+        "assets/charts/M14_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 头肩顶空单按计划入场",
+        "sizing": "按单笔止损控仓，但未做三段分批落袋",
+        "sl_move": "跌到 fib 1.0(0.638) 反复磨底未收紧至反抽极值保护",
+        "tp_split": "原止盈 0.6189 未触及即 V 反突破右肩扫损",
+        "cleanup": "已吸收到 fib 1.0 撤加仓单 + 收紧保护 + 50% 第一批提前落袋"
+      }
+    },
+    {
+      "case_id": "M12",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "LTCUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-11-30",
+      "iso_week": "2026-W49",
+      "month": "2026-11",
+      "title": "1H头肩顶失败 · LTC · 右肩跨度太小把微调当右肩误入场",
+      "summary": "图上蓝字：右肩跨度太小、与头部比例夸张，只是下降过程的小微调而非有效右肩；后续走出的红色大右肩才更标准、颈线更平。",
+      "absorbed": "已吸收：右肩横向跨度最小比例过滤 + 弱形慎试标注。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/M12_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 右肩跨度太小、把下降过程微调误当右肩入场",
+        "sizing": "误认右肩导致止损过窄且颈线失真",
+        "sl_move": "随后走出的大右肩直接扫掉早期微调空单",
+        "tp_split": "真正标准大右肩在扫损后才成型",
+        "cleanup": "已吸收右肩横向跨度最小比例过滤 + 弱形慎试"
+      }
+    },
+    {
+      "case_id": "M02",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "MMTUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-11-30",
+      "iso_week": "2026-W49",
+      "month": "2026-11",
+      "title": "15m头肩顶 · MMT · 破颈止盈漏推校准样本",
+      "summary": "文件名要点「mmt也止盈了，当时也不给推送」：标准 15m 头肩顶破颈暴跌 -7.06% 直达止盈，当时因门槛/扫描缺口漏推。",
+      "absorbed": "已吸收：五浪改为辅助标注不拦单 + 扫描覆盖率加固。",
+      "r_multiple": "+1.9R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/M02_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "标准 15m 头肩顶破颈暴跌 -7.06%（早期因门槛/五浪漏推）",
+        "sizing": "标准顺势档位参考",
+        "sl_move": "结构稳固未反抽",
+        "tp_split": "直达止盈目标",
+        "cleanup": "已将五浪改为辅助标注不拦单"
+      }
+    },
+    {
+      "case_id": "M01",
+      "category": "good_practice",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "AVAXUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-11-30",
+      "iso_week": "2026-W49",
+      "month": "2026-11",
+      "title": "15m头肩顶 · AVAX · 形态标准漏推校准样本",
+      "summary": "文件名要点「avax没有给我推送，而形态很好」：标准左肩/头/右肩+微上倾颈线，破颈放量直达目标位 6.26 止盈，早期因扫描漏推未送达。",
+      "absorbed": "已吸收：后续补齐漏推校准与 GitHub Actions 定时扫描稳定链路。",
+      "r_multiple": "+1.8R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/M01_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "标准 15m 头肩顶+微上倾颈线放量破颈（早期漏推校准样本）",
+        "sizing": "标准顺势档位参考",
+        "sl_move": "破颈后一路顺畅下行",
+        "tp_split": "直达目标位 6.26 止盈",
+        "cleanup": "已补齐 GitHub Actions 稳定扫描链路防漏推"
+      }
+    },
+    {
+      "case_id": "M07",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "IRYSUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-11-28",
+      "iso_week": "2026-W48",
+      "month": "2026-11",
+      "title": "15m头肩顶失败 · IRYS · 01限价挂单未撤",
+      "summary": "文件名要点「irys到目标位后，不应在限价进场」：价格先一针砸穿 fib 1.0(0.01544)/1.272(0.01530) 后未撤 [已脱敏仓位]限价单，反抽成交即扫损。",
+      "absorbed": "已吸收：直接催生「未入场先触 fib 1.0 静默作废 & 强撤未成交挂单」铁律（注：irysusdt失败/09.54.22 为同字节重复副本）。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "tail_wave_chase",
+        "residual_orders"
+      ],
+      "images": [
+        "assets/charts/M07_01.jpg",
+        "assets/charts/M07_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "价格先一针砸穿 fib 1.0(0.01544)/1.272(0.01530) 才反抽",
+        "sizing": "未及时撤销原颈线限价挂单导致反抽被动接盘",
+        "sl_move": "目标已兑现后的反抽直接扫损",
+        "tp_split": "错把目标后反转当回踩",
+        "cleanup": "落地「未入场先触 fib 1.0 静默作废 + 强撤未成交挂单」铁律"
+      }
+    },
+    {
+      "case_id": "M04",
+      "category": "good_imperfect",
+      "ledger_type": "live_manual",
+      "symbol": "NESUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-11-28",
+      "iso_week": "2026-W48",
+      "month": "2026-11",
+      "title": "1H头肩顶 · NES · 01当初入场挂单",
+      "summary": "文件名要点「nes应该在一倍处止盈」：方向与入场全对，但把止盈设在 0.2057（远超 fib 1.0 的 0.2311），跌到一倍未落袋也未保本，随后 V 型反转拉至 0.285 盈利变亏损。",
+      "absorbed": "已吸收：三段止盈（50% 在 fib 1.272/1.0 附近先落袋推保本）+ 触 fib 1.0 防回吐指引。",
+      "r_multiple": "-0.5R",
+      "cluster_id": null,
+      "error_tags": [
+        "missed_be_lock"
+      ],
+      "images": [
+        "assets/charts/M04_01.jpg",
+        "assets/charts/M04_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 头肩顶方向与入场价格均准确",
+        "sizing": "仓位合规，但未拆三段止盈",
+        "sl_move": "跌到 fib 1.0(0.2311) 未落袋也未推保本保护",
+        "tp_split": "止盈目标过远(0.2057)，V 型反转拉至 0.285 盈利变亏损",
+        "cleanup": "直接催生 50% 第一批提前落袋 + TP1 后无空窗推含费保本"
+      }
+    },
+    {
+      "case_id": "M03",
+      "category": "good_practice",
+      "ledger_type": "live_manual",
+      "symbol": "FILUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-11-28",
+      "iso_week": "2026-W48",
+      "month": "2026-11",
+      "title": "15m头肩顶成功 · FIL · 01入场挂单",
+      "summary": "成对入场与后期走势：限价空单 [已脱敏仓位]（目标位 0.5174），破颈后一路跌穿 fib 1.0/1.272/1.618 直下 0.504，验证标准头肩顶顺势高胜率与留 20% 底仓奔跑价值。",
+      "absorbed": "已吸收：固化 50%/30%/20% 三段止盈 + 底仓双轨奔跑。",
+      "r_multiple": "+2.4R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/M03_01.jpg",
+        "assets/charts/M03_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "15m 头肩顶标准限价空单入场",
+        "sizing": "按计划止损位控仓入场",
+        "sl_move": "破颈后持续单边下跌，移损锁盈顺畅",
+        "tp_split": "跌穿 fib 1.0/1.272/1.618 直下 0.504，验证 20% 底仓奔跑价值",
+        "cleanup": "平仓归零，固化 50/30/20 三段止盈规则"
+      }
+    },
+    {
+      "case_id": "M16",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "WLDUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-11-27",
+      "iso_week": "2026-W48",
+      "month": "2026-11",
+      "title": "1H头肩顶失败 · WLD · 01差临门一脚未触fib1反转",
+      "summary": "1H 头肩顶破颈后跌至 0.223（距 fib 1.0 的 0.22007 仅一步之遥）即反抽扫损；币安 7x 逐仓 [已脱敏仓位] 止损平仓（-44.70%，金额已脱敏），验证单笔严控可亏上限的价值。",
+      "absorbed": "已吸收：单笔新单单笔最大可亏硬顶，正常止损不伤筋骨。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/M16_01.jpg",
+        "assets/charts/M16_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 头肩顶标准结构破颈入场（币安 7x 逐仓）",
+        "sizing": "严格控制单笔可亏上限（好形偶发触损，非违规）",
+        "sl_move": "跌至 0.223 差临门一脚未触 fib 1.0(0.22007) 即反抽按计划止损",
+        "tp_split": "未达第一止盈位，亏损可控（-44.70%，金额已脱敏）",
+        "cleanup": "正向验证单笔可亏硬顶价值：好形偶发止损不伤筋骨"
+      }
+    },
+    {
+      "case_id": "M15",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "ICPUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-11-23",
+      "iso_week": "2026-W48",
+      "month": "2026-11",
+      "title": "15m双头肩失败 · ICP · 01仓位与红字复盘",
+      "summary": "图上红字+实盘铁证：三次入场（1.888/1.872/1.890）叠加大小头肩混淆，导致 [已脱敏仓位] 空单在 17:19:55 触发强平委托（破产价 1.946，亏损达 -73.58%（含强平清算费，金额已脱敏））。确立「以小头肩为主参考 + 禁浮亏加仓 + 1.25× 强平缓冲」铁律。",
+      "absorbed": "已吸收：1.25× 最高安全整数杠杆公式 + 原生 STOP_MARKET 在强平内侧 + 禁亏损加仓全部锁死。",
+      "r_multiple": "-3.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "loss_averaging",
+        "no_native_sl_liq_risk",
+        "over_risk_cap"
+      ],
+      "images": [
+        "assets/charts/M15_01.jpg",
+        "assets/charts/M15_02.jpg",
+        "assets/charts/M15_03.jpg",
+        "assets/charts/M15_04.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "大小头肩混淆，三次浮亏加仓（1.888 / 1.872 / 1.890）",
+        "sizing": "违纪浮亏加仓叠加无强平内侧原生止损，风险失控超限",
+        "sl_move": "17:19:55 触发强平委托（破产价 1.946，收益率 -73.58%，金额已脱敏）",
+        "tp_split": "全程逆势扛单直至爆仓清算",
+        "cleanup": "锁死三大铁律：禁亏损加仓 + 1.25× 安全杠杆 + 原生 STOP_MARKET 强平内侧"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="交易思想库" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <title>头肩交易思想库 · HS Review Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/icon-192.png" alt="Logo" class="brand-logo" />
+        <div>
+          <h1>头肩交易思想库 <span class="badge-live">PWA</span></h1>
+          <p class="subtitle" id="headerMeta">加载中...</p>
+        </div>
+      </div>
+      <nav class="tabs" id="mainTabs" role="tablist">
+        <button class="tab-btn active" data-tab="radar" role="tab">🚨 犯错雷达</button>
+        <button class="tab-btn" data-tab="cases" role="tab">📚 三类案例</button>
+        <button class="tab-btn" data-tab="periodic" role="tab">📅 周/月复盘</button>
+        <button class="tab-btn" data-tab="calc" role="tab">🧮 抄单与核对</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 重复犯错雷达 -->
+    <section id="tab-radar" class="tab-panel active">
+      <div class="kpi-grid" id="radarKpis"></div>
+      <div class="toolbar">
+        <div class="pill-group" id="radarGroupFilter">
+          <button class="pill active" data-group="all">全部 12 项红线</button>
+          <button class="pill" data-group="pattern">形态结构 (5)</button>
+          <button class="pill" data-group="risk_exec">风控与执行 (7)</button>
+        </div>
+        <div class="legend">
+          <span class="dot red"></span>红灯：近10单出现或7天复发≥2次
+          <span class="dot yellow"></span>黄灯：已封堵且连10–19单零复发
+          <span class="dot green"></span>绿灯：连≥20单零复发（复发自动翻红）
+        </div>
+      </div>
+      <div class="radar-grid" id="radarGrid"></div>
+    </section>
+
+    <!-- TAB 2: 三类案例思想库 -->
+    <section id="tab-cases" class="tab-panel">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="filter-bar">
+        <select id="filterLedger" aria-label="来源账本">
+          <option value="all">全部来源账本</option>
+          <option value="official_oos">官方信号主账 (OOS)</option>
+          <option value="live_manual">实盘副账</option>
+          <option value="ad_hoc_shot">历史截图档案</option>
+        </select>
+        <select id="filterTf" aria-label="周期">
+          <option value="all">全部周期</option>
+          <option value="15m">15m</option>
+          <option value="1H">1H</option>
+          <option value="4H">4H</option>
+        </select>
+        <select id="filterSide" aria-label="方向">
+          <option value="all">全部方向</option>
+          <option value="头肩顶做空">头肩顶做空</option>
+          <option value="倒头肩做多">倒头肩做多</option>
+          <option value="池塘过滤">池塘过滤</option>
+        </select>
+        <select id="filterTag" aria-label="错误标签">
+          <option value="all">全部错误标签</option>
+        </select>
+        <input id="filterSearch" type="search" placeholder="搜币种 / 标题 / 摘要..." />
+        <button id="btnResetFilters" class="btn-ghost">重置</button>
+      </div>
+      <div class="result-meta" id="casesMeta"></div>
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+
+    <!-- TAB 3: 每周 / 每月整体复盘 -->
+    <section id="tab-periodic" class="tab-panel">
+      <div class="oos-card" id="oosOverview"></div>
+      <div class="toolbar">
+        <div class="pill-group" id="periodicModeToggle">
+          <button class="pill active" data-mode="weekly">按周复盘 (ISO 周)</button>
+          <button class="pill" data-mode="monthly">按月复盘 (自然月)</button>
+        </div>
+        <span class="muted-note">自动按 review_ledger.json 动态统计 + 叠加结构化周报/月报结论</span>
+      </div>
+      <div class="periodic-list" id="periodicList"></div>
+    </section>
+
+    <!-- TAB 4: 跨所零心算抄单器 & 开单前核对条 -->
+    <section id="tab-calc" class="tab-panel">
+      <div class="calc-layout">
+        <div class="card checklist-card">
+          <div class="card-head">
+            <h2>✅ 下笔开单前强制核对条</h2>
+            <div class="head-actions">
+              <button id="btnCheckAll" class="btn-sm">全部确认</button>
+              <button id="btnResetChecks" class="btn-sm btn-ghost">清空勾选</button>
+            </div>
+          </div>
+          <p class="muted-note">可在「犯错雷达」页勾选任意高频红线同步至此；开单前逐条打勾防重犯。</p>
+          <div id="preTradeChecklist" class="checklist-items"></div>
+        </div>
+
+        <div class="card calc-card">
+          <div class="card-head">
+            <h2>🧮 跨所零心算抄单器</h2>
+            <button id="btnCopyPlan" class="btn-sm btn-primary">复制抄单摘要</button>
+          </div>
+          <div class="calc-form">
+            <label>
+              <span>交易方向</span>
+              <select id="cSide">
+                <option value="short">头肩顶做空 (SHORT)</option>
+                <option value="long">倒头肩做多 (LONG)</option>
+              </select>
+            </label>
+            <label>
+              <span>单笔最大可亏 (USDT)</span>
+              <input id="cRisk" type="number" step="0.5" min="1" value="10" />
+            </label>
+            <label>
+              <span>入场价 (参考所)</span>
+              <input id="cEntry" type="number" step="any" value="0.12284" />
+            </label>
+            <label>
+              <span>官方止损价 (右肩外侧)</span>
+              <input id="cStop" type="number" step="any" value="0.12478" />
+            </label>
+            <label>
+              <span>双边含费滑点率 (%)</span>
+              <input id="cFee" type="number" step="0.01" min="0" value="0.15" />
+            </label>
+            <label>
+              <span>币安相对欧易计价倍数</span>
+              <select id="cMult">
+                <option value="1">1×（两所同计价）</option>
+                <option value="1000">1000×（如币安 1000SHIB / 1000PEPE 对照欧易单币）</option>
+                <option value="10000">10000×（万倍计价对照）</option>
+              </select>
+            </label>
+          </div>
+          <div id="calcOutput" class="calc-output"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <div class="lb-content">
+      <img id="lbImg" src="" alt="复盘原图" />
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+  </div>
+
+  <footer class="footer">
+    <span>头肩交易思想库 · 仅作团队复盘与风控研究（公开库已全量隐私脱敏，零账户余额/UID/密钥）</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
