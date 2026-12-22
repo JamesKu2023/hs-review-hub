@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-22 16:05 (UTC+8)",
+  "updated_at_bj": "2026-12-22 16:35 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -185,6 +185,327 @@
       }
     },
     {
+      "case_id": "X12",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "FRAXUSDT",
+      "tf": "5m",
+      "side": "头肩顶做空（个人判断）",
+      "date": "2026-12-20",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "5m · FRAX · 突破右肩失败跌破颈线判断后续走势不支持",
+      "summary": "三栋蓝字「在此处我个人会认为突破右肩失败，并且跌破了颈线，我会入场，可是后续走势是不支持的，你觉得我的分析怎样？是否因为需要其他指标来验证，再入场？」第二张为后续走势与测量框。",
+      "absorbed": "待吸收：回攻右肩失败后入场需小周期指标确认。",
+      "r_multiple": "判断偏差",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/X12_01.jpg",
+        "assets/charts/X12_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "个人判断突破右肩失败并跌破颈线后入场",
+        "sizing": "—",
+        "sl_move": "后续走势不支持该判断",
+        "tp_split": "需其他指标验证再入场",
+        "cleanup": "回攻右肩失败入场增加指标确认"
+      }
+    },
+    {
+      "case_id": "X11",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "SAPIENUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-19",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "15m头肩顶 · SAPIEN · 右肩选取不符讨论不属于有效头肩",
+      "summary": "三栋黄字「关于最新推送的形态的建议：1 右肩应该选取我标注的位置，理由之前讨论过，这样标注的话这个不属于头肩结构了，应该过滤掉……」并要求统筹安排修正，每项任务不与其他任务混淆，无用代码、文件、程序该删删除、不留后患。",
+      "absorbed": "待吸收：右肩选点规则校准。",
+      "r_multiple": "结构不成立",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/X11_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "右肩选点与既有讨论不符",
+        "sizing": "按正确右肩标注则不属于头肩结构，应过滤",
+        "sl_move": "非有效头肩不应推送",
+        "tp_split": "—",
+        "cleanup": "清理无关代码文件，逐项修正"
+      }
+    },
+    {
+      "case_id": "X02",
+      "category": "good_practice",
+      "ledger_type": "live_manual",
+      "symbol": "DGAIUSDT",
+      "tf": "4H/1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-19",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "4H/1H头肩顶做空成功 · DGAI · 放量下跌至fib 1并下移止损锁盈",
+      "summary": "与 M05（12-11 DGAI 低量控盘插针）不是同一笔。4H/1H 头肩顶破颈后做空：12-19 建立空单并挂止损；12-20 价格放量下跌至 fib 1(0.7155) 附近，部分仓位止损已下移到盈利位锁盈，另分批挂止盈单（持仓张数与盈亏金额已遮罩脱敏）。顺势头肩顶做空成功并锁盈。",
+      "absorbed": "待吸收：高周期顺势头肩顶 + 盈利后下移止损锁盈范本；与 M05 低量控盘教训区分。",
+      "r_multiple": "盈利锁盈",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/X02_01.jpg",
+        "assets/charts/X02_02.jpg",
+        "assets/charts/X02_03.jpg",
+        "assets/charts/X02_04.jpg",
+        "assets/charts/X02_05.jpg",
+        "assets/charts/X02_06.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "4H/1H 顺势头肩顶破颈后做空",
+        "sizing": "按周期档位分批建仓（张数已脱敏）",
+        "sl_move": "12-20 浮盈后止损下移至盈利位，锁定正收益",
+        "tp_split": "分批止盈挂在 fib 1.0 附近及下方",
+        "cleanup": "锁盈后持续跟踪剩余仓位"
+      }
+    },
+    {
+      "case_id": "X10",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "TRXUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-18",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "15m头肩顶失败 · TRX · 左肩起点不符规则与颈线选点及一倍止盈",
+      "summary": "三栋红字标出「左肩起点」「右肩这里的问题」；「我的悟性：其实确定了左肩和右肩之后，就又了颈线……头部的起点的选择是关键……这样要重新审视我们的认肩和模型，并且落实马上修正和切产。在案例中，好在突破颈线的那根成交量不错，所以只是到了斐波那契一倍那里，后见走势可见，如果止盈不在1倍，很容易止损。」",
+      "absorbed": "待吸收：左肩起点/右肩终点与颈线交点校准；止盈至少覆盖 fib 1.0。",
+      "r_multiple": "未最大化",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase",
+        "missed_be_lock"
+      ],
+      "images": [
+        "assets/charts/X10_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "左肩起点与右肩选点不符规则，颈线随之偏移",
+        "sizing": "认肩模型需校准",
+        "sl_move": "破颈量能不错，价格只到 fib 1.0",
+        "tp_split": "止盈若不在 fib 1.0 易回吐止损",
+        "cleanup": "重新审视认肩并落实修正"
+      }
+    },
+    {
+      "case_id": "X05",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "MORPHOUSDT",
+      "tf": "5m",
+      "side": "倒头肩做多",
+      "date": "2026-12-18",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "5m倒头肩做多 · MORPHO · 破颈后小周期跟踪与回攻三次通知规则",
+      "summary": "三栋黄字规定破颈后的跟踪流程：小级别收盘站上颈线给出第二次通知并建议入场和止盈止损；跟踪期间回攻颈线、回攻颈线成功、回攻颈线失败都要通知（三次通知）；未成功和成功都要通知，并提示入场价格，入场价格采用斐波那契回调 0.618，从回踩 2 浪建议入场；回攻右肩失败时可市价加仓或继续跟踪。形态走出上涨，问题在通知流程不完整。",
+      "absorbed": "部分吸收：2026-12-19 15:38 小周期回攻颈线/右肩开始、成功、失败全流程提醒。",
+      "r_multiple": "走出但跟踪不全",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/X05_01.jpg",
+        "assets/charts/X05_02.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "小级别收盘站上颈线应给第二次通知并建议入场",
+        "sizing": "回踩入场参考 fib 0.618",
+        "sl_move": "回攻颈线开始/成功/失败三次通知",
+        "tp_split": "止盈按三浪止盈结构",
+        "cleanup": "通知流程不完整，已补齐全流程提醒"
+      }
+    },
+    {
+      "case_id": "X04",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "EBENUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-18",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · EBEN · 首次破颈与5m反攻颈线漏提醒错失入场",
+      "summary": "三栋黄字：此根 k 线首次破颈线，系统就要纳入观察池加紧观察；破颈提醒与首次破颈收盘站上颈线并进入跟踪状态时为何没有提示；进入跟踪后走出、后面又反攻颈线，为何 5 分钟级别反攻颈线也没有提醒；「你都不提醒，已经到了斐波那契1.272，已经没有入场的必要了」；本质要的是三浪的止盈结构，请统筹务必解决问题。形态本身走出并上涨，但提醒缺失导致错失入场。",
+      "absorbed": "部分吸收：2026-12-19 起破颈后小周期回攻颈线/右肩过程提醒；2026-12-22 10:00 放开 15m 首根收盘破颈轻量预警。",
+      "r_multiple": "错失入场（未成交）",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/X04_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "15m 倒头肩首次破颈应收进观察池并提醒",
+        "sizing": "未入场，提醒缺失导致错过",
+        "sl_move": "5m 反攻颈线过程未提醒",
+        "tp_split": "形态随后走到 fib 1.272，已无入场必要",
+        "cleanup": "送达链路问题归入提醒时效整改"
+      }
+    },
+    {
+      "case_id": "X03",
+      "category": "good_imperfect",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "ZETAUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-18",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "1H头肩顶做空止盈复盘 · ZETA · 主止盈应在fib 1.272平60%以上",
+      "summary": "三栋黄字「止盈复盘：下降趋势，颈线下倾斜，主要的止盈位应该在斐波那契1.272，而且目标位也接近这个位置，就应该60%以上仓位在此处平仓，然后止损下移到反攻颈线失败的高点 + 0.5atr」。方向正确、已盈利，但止盈位置与比例没有做到最优。",
+      "absorbed": "待吸收：止盈经验；与 50%/30%/20% 三段止盈规则对照。",
+      "r_multiple": "盈利未最大化",
+      "cluster_id": null,
+      "error_tags": [
+        "missed_be_lock"
+      ],
+      "images": [
+        "assets/charts/X03_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "下降趋势中颈线下倾的 1H 头肩顶做空，方向正确",
+        "sizing": "已盈利，但主止盈比例不足",
+        "sl_move": "应在 fib 1.272 平仓 ≥60% 后将止损下移到反攻颈线失败高点 + 0.5ATR",
+        "tp_split": "主止盈位应贴近 fib 1.272，而非更远目标",
+        "cleanup": "兑现后清理挂单"
+      }
+    },
+    {
+      "case_id": "X09",
+      "category": "failure_lesson",
+      "ledger_type": "live_manual",
+      "symbol": "ALGOUSDT",
+      "tf": "15m/5m",
+      "side": "头肩顶做空",
+      "date": "2026-12-17",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "15m/5m头肩顶止损复盘 · ALGO · 头部过高与五浪上涨非头肩下跌",
+      "summary": "空单持仓出现浮亏，止损价 0.09872（持仓张数与盈亏金额已遮罩脱敏）。三栋蓝字「今天这个止损复盘。是否头部相对左右肩的高度过高？它通过我们之前的过滤了吗？你研究一下头的价格和两肩价格之间的关系……看看是否需要调整门槛。这样很容易被反方向情况。不能出现。你看反攻颈线和右肩的过程是漂亮的五浪上涨推动浪的规则」。",
+      "absorbed": "待吸收：头部相对两肩突出度；反攻阶段五浪推动识别（按 2026-12-21 拍板仅作辅助标注，不作硬门）。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/X09_01.jpg",
+        "assets/charts/X09_02.jpg",
+        "assets/charts/X09_03.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "15m 头肩顶做空，头部相对两肩过高",
+        "sizing": "按持仓止损执行（张数已脱敏）",
+        "sl_move": "反攻颈线与右肩走出五浪上涨推动，触及止损 0.09872",
+        "tp_split": "未获下跌空间",
+        "cleanup": "研究头与两肩高度关系是否需调整门槛"
+      }
+    },
+    {
+      "case_id": "X08",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "ONDOUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-16",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "15m倒头肩做多失败 · ONDO · 大周期下跌不支持做多且形态不好",
+      "summary": "三栋蓝字「按照你今天推荐的做多头肩，也已经止损。如果龙头btc,eth为大趋势，如果都是大趋势空头，形态不好的倒头肩，也不能入场，因为大势不能违反，而且这个做多头肩也是在高纬周期的下跌状态，不支持做多，这一点你是否又忘记了？？？务必解决。」",
+      "absorbed": "重复出现的教训：逆大盘/高周期下跌中的倒头肩做多，与 12-22 SHIB/DOGE/TAO/ETH/ETC 逆风同批触损同类。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "counter_trend_cluster"
+      ],
+      "images": [
+        "assets/charts/X08_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "BTC/ETH 大趋势空头、高周期下跌中推荐倒头肩做多",
+        "sizing": "逆大盘形态不好不应入场",
+        "sl_move": "随后止损",
+        "tp_split": "逆势做多无延续",
+        "cleanup": "高周期趋势门须落实"
+      }
+    },
+    {
+      "case_id": "X07",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "ACTUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-16",
+      "iso_week": "2026-W51",
+      "month": "2026-12",
+      "title": "15m头肩顶失败 · ACT · 天量锤子线止损与低成交量易被操盘",
+      "summary": "三栋蓝字「复盘：一根天量锤子线止损，这种合约是不是因为成交量很小，容易被操盘，不符合市场规律。我们交流过，成交量不足的合约，不在我们的扫描池中，你有没有落实？？？」",
+      "absorbed": "重复出现的教训：与 M05 DGAI 低成交量小资金控盘同类，需核验流动性过滤是否落实。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "fake_volume_break"
+      ],
+      "images": [
+        "assets/charts/X07_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "低成交量合约进入扫描并做空",
+        "sizing": "流动性不足合约应被扫描池过滤",
+        "sl_move": "一根天量锤子线反向拉起触损",
+        "tp_split": "无空头延续",
+        "cleanup": "核验流动性过滤是否落实"
+      }
+    },
+    {
+      "case_id": "X06",
+      "category": "failure_lesson",
+      "ledger_type": "ad_hoc_shot",
+      "symbol": "AEONUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-11",
+      "iso_week": "2026-W50",
+      "month": "2026-12",
+      "title": "15m头肩教训 · AEON · 横盘中形成且头部极端K线无说服力",
+      "summary": "三栋蓝字「头肩教训复盘：1、横盘期间形成的头肩，且头部是极端k线形成，没有说服力。2、其余统筹来复盘我们失败的原因，然后总结出复盘经验完善系统，我待会把最近所有复盘截图给你；你自信领会，并把知识教给复盘员，让我们的系统更好用，提升胜率。」",
+      "absorbed": "待吸收：横盘区间内形成的头肩、头部为单根极端 K 线的形态应标弱结构警示。",
+      "r_multiple": "-1.0R",
+      "cluster_id": null,
+      "error_tags": [
+        "weak_pattern_chase"
+      ],
+      "images": [
+        "assets/charts/X06_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "横盘期间形成的头肩，头部为极端 K 线，说服力不足",
+        "sizing": "弱形不应按标准档入场",
+        "sl_move": "破颈后反向拉起触损",
+        "tp_split": "无有效下跌空间",
+        "cleanup": "应标弱结构警示"
+      }
+    },
+    {
       "case_id": "M13",
       "category": "failure_lesson",
       "ledger_type": "ad_hoc_shot",
@@ -195,7 +516,7 @@
       "iso_week": "2026-W50",
       "month": "2026-12",
       "title": "15m头肩顶失败 · CASHCAT · 高周期1H不看跌与低量与破颈十字星",
-      "summary": "图上蓝字三问：① 高维 1H 低点抬升并不看跌；② 合约不稳定、总成交量不足；③ 破颈十字星放量反抽。直接催生高周期趋势门、流动性过滤与破颈 K 线实体质量评分。",
+      "summary": "图上蓝字三问：① 高维 1H 低点抬升并不看跌；② 合约不稳定、总成交量不足；③ 破颈十字星放量反抽。直接催生高周期趋势门、流动性过滤与破颈 K 线实体质量评分。 2026-12-22 补入 1 张同一复盘稍后截图。",
       "absorbed": "已吸收：15m 做空高周期 1H EMA20/60 否决门 + 破颈量能与实体分阶段标注。",
       "r_multiple": "-1.0R",
       "cluster_id": null,
@@ -204,7 +525,8 @@
         "counter_trend_cluster"
       ],
       "images": [
-        "assets/charts/M13_01.jpg"
+        "assets/charts/M13_01.jpg",
+        "assets/charts/M13_02.jpg"
       ],
       "script_vs_actual": {
         "entry": "15m 破颈十字星放量反抽 + 高维 1H 低点抬升并不看跌 + 流动性不足",
@@ -704,6 +1026,33 @@
       }
     },
     {
+      "case_id": "X01",
+      "category": "good_practice",
+      "ledger_type": "live_manual",
+      "symbol": "LINKUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-03",
+      "iso_week": "2026-W49",
+      "month": "2026-12",
+      "title": "1H头肩顶做空成功 · LINK · 破颈后放量下杀分段止损止盈",
+      "summary": "OKX 1H LINK 头肩顶：左肩/头/右肩已标注，破颈线后一根放量长阴下杀；图上分批持仓标签含止损单、部分止盈单与限价单（持仓张数与盈亏金额已遮罩脱敏），fib 1(8.433)/1.272(8.269)/1.618(8.060)。方向正确且已有部分止盈，图上无文字结论（归类依据为持仓与走势）。",
+      "absorbed": "待吸收：1H 头肩顶做空分段持仓管理样本。",
+      "r_multiple": "盈利落袋",
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/X01_01.jpg"
+      ],
+      "script_vs_actual": {
+        "entry": "1H 头肩顶破颈后放量长阴下杀，方向正确",
+        "sizing": "分批持仓，部分仓位已挂止盈（张数已脱敏）",
+        "sl_move": "止损挂在颈线上方，随下跌分段管理",
+        "tp_split": "部分止盈已兑现，目标覆盖 fib 1.272/1.618",
+        "cleanup": "止盈后清理剩余挂单"
+      }
+    },
+    {
       "case_id": "H06",
       "category": "good_practice",
       "ledger_type": "ad_hoc_shot",
@@ -714,13 +1063,16 @@
       "iso_week": "2026-W49",
       "month": "2026-12",
       "title": "15m头肩顶做空成功 · BTC · 破颈回踩后放量暴跌",
-      "summary": "教科书级 15m 头肩顶，破颈线 58,976.75 后窄幅回踩不破颈线，随后放量砸至 56,393。",
+      "summary": "教科书级 15m 头肩顶，破颈线 58,976.75 后窄幅回踩不破颈线，随后放量砸至 56,393。 2026-12-22 补入 3 张同案例截图：形态形成初期、破颈前形态、5m 空单持仓与分段止盈止损（持仓张数与盈亏金额已遮罩脱敏）。",
       "absorbed": "已吸收：顺势头肩顶回踩颈线确认入场核心范本。",
       "r_multiple": "+2.2R",
       "cluster_id": null,
       "error_tags": [],
       "images": [
-        "assets/charts/H06_01.jpg"
+        "assets/charts/H06_01.jpg",
+        "assets/charts/H06_02.jpg",
+        "assets/charts/H06_03.jpg",
+        "assets/charts/H06_04.jpg"
       ],
       "script_vs_actual": {
         "entry": "15m 破颈 58,976.75 后窄幅回踩颈线入场",
