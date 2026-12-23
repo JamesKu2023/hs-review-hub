@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-23 10:45 (UTC+8)",
+  "updated_at_bj": "2026-12-23 19:00 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -77,6 +77,67 @@
         "确立三段分批止盈与到目标位强撤未成交挂单纪律"
       ],
       "next_focus": "将 11 月手工复盘全部转化为 12 月自动化扫描硬门与结构化思想库档案。"
+    }
+  },
+  "fib_tier_hit_rates": {
+    "n": 18,
+    "fib_1_0": {
+      "hits": 1,
+      "n": 18,
+      "rate": 0.0556
+    },
+    "fib_1_272": {
+      "hits": 0,
+      "n": 18,
+      "rate": 0.0
+    },
+    "fib_1_618": {
+      "hits": 0,
+      "n": 18,
+      "rate": 0.0
+    }
+  },
+  "regime_buckets": {
+    "单边空": {
+      "count": 0,
+      "case_ids": []
+    },
+    "变盘过渡": {
+      "count": 0,
+      "case_ids": [],
+      "label": "过渡态"
+    },
+    "单边多": {
+      "count": 0,
+      "case_ids": []
+    },
+    "过渡态": {
+      "count": 0,
+      "case_ids": [],
+      "alias_of": "变盘过渡"
+    },
+    "unknown": {
+      "count": 18,
+      "case_ids": [
+        "OOS_20261223_ONDO_1H_b5e03b",
+        "OOS_20261223_ONDO_15m_38f3c1",
+        "OOS_20261223_HYPE_1H_326a02",
+        "OOS_20261223_GRAM_15m_f0308d",
+        "OOS_20261223_DGAI_4H_98e78d",
+        "OOS_20261223_BANK_15m_86e84c",
+        "T06",
+        "T05",
+        "T04",
+        "T03",
+        "T02",
+        "T01",
+        "OOS_20261222_XPL_15m_a4ab2d",
+        "OOS_20261222_XLM_15m_d902be",
+        "OOS_20261222_VVV_15m_c2d82b",
+        "OOS_20261222_PIEVERSE_15m_603190",
+        "OOS_20261222_LIGHT_15m_046825",
+        "OOS_20261222_FOGO_15m_4e57a7"
+      ]
     }
   }
 }
