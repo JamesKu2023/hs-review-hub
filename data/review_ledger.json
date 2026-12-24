@@ -1,9 +1,68 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-24 16:03 (UTC+8)",
+  "updated_at_bj": "2026-12-24 17:33 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261224_STRK_15m_ed249b",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "STRKUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-24",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · STRK · 官方终态 missed_reached_fib10",
+      "summary": "官方信号 STRKUSDT 15m 倒头肩做多 进入终态（missed_reached_fib10）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261224_STRK_15m_ed249b_01.jpg"
+      ],
+      "source_event_id": "evt-a1e5845326b987f4d5ca33af47f2f6f941b5b312cc4778d24dbe0501888497fd",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 0.05663704，官方止损 0.05432036，TP1 0.05954037，TP2 0.06099204",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：missed_reached_fib10。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：missed_reached_fib10，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-a1e5845326b987f4d5ca33af47f2f6f941b5b312cc4778d24dbe0501888497fd",
+        "evt-4c563278ecae00c63c488c383bac8ff9ab91ad8a577d984e566bcd1c181cd377"
+      ],
+      "source_signal_id": "evt-a1e5845326b987f4d5ca33af47f2f6f941b5b312cc4778d24dbe0501888497fd",
+      "outcome": "missed_reached_fib10",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.2532302544806773,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-24T16:48:04+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "case_id": "OOS_20261224_RIVER_15m_46e3ed",
       "category": "failure_lesson",
@@ -1936,20 +1995,20 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 21,
+    "n": 22,
     "fib_1_0": {
-      "hits": 2,
-      "n": 21,
-      "rate": 0.0952
+      "hits": 3,
+      "n": 22,
+      "rate": 0.1364
     },
     "fib_1_272": {
       "hits": 1,
-      "n": 21,
-      "rate": 0.0476
+      "n": 22,
+      "rate": 0.0455
     },
     "fib_1_618": {
       "hits": 0,
-      "n": 21,
+      "n": 22,
       "rate": 0.0
     }
   },
@@ -1973,8 +2032,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 21,
+      "count": 22,
       "case_ids": [
+        "OOS_20261224_STRK_15m_ed249b",
         "OOS_20261224_RIVER_15m_46e3ed",
         "OOS_20261224_LINK_15m_906322",
         "OOS_20261223_TRUMP_15m_76b3af",

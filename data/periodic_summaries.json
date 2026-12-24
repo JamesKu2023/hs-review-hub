@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-24 16:03 (UTC+8)",
+  "updated_at_bj": "2026-12-24 17:33 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -80,20 +80,20 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 21,
+    "n": 22,
     "fib_1_0": {
-      "hits": 2,
-      "n": 21,
-      "rate": 0.0952
+      "hits": 3,
+      "n": 22,
+      "rate": 0.1364
     },
     "fib_1_272": {
       "hits": 1,
-      "n": 21,
-      "rate": 0.0476
+      "n": 22,
+      "rate": 0.0455
     },
     "fib_1_618": {
       "hits": 0,
-      "n": 21,
+      "n": 22,
       "rate": 0.0
     }
   },
@@ -117,8 +117,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 21,
+      "count": 22,
       "case_ids": [
+        "OOS_20261224_STRK_15m_ed249b",
         "OOS_20261224_RIVER_15m_46e3ed",
         "OOS_20261224_LINK_15m_906322",
         "OOS_20261223_TRUMP_15m_76b3af",
