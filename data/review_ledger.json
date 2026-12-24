@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-24 14:48 (UTC+8)",
+  "updated_at_bj": "2026-12-24 16:03 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -42,6 +42,65 @@
       ],
       "source_signal_id": "evt-2189a4aa5b485355f7908dff3eac1d02c19703b2c3d0bca78049848ee5912ac0",
       "outcome": "stop_loss"
+    },
+    {
+      "case_id": "OOS_20261224_LINK_15m_906322",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "LINKUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-24",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · LINK · 官方终态 horizon_expired",
+      "summary": "官方信号 LINKUSDT 15m 倒头肩做多 进入终态（horizon_expired）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261224_LINK_15m_906322_01.jpg"
+      ],
+      "source_event_id": "evt-e8c139ff1018ea075ee06b6e9e55190c44c834fe4f08971f77ab6c10bba43524",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 7.73734043，官方止损 7.63089286，TP1 7.95889362，TP2 8.06967021",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-e8c139ff1018ea075ee06b6e9e55190c44c834fe4f08971f77ab6c10bba43524",
+        "evt-d61107bdd0721cbe01368fe6c523bd82327bf23641dd8dcad77c43c951f55e30"
+      ],
+      "source_signal_id": "evt-e8c139ff1018ea075ee06b6e9e55190c44c834fe4f08971f77ab6c10bba43524",
+      "outcome": "horizon_expired",
+      "pre_trade_eval": {
+        "verdict": "pass",
+        "verdict_label": "标准放行",
+        "rr": 2.08,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 2.08 ≥ 1.0"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-24T14:32:50+08:00",
+        "engine": "v2.2"
+      }
     },
     {
       "case_id": "OOS_20261223_TRUMP_15m_76b3af",
@@ -1877,20 +1936,20 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 20,
+    "n": 21,
     "fib_1_0": {
       "hits": 2,
-      "n": 20,
-      "rate": 0.1
+      "n": 21,
+      "rate": 0.0952
     },
     "fib_1_272": {
       "hits": 1,
-      "n": 20,
-      "rate": 0.05
+      "n": 21,
+      "rate": 0.0476
     },
     "fib_1_618": {
       "hits": 0,
-      "n": 20,
+      "n": 21,
       "rate": 0.0
     }
   },
@@ -1914,9 +1973,10 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 20,
+      "count": 21,
       "case_ids": [
         "OOS_20261224_RIVER_15m_46e3ed",
+        "OOS_20261224_LINK_15m_906322",
         "OOS_20261223_TRUMP_15m_76b3af",
         "OOS_20261223_ONDO_1H_b5e03b",
         "OOS_20261223_ONDO_15m_38f3c1",
