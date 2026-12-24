@@ -1,9 +1,48 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-24 17:33 (UTC+8)",
+  "updated_at_bj": "2026-12-24 20:04 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261224_STRK_1H_ad05a0",
+      "category": "good_practice",
+      "ledger_type": "official_oos",
+      "symbol": "STRKUSDT",
+      "tf": "1H",
+      "side": "倒头肩做多",
+      "date": "2026-12-24",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "1H倒头肩做多 · STRK · 官方终态 tp1_hit",
+      "summary": "官方信号 STRKUSDT 1H 倒头肩做多 进入终态（tp1_hit）。分类 good_practice，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261224_STRK_1H_ad05a0_01.jpg"
+      ],
+      "source_event_id": "evt-24066d9ed6eb6d6fbcc1a9252facf5879a10651ea7327f3713ecdcbd0c378148",
+      "script_vs_actual": {
+        "entry": "官方剧本：1H 倒头肩做多，计划入场 0.05585333，官方止损 0.05292393，TP1 0.06052556，TP2 0.06286167",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：tp1_hit。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：命中止盈（tp1_hit），按官方目标兑现记录，不另计账户盈亏金额。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": true,
+        "1.618": true
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-24066d9ed6eb6d6fbcc1a9252facf5879a10651ea7327f3713ecdcbd0c378148"
+      ],
+      "source_signal_id": "evt-24066d9ed6eb6d6fbcc1a9252facf5879a10651ea7327f3713ecdcbd0c378148",
+      "outcome": "tp1"
+    },
     {
       "case_id": "OOS_20261224_STRK_15m_ed249b",
       "category": "good_imperfect",
@@ -1995,21 +2034,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 22,
+    "n": 23,
     "fib_1_0": {
-      "hits": 3,
-      "n": 22,
-      "rate": 0.1364
+      "hits": 4,
+      "n": 23,
+      "rate": 0.1739
     },
     "fib_1_272": {
-      "hits": 1,
-      "n": 22,
-      "rate": 0.0455
+      "hits": 2,
+      "n": 23,
+      "rate": 0.087
     },
     "fib_1_618": {
-      "hits": 0,
-      "n": 22,
-      "rate": 0.0
+      "hits": 1,
+      "n": 23,
+      "rate": 0.0435
     }
   },
   "regime_buckets": {
@@ -2032,8 +2071,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 22,
+      "count": 23,
       "case_ids": [
+        "OOS_20261224_STRK_1H_ad05a0",
         "OOS_20261224_STRK_15m_ed249b",
         "OOS_20261224_RIVER_15m_46e3ed",
         "OOS_20261224_LINK_15m_906322",
