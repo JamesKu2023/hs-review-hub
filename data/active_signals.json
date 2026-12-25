@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T06:17:26+08:00",
+  "updated_at_bj": "2026-12-26T06:18:02+08:00",
   "signals": [
     {
       "signal_id": "evt-b160a195ac0b2efd322be91c48e6b57446a72a7fe20081eb506889365ea96791",
@@ -28,11 +28,11 @@
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
+          "OOS_20261226_PEPE_15m_97647f",
           "T01",
-          "H06",
-          "M02"
+          "H06"
         ],
-        "evaluated_at_bj": "2026-12-26T06:17:29+08:00",
+        "evaluated_at_bj": "2026-12-26T06:18:03+08:00",
         "engine": "v2.2"
       }
     }
