@@ -1,9 +1,67 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-25 21:03 (UTC+8)",
+  "updated_at_bj": "2026-12-26 06:17 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261226_PEPE_15m_97647f",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "PEPE-USDT-SWAP",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-26",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · PEPE · 官方终态 invalidated_before_valid_break",
+      "summary": "官方信号 PEPE-USDT-SWAP 15m 头肩顶做空 进入终态（invalidated_before_valid_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261226_PEPE_15m_97647f_01.jpg"
+      ],
+      "source_event_id": "evt-2b0d0470ab8c75107ab92d3c026c93d67839a97b622a91be68de08f9e7d4c0c5",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.00000388，官方止损 0.00000396，TP1 0.00000369，TP2 0.00000359",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：invalidated_before_valid_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：invalidated_before_valid_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边多",
+      "source_event_ids": [
+        "evt-2b0d0470ab8c75107ab92d3c026c93d67839a97b622a91be68de08f9e7d4c0c5"
+      ],
+      "source_signal_id": "evt-2b0d0470ab8c75107ab92d3c026c93d67839a97b622a91be68de08f9e7d4c0c5",
+      "outcome": "invalidated_before_valid_break",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 2.3,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "OOS_20261223_GRAM_15m_f0308d",
+          "T01",
+          "OOS_20261222_VVV_15m_c2d82b"
+        ],
+        "evaluated_at_bj": "2026-12-26T05:12:08+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "case_id": "OOS_20261225_WLD_15m_01cc45",
       "category": "failure_lesson",
@@ -2131,21 +2189,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 25,
+    "n": 26,
     "fib_1_0": {
       "hits": 5,
-      "n": 25,
-      "rate": 0.2
+      "n": 26,
+      "rate": 0.1923
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 25,
-      "rate": 0.08
+      "n": 26,
+      "rate": 0.0769
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 25,
-      "rate": 0.04
+      "n": 26,
+      "rate": 0.0385
     }
   },
   "regime_buckets": {
@@ -2159,8 +2217,10 @@
       "label": "过渡态"
     },
     "单边多": {
-      "count": 0,
-      "case_ids": []
+      "count": 1,
+      "case_ids": [
+        "OOS_20261226_PEPE_15m_97647f"
+      ]
     },
     "过渡态": {
       "count": 0,

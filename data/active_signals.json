@@ -1,43 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T05:12:06+08:00",
+  "updated_at_bj": "2026-12-26T06:17:26+08:00",
   "signals": [
-    {
-      "signal_id": "evt-2b0d0470ab8c75107ab92d3c026c93d67839a97b622a91be68de08f9e7d4c0c5",
-      "symbol": "PEPE-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "first_break_prep",
-      "entry_price": 3.877e-06,
-      "stop_loss": 3.959167857142857e-06,
-      "tp1": 3.6883666666666667e-06,
-      "rr": 2.3,
-      "market_regime": "neutral",
-      "cluster_count": 2,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-2b0d0470ab8c75107ab92d3c026c93d67839a97b622a91be68de08f9e7d4c0c5.jpg",
-      "detected_at_bj": "2026-12-26T05:01:36+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 2.3,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261223_GRAM_15m_f0308d",
-          "T01",
-          "OOS_20261222_VVV_15m_c2d82b"
-        ],
-        "evaluated_at_bj": "2026-12-26T05:12:08+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-b160a195ac0b2efd322be91c48e6b57446a72a7fe20081eb506889365ea96791",
       "symbol": "PEPE-USDT-SWAP",
@@ -51,7 +15,7 @@
       "rr": 2.2957071036351393,
       "neckline_angle_deg": 1.3,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 1,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-b160a195ac0b2efd322be91c48e6b57446a72a7fe20081eb506889365ea96791.jpg",
       "detected_at_bj": "2026-12-26T05:01:42+08:00",
@@ -59,19 +23,16 @@
         "verdict": "half_size",
         "verdict_label": "减半慎试",
         "rr": 2.2957071036351393,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
+        "matched_rules": [],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
-          "OOS_20261223_GRAM_15m_f0308d",
           "T01",
-          "OOS_20261222_VVV_15m_c2d82b"
+          "H06",
+          "M02"
         ],
-        "evaluated_at_bj": "2026-12-26T05:03:24+08:00",
+        "evaluated_at_bj": "2026-12-26T06:17:29+08:00",
         "engine": "v2.2"
       }
     }
