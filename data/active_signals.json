@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-25T16:57:34+08:00",
+  "updated_at_bj": "2026-12-25T17:04:58+08:00",
   "signals": [
     {
       "signal_id": "evt-a0a703b2bc60eecb06348bc616b490e6c40e41d602ab201a5f75d2d194a4624c",
@@ -28,10 +28,10 @@
         ],
         "similar_case_ids": [
           "H05",
-          "OOS_20261224_STRK_1H_ad05a0",
-          "OOS_20261224_STRK_15m_ed249b"
+          "OOS_20261225_FRAX_15m_6a2a6a",
+          "OOS_20261224_STRK_1H_ad05a0"
         ],
-        "evaluated_at_bj": "2026-12-25T16:57:35+08:00",
+        "evaluated_at_bj": "2026-12-25T17:05:00+08:00",
         "engine": "v2.2"
       }
     }
