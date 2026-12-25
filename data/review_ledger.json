@@ -1,9 +1,48 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-25 16:57 (UTC+8)",
+  "updated_at_bj": "2026-12-25 21:03 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261225_WLD_15m_01cc45",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "WLD-USDT-SWAP",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-25",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · WLD · 官方终态 rs_reclaim_failed",
+      "summary": "官方信号 WLD-USDT-SWAP 15m 倒头肩做多 进入终态（rs_reclaim_failed）。分类 failure_lesson，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261225_WLD_15m_01cc45_01.jpg"
+      ],
+      "source_event_id": "evt-a0a703b2bc60eecb06348bc616b490e6c40e41d602ab201a5f75d2d194a4624c",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 0.26372353，官方止损 0.25747143，TP1 0.27534412，TP2 0.28115441",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：rs_reclaim_failed。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：命中止损/失效离场（rs_reclaim_failed），按官方止损纪律关闭。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-a0a703b2bc60eecb06348bc616b490e6c40e41d602ab201a5f75d2d194a4624c"
+      ],
+      "source_signal_id": "evt-a0a703b2bc60eecb06348bc616b490e6c40e41d602ab201a5f75d2d194a4624c",
+      "outcome": "stop_loss"
+    },
     {
       "case_id": "OOS_20261225_FRAX_15m_6a2a6a",
       "category": "good_imperfect",
@@ -2092,21 +2131,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 24,
+    "n": 25,
     "fib_1_0": {
       "hits": 5,
-      "n": 24,
-      "rate": 0.2083
+      "n": 25,
+      "rate": 0.2
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 24,
-      "rate": 0.0833
+      "n": 25,
+      "rate": 0.08
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 24,
-      "rate": 0.0417
+      "n": 25,
+      "rate": 0.04
     }
   },
   "regime_buckets": {
@@ -2129,8 +2168,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 24,
+      "count": 25,
       "case_ids": [
+        "OOS_20261225_WLD_15m_01cc45",
         "OOS_20261225_FRAX_15m_6a2a6a",
         "OOS_20261224_STRK_1H_ad05a0",
         "OOS_20261224_STRK_15m_ed249b",
