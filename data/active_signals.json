@@ -1,5 +1,80 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-25T19:17:23+08:00",
-  "signals": []
+  "updated_at_bj": "2026-12-25T22:04:32+08:00",
+  "signals": [
+    {
+      "signal_id": "evt-1e3ad2a6c30b0e31229d90c28adb3dff38591789740aafffe1b284e71e3ce077",
+      "symbol": "ONDOUSDT",
+      "exchange": "binance",
+      "tf": "1H",
+      "direction": "short",
+      "stage": "first_break_prep",
+      "entry_price": 0.1602,
+      "stop_loss": 0.16625714285714285,
+      "tp1": 0.14905714285714283,
+      "rr": 1.8396226415094434,
+      "neckline_angle_deg": 8.4,
+      "market_regime": "neutral",
+      "cluster_count": 2,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-1e3ad2a6c30b0e31229d90c28adb3dff38591789740aafffe1b284e71e3ce077.jpg",
+      "detected_at_bj": "2026-12-25T22:02:31+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.8396226415094434,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "X02",
+          "X03",
+          "M10"
+        ],
+        "evaluated_at_bj": "2026-12-25T22:04:34+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-282f38022bedae14a1c4d40ce63aa84803200288a7dcb00c14f05f377dd1d6b5",
+      "symbol": "ONDO-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "1H",
+      "direction": "short",
+      "stage": "first_break_prep",
+      "entry_price": 0.1602,
+      "stop_loss": 0.16605,
+      "tp1": 0.14925714285714284,
+      "rr": 1.8705738705738773,
+      "neckline_angle_deg": 8.5,
+      "market_regime": "neutral",
+      "cluster_count": 2,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-282f38022bedae14a1c4d40ce63aa84803200288a7dcb00c14f05f377dd1d6b5.jpg",
+      "detected_at_bj": "2026-12-25T22:02:31+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.8705738705738773,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "X02",
+          "X03",
+          "M10"
+        ],
+        "evaluated_at_bj": "2026-12-25T22:04:34+08:00",
+        "engine": "v2.2"
+      }
+    }
+  ]
 }
