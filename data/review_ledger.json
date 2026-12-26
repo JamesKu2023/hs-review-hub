@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-26 06:17 (UTC+8)",
+  "updated_at_bj": "2026-12-26 11:18 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -59,6 +59,65 @@
           "OOS_20261222_VVV_15m_c2d82b"
         ],
         "evaluated_at_bj": "2026-12-26T05:12:08+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "case_id": "OOS_20261226_ETC_15m_89705d",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "ETCUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-26",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · ETC · 官方终态 invalidated_before_valid_break",
+      "summary": "官方信号 ETCUSDT 15m 倒头肩做多 进入终态（invalidated_before_valid_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261226_ETC_15m_89705d_01.jpg"
+      ],
+      "source_event_id": "evt-9d481c5c5a0c9fac2c38589a1a6ffed776b17dfb157c336696ac021facc82c7d",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 5.00109524，官方止损 4.93771429，TP1 5.0802381，TP2 5.11980952",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：invalidated_before_valid_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：invalidated_before_valid_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-9d481c5c5a0c9fac2c38589a1a6ffed776b17dfb157c336696ac021facc82c7d",
+        "evt-2484989a5d8933a4a51f0febb32ca98774fe7a2f97346cfc5f8deb14c071112f"
+      ],
+      "source_signal_id": "evt-9d481c5c5a0c9fac2c38589a1a6ffed776b17dfb157c336696ac021facc82c7d",
+      "outcome": "invalidated_before_valid_break",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.25,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-26T09:01:01+08:00",
         "engine": "v2.2"
       }
     },
@@ -2189,21 +2248,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 26,
+    "n": 27,
     "fib_1_0": {
       "hits": 5,
-      "n": 26,
-      "rate": 0.1923
+      "n": 27,
+      "rate": 0.1852
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 26,
-      "rate": 0.0769
+      "n": 27,
+      "rate": 0.0741
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 26,
-      "rate": 0.0385
+      "n": 27,
+      "rate": 0.037
     }
   },
   "regime_buckets": {
@@ -2228,8 +2287,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 25,
+      "count": 26,
       "case_ids": [
+        "OOS_20261226_ETC_15m_89705d",
         "OOS_20261225_WLD_15m_01cc45",
         "OOS_20261225_FRAX_15m_6a2a6a",
         "OOS_20261224_STRK_1H_ad05a0",
