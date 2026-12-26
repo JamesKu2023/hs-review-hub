@@ -1,7 +1,81 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T06:18:02+08:00",
+  "updated_at_bj": "2026-12-26T08:47:34+08:00",
   "signals": [
+    {
+      "signal_id": "evt-2484989a5d8933a4a51f0febb32ca98774fe7a2f97346cfc5f8deb14c071112f",
+      "symbol": "ETC-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 5.004,
+      "stop_loss": 4.940107142857143,
+      "tp1": 5.081999999999999,
+      "rr": 1.2207937395192912,
+      "neckline_angle_deg": 0.0,
+      "market_regime": "neutral",
+      "cluster_count": 2,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-2484989a5d8933a4a51f0febb32ca98774fe7a2f97346cfc5f8deb14c071112f.jpg",
+      "detected_at_bj": "2026-12-26T08:46:45+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.2207937395192912,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-26T08:47:37+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-9d481c5c5a0c9fac2c38589a1a6ffed776b17dfb157c336696ac021facc82c7d",
+      "symbol": "ETCUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 5.001095238095238,
+      "stop_loss": 4.937714285714286,
+      "tp1": 5.080238095238095,
+      "rr": 1.2486851990984242,
+      "neckline_angle_deg": -1.4,
+      "market_regime": "neutral",
+      "cluster_count": 2,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-9d481c5c5a0c9fac2c38589a1a6ffed776b17dfb157c336696ac021facc82c7d.jpg",
+      "detected_at_bj": "2026-12-26T08:46:51+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.2486851990984242,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-26T08:47:37+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "signal_id": "evt-b160a195ac0b2efd322be91c48e6b57446a72a7fe20081eb506889365ea96791",
       "symbol": "PEPE-USDT-SWAP",
