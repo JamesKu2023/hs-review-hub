@@ -1,39 +1,5 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T20:00:24+08:00",
-  "signals": [
-    {
-      "signal_id": "evt-5f7cd3dcbca54e1b18fbe42aa14d708a3b759e16db21006b9a0c57e99fe5ae4b",
-      "symbol": "FRAXUSDT",
-      "exchange": "binance",
-      "tf": "1H",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 0.3780067796610169,
-      "stop_loss": 0.34407857142857146,
-      "tp1": 0.4707186440677966,
-      "rr": 2.73,
-      "market_regime": "neutral",
-      "cluster_count": 1,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-5f7cd3dcbca54e1b18fbe42aa14d708a3b759e16db21006b9a0c57e99fe5ae4b.jpg",
-      "detected_at_bj": "2026-12-26T18:04:37+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 2.73,
-        "matched_rules": [],
-        "reasons": [
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261224_STRK_1H_ad05a0",
-          "H01",
-          "OOS_20261225_FRAX_15m_6a2a6a"
-        ],
-        "evaluated_at_bj": "2026-12-26T18:16:54+08:00",
-        "engine": "v2.2"
-      }
-    }
-  ]
+  "updated_at_bj": "2026-12-26T21:04:13+08:00",
+  "signals": []
 }
