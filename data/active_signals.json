@@ -1,39 +1,5 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-27T03:33:10+08:00",
-  "signals": [
-    {
-      "signal_id": "evt-bf87b2be021cbafecea79e7cec9102bd9aca33c80a8747ca1a5c62fdf38b766d",
-      "symbol": "TRXUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "retest_ready",
-      "entry_price": 0.28614111111111107,
-      "stop_loss": 0.2854460714285714,
-      "tp1": 0.2874166666666666,
-      "rr": 1.84,
-      "market_regime": "neutral",
-      "cluster_count": 1,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-bf87b2be021cbafecea79e7cec9102bd9aca33c80a8747ca1a5c62fdf38b766d.jpg",
-      "detected_at_bj": "2026-12-26T22:03:09+08:00",
-      "pre_trade_eval": {
-        "verdict": "pass",
-        "verdict_label": "标准放行",
-        "rr": 1.84,
-        "matched_rules": [],
-        "reasons": [
-          "无红/黄灯踩雷，盈亏比 1.84 ≥ 1.0"
-        ],
-        "similar_case_ids": [
-          "H05",
-          "OOS_20261227_ZEC_15m_36b6b9",
-          "OOS_20261226_ETC_15m_89705d"
-        ],
-        "evaluated_at_bj": "2026-12-27T03:33:12+08:00",
-        "engine": "v2.2"
-      }
-    }
-  ]
+  "updated_at_bj": "2026-12-27T04:17:48+08:00",
+  "signals": []
 }
