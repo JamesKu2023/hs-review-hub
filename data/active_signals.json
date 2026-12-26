@@ -1,5 +1,40 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T21:04:13+08:00",
-  "signals": []
+  "updated_at_bj": "2026-12-26T21:18:18+08:00",
+  "signals": [
+    {
+      "signal_id": "evt-74cf9400f66b7c335ae119d63faf7e242214adf87268ab78310d79b4efd222eb",
+      "symbol": "ZEC-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 809.371724137931,
+      "stop_loss": 794.2635714285715,
+      "tp1": 838.4427586206896,
+      "rr": 1.92419517078015,
+      "neckline_angle_deg": -5.4,
+      "market_regime": "neutral",
+      "cluster_count": 1,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-74cf9400f66b7c335ae119d63faf7e242214adf87268ab78310d79b4efd222eb.jpg",
+      "detected_at_bj": "2026-12-26T21:17:40+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.92419517078015,
+        "matched_rules": [],
+        "reasons": [
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "H05",
+          "OOS_20261226_ETC_15m_89705d",
+          "OOS_20261225_WLD_15m_01cc45"
+        ],
+        "evaluated_at_bj": "2026-12-26T21:18:20+08:00",
+        "engine": "v2.2"
+      }
+    }
+  ]
 }
