@@ -1,42 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T13:04:12+08:00",
+  "updated_at_bj": "2026-12-26T13:15:57+08:00",
   "signals": [
-    {
-      "signal_id": "evt-5e8542cfbc9db3737e125315fa598e474c06dfad5e0dff6d11e8b0916b66c7d9",
-      "symbol": "ARB-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "stage_first_entry_hint",
-      "entry_price": 0.10714609243697479,
-      "stop_loss": 0.10896714285714286,
-      "tp1": 0.10415588235294118,
-      "rr": 1.64,
-      "market_regime": "neutral",
-      "cluster_count": 3,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-5e8542cfbc9db3737e125315fa598e474c06dfad5e0dff6d11e8b0916b66c7d9.jpg",
-      "detected_at_bj": "2026-12-26T12:17:20+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.64,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
-        ],
-        "similar_case_ids": [
-          "OOS_20261226_PEPE_15m_97647f",
-          "OOS_20261223_GRAM_15m_f0308d",
-          "T01"
-        ],
-        "evaluated_at_bj": "2026-12-26T12:47:50+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-7ba049c6680aef8b913fc6d8a14819aa9e9cd488dfa60c804816ec4b5d6ea1d1",
       "symbol": "GRAM-USDT-SWAP",
@@ -49,61 +14,24 @@
       "tp1": 0.6956272727272726,
       "rr": 2.0,
       "market_regime": "neutral",
-      "cluster_count": 3,
+      "cluster_count": 1,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-7ba049c6680aef8b913fc6d8a14819aa9e9cd488dfa60c804816ec4b5d6ea1d1.jpg",
       "detected_at_bj": "2026-12-26T11:03:24+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 2.0,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
+        "matched_rules": [],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "无红/黄灯踩雷，盈亏比 2.00 ≥ 1.0"
         ],
         "similar_case_ids": [
-          "OOS_20261223_GRAM_15m_f0308d",
           "X02",
-          "X03"
+          "H09",
+          "H08"
         ],
-        "evaluated_at_bj": "2026-12-26T13:04:14+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-c2e581e59c9878ca41e351b45daa703a3295e1e4bbd741f5b1230bbd3fe555fb",
-      "symbol": "ARBUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "stage_first_entry_hint",
-      "entry_price": 0.10714609243697479,
-      "stop_loss": 0.10896714285714286,
-      "tp1": 0.10415588235294118,
-      "rr": 1.64,
-      "market_regime": "neutral",
-      "cluster_count": 3,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-c2e581e59c9878ca41e351b45daa703a3295e1e4bbd741f5b1230bbd3fe555fb.jpg",
-      "detected_at_bj": "2026-12-26T12:17:20+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.64,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
-        ],
-        "similar_case_ids": [
-          "OOS_20261226_PEPE_15m_97647f",
-          "OOS_20261223_GRAM_15m_f0308d",
-          "T01"
-        ],
-        "evaluated_at_bj": "2026-12-26T12:52:16+08:00",
+        "evaluated_at_bj": "2026-12-26T13:16:00+08:00",
         "engine": "v2.2"
       }
     }
