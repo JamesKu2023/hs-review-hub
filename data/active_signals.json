@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-26T12:52:14+08:00",
+  "updated_at_bj": "2026-12-26T13:04:12+08:00",
   "signals": [
     {
       "signal_id": "evt-5e8542cfbc9db3737e125315fa598e474c06dfad5e0dff6d11e8b0916b66c7d9",
@@ -43,7 +43,7 @@
       "exchange": "okx",
       "tf": "1H",
       "direction": "short",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 0.7268,
       "stop_loss": 0.7423785714285714,
       "tp1": 0.6956272727272726,
@@ -61,15 +61,14 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
         ],
         "similar_case_ids": [
           "OOS_20261223_GRAM_15m_f0308d",
           "X02",
           "X03"
         ],
-        "evaluated_at_bj": "2026-12-26T12:18:33+08:00",
+        "evaluated_at_bj": "2026-12-26T13:04:14+08:00",
         "engine": "v2.2"
       }
     },
