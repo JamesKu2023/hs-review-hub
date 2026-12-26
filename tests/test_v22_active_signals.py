@@ -78,6 +78,24 @@ def signal_by_id(root, signal_id):
     return matches[0]
 
 
+def pin_rule_status(root, tag, status):
+    """Pin one radar light in the temporary copy.
+
+    data/lesson_rules.json is rewritten by Track A sync as cases age: a core
+    tag can move red -> green when it leaves the recent-10 window and hits_7d
+    drops below 2. Verdict tests that mean "this core defect is currently red"
+    must not read the live radar color. Production evaluate() is unchanged.
+    """
+    obj = jload(root, "data/lesson_rules.json")
+    found = False
+    for rule in obj["rules"]:
+        if rule.get("tag") == tag:
+            rule["status"] = status
+            found = True
+    assert found, tag
+    jsave(root, "data/lesson_rules.json", obj)
+
+
 def empty_active_signals(root):
     """Isolate empty-state checks from whatever live signals the repo currently ships."""
     obj = jload(root, "data/active_signals.json")
@@ -244,7 +262,27 @@ def test_upsert_update_same_id_no_duplicate(repo):
     assert len(sigs) == len(before_ids) + 1
 
 
+def test_verdict_red_core_cases_ignore_live_radar_aging(repo):
+    """Regression: even if the live radar has aged weak_pattern_chase to green,
+    pinning red in the temporary copy restores the documented red-core verdicts.
+    """
+    pin_rule_status(repo, "weak_pattern_chase", "green")
+    aged = upsert(repo, "--defect-flags", "weak_pattern")
+    assert aged.returncode == 0
+    assert signal_by_id(repo, "ENA_T1")["pre_trade_eval"]["verdict"] == "pass"
+
+    pin_rule_status(repo, "weak_pattern_chase", "red")
+    pin_rule_status(repo, "counter_trend_cluster", "red")
+    r = upsert(repo, "--signal-id", "ENA_T2", "--defect-flags", "weak_pattern")
+    assert r.returncode == 0
+    assert signal_by_id(repo, "ENA_T2")["pre_trade_eval"]["verdict"] == "half_size"
+    r2 = upsert(repo, "--signal-id", "ENA_T3", "--defect-flags", "weak_pattern", "--market-regime", "counter_btc")
+    assert r2.returncode == 0
+    assert signal_by_id(repo, "ENA_T3")["pre_trade_eval"]["verdict"] == "skip"
+
+
 def test_verdict_half_size_single_red(repo):
+    pin_rule_status(repo, "weak_pattern_chase", "red")
     r = upsert(repo, "--defect-flags", "weak_pattern")
     assert r.returncode == 0
     ev = signal_by_id(repo, "ENA_T1")["pre_trade_eval"]
@@ -264,6 +302,8 @@ def test_verdict_half_size_counter_cluster(repo):
 
 
 def test_verdict_skip_two_core_red(repo):
+    pin_rule_status(repo, "weak_pattern_chase", "red")
+    pin_rule_status(repo, "counter_trend_cluster", "red")
     r = upsert(repo, "--defect-flags", "weak_pattern", "--market-regime", "counter_btc")
     assert r.returncode == 0
     assert signal_by_id(repo, "ENA_T1")["pre_trade_eval"]["verdict"] == "skip"
@@ -292,6 +332,7 @@ def test_verdict_half_size_first_break_prep(repo):
 
 
 def test_steep_angle_auto_flag(repo):
+    pin_rule_status(repo, "weak_pattern_chase", "red")
     assert upsert(repo, "--neckline-angle-deg", "-18").returncode == 0
     ev = signal_by_id(repo, "ENA_T1")["pre_trade_eval"]
     assert "weak_pattern_chase" in ev["matched_rules"] and ev["verdict"] == "half_size"
@@ -370,6 +411,7 @@ def test_close_archive_flows_back_with_eval_and_is_idempotent(repo):
 
 
 def test_close_archive_stop_loss_negative_r(repo):
+    pin_rule_status(repo, "weak_pattern_chase", "red")
     upsert(repo, "--defect-flags", "weak_pattern")
     r = run([SYNC, "close", "--signal-id", "ENA_T1", "--outcome", "stop_loss", "--archive",
              "--error-tags", "weak_pattern_chase"], repo)
