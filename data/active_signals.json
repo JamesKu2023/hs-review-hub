@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-27T17:15:28+08:00",
+  "updated_at_bj": "2026-12-27T18:02:37+08:00",
   "signals": [
     {
       "signal_id": "evt-11745e670524b57dd6d3ca37baf8231e65f4787e5004f5049745857ddf349a53",
@@ -8,7 +8,7 @@
       "exchange": "binance",
       "tf": "1H",
       "direction": "long",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 1584.1634999999999,
       "stop_loss": 1561.4857142857143,
       "tp1": 1633.9004999999997,
@@ -26,15 +26,14 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
         ],
         "similar_case_ids": [
           "T05",
           "T06",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-27T17:05:01+08:00",
+        "evaluated_at_bj": "2026-12-27T18:02:39+08:00",
         "engine": "v2.2"
       }
     },
@@ -44,7 +43,7 @@
       "exchange": "okx",
       "tf": "1H",
       "direction": "long",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 1582.234,
       "stop_loss": 1561.5535714285713,
       "tp1": 1632.432,
@@ -62,15 +61,14 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
         ],
         "similar_case_ids": [
           "T05",
           "T06",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-27T17:05:01+08:00",
+        "evaluated_at_bj": "2026-12-27T18:02:39+08:00",
         "engine": "v2.2"
       }
     },
