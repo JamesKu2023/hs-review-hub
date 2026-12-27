@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-28T06:47:51+08:00",
+  "updated_at_bj": "2026-12-28T06:57:10+08:00",
   "signals": [
     {
       "signal_id": "evt-0411da44455d8b4a97519c17994efe1191d8378a1e7edaa3b05b7ae88c4e36ba",
@@ -31,11 +31,11 @@
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
+          "OOS_20261228_FIL_15m_9fd5f4",
           "M03",
-          "OOS_20261227_ONDO_15m_55ca66",
-          "OOS_20261227_HBAR_15m_28f021"
+          "OOS_20261227_ONDO_15m_55ca66"
         ],
-        "evaluated_at_bj": "2026-12-28T06:18:23+08:00",
+        "evaluated_at_bj": "2026-12-28T06:57:12+08:00",
         "engine": "v2.2"
       }
     },
@@ -69,10 +69,10 @@
         ],
         "similar_case_ids": [
           "M02",
-          "OOS_20261227_ONDO_15m_55ca66",
-          "OOS_20261227_HBAR_15m_28f021"
+          "OOS_20261228_FIL_15m_9fd5f4",
+          "OOS_20261227_ONDO_15m_55ca66"
         ],
-        "evaluated_at_bj": "2026-12-28T06:18:23+08:00",
+        "evaluated_at_bj": "2026-12-28T06:57:12+08:00",
         "engine": "v2.2"
       }
     },
@@ -104,10 +104,10 @@
         ],
         "similar_case_ids": [
           "M02",
-          "OOS_20261227_ONDO_15m_55ca66",
-          "OOS_20261227_HBAR_15m_28f021"
+          "OOS_20261228_FIL_15m_9fd5f4",
+          "OOS_20261227_ONDO_15m_55ca66"
         ],
-        "evaluated_at_bj": "2026-12-28T06:47:54+08:00",
+        "evaluated_at_bj": "2026-12-28T06:57:12+08:00",
         "engine": "v2.2"
       }
     }
