@@ -1,77 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-27T18:02:37+08:00",
+  "updated_at_bj": "2026-12-27T19:03:53+08:00",
   "signals": [
-    {
-      "signal_id": "evt-11745e670524b57dd6d3ca37baf8231e65f4787e5004f5049745857ddf349a53",
-      "symbol": "ETHUSDT",
-      "exchange": "binance",
-      "tf": "1H",
-      "direction": "long",
-      "stage": "stage_first_entry_hint",
-      "entry_price": 1584.1634999999999,
-      "stop_loss": 1561.4857142857143,
-      "tp1": 1633.9004999999997,
-      "rr": 2.19,
-      "market_regime": "neutral",
-      "cluster_count": 4,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-11745e670524b57dd6d3ca37baf8231e65f4787e5004f5049745857ddf349a53.jpg",
-      "detected_at_bj": "2026-12-27T16:06:23+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 2.19,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
-        ],
-        "similar_case_ids": [
-          "T05",
-          "T06",
-          "T04"
-        ],
-        "evaluated_at_bj": "2026-12-27T18:02:39+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-5783429f1feac6071ea58be651d85801063f44b81da72a191d7b48e9cb9b9fbb",
-      "symbol": "ETH-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "1H",
-      "direction": "long",
-      "stage": "stage_first_entry_hint",
-      "entry_price": 1582.234,
-      "stop_loss": 1561.5535714285713,
-      "tp1": 1632.432,
-      "rr": 2.43,
-      "market_regime": "neutral",
-      "cluster_count": 4,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-5783429f1feac6071ea58be651d85801063f44b81da72a191d7b48e9cb9b9fbb.jpg",
-      "detected_at_bj": "2026-12-27T16:06:23+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 2.43,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
-        ],
-        "similar_case_ids": [
-          "T05",
-          "T06",
-          "T04"
-        ],
-        "evaluated_at_bj": "2026-12-27T18:02:39+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-72a5d2db4a05bc699761c17d3798b87f84eaf8cace54362d32de72837843fac2",
       "symbol": "ALGOUSDT",
@@ -84,26 +14,27 @@
       "tp1": 0.10970648648648651,
       "rr": 1.51,
       "market_regime": "neutral",
-      "cluster_count": 4,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-72a5d2db4a05bc699761c17d3798b87f84eaf8cace54362d32de72837843fac2.jpg",
       "detected_at_bj": "2026-12-27T17:03:44+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.51,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.51 ≥ 1.0"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-27T17:15:29+08:00",
+        "evaluated_at_bj": "2026-12-27T19:03:55+08:00",
         "engine": "v2.2"
       }
     },
@@ -119,26 +50,27 @@
       "tp1": 0.10966972972972973,
       "rr": 1.47,
       "market_regime": "neutral",
-      "cluster_count": 4,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-f987916c94862aebb0eeef31d7517a82ea40389ee3a1209cb02b93898d8b5dec.jpg",
       "detected_at_bj": "2026-12-27T17:03:44+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.47,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.47 ≥ 1.0"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-27T17:15:29+08:00",
+        "evaluated_at_bj": "2026-12-27T19:03:55+08:00",
         "engine": "v2.2"
       }
     }
