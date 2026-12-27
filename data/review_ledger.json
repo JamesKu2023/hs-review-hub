@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-27 12:33 (UTC+8)",
+  "updated_at_bj": "2026-12-27 16:33 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -155,6 +155,45 @@
       ],
       "source_signal_id": "evt-7af5df1153c346dbbb180be96a7f7135be8bc7e28c80833d14b5d3e5214f5aee",
       "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261227_ONDO_15m_55ca66",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "ONDO-USDT-SWAP",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-27",
+      "iso_week": "2026-W52",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · ONDO · 官方终态 invalidated_before_valid_break",
+      "summary": "官方信号 ONDO-USDT-SWAP 15m 头肩顶做空 进入终态（invalidated_before_valid_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261227_ONDO_15m_55ca66_01.jpg"
+      ],
+      "source_event_id": "evt-0ea448b744046a3cfa983420835e6c51770dc06a9f6882d58c6628c2e41e4dd8",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.152，官方止损 0.15398929，TP1 0.14969，TP2 0.148505",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：invalidated_before_valid_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：invalidated_before_valid_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边多",
+      "source_event_ids": [
+        "evt-0ea448b744046a3cfa983420835e6c51770dc06a9f6882d58c6628c2e41e4dd8"
+      ],
+      "source_signal_id": "evt-0ea448b744046a3cfa983420835e6c51770dc06a9f6882d58c6628c2e41e4dd8",
+      "outcome": "invalidated_before_valid_break"
     },
     {
       "case_id": "OOS_20261227_HBAR_15m_28f021",
@@ -2558,21 +2597,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 34,
+    "n": 35,
     "fib_1_0": {
       "hits": 6,
-      "n": 34,
-      "rate": 0.1765
+      "n": 35,
+      "rate": 0.1714
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 34,
-      "rate": 0.0588
+      "n": 35,
+      "rate": 0.0571
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 34,
-      "rate": 0.0294
+      "n": 35,
+      "rate": 0.0286
     }
   },
   "regime_buckets": {
@@ -2586,8 +2625,9 @@
       "label": "过渡态"
     },
     "单边多": {
-      "count": 2,
+      "count": 3,
       "case_ids": [
+        "OOS_20261227_ONDO_15m_55ca66",
         "OOS_20261227_HBAR_15m_28f021",
         "OOS_20261226_PEPE_15m_97647f"
       ]
