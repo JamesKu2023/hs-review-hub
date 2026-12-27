@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-27 21:03 (UTC+8)",
+  "updated_at_bj": "2026-12-28 05:24 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -54,6 +54,21 @@
         "形态质量优先于贴颈，弱形标「弱形慎试」；空间近尽标「已兑现放弃」"
       ],
       "next_focus": "核验流动性过滤与高周期趋势门是否落实，校准左肩起点/右肩选点，止盈至少覆盖 fib 1.0。"
+    },
+    "2026-W53": {
+      "label": "2026-W53 自动统计骨架",
+      "biggest_lesson": "自动入库骨架，待人工补全本周最大教训。",
+      "most_valuable_practice": "自动入库骨架，待人工补全本周最有价值做法。",
+      "guards_shipped": [],
+      "next_focus": "官方 OOS 累计 40 / 50。测试通过不代表盈利验证。",
+      "auto_stats": {
+        "new_cases": 1,
+        "good_practice": 0,
+        "good_imperfect": 0,
+        "failure_lesson": 1,
+        "official_oos_count": 40,
+        "oos_target": 50
+      }
     }
   },
   "monthly": {
@@ -80,21 +95,21 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 39,
+    "n": 40,
     "fib_1_0": {
-      "hits": 7,
-      "n": 39,
-      "rate": 0.1795
+      "hits": 8,
+      "n": 40,
+      "rate": 0.2
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 39,
-      "rate": 0.0513
+      "n": 40,
+      "rate": 0.05
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 39,
-      "rate": 0.0256
+      "n": 40,
+      "rate": 0.025
     }
   },
   "regime_buckets": {
@@ -121,8 +136,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 36,
+      "count": 37,
       "case_ids": [
+        "OOS_20261228_ENA_15m_185f40",
         "OOS_20261227_ZEC_15m_36b6b9",
         "OOS_20261227_TRX_15m_7b791d",
         "OOS_20261227_PUMP_15m_34778f",
