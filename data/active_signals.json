@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-27T11:32:42+08:00",
+  "updated_at_bj": "2026-12-27T11:48:30+08:00",
   "signals": [
     {
       "signal_id": "evt-0ea448b744046a3cfa983420835e6c51770dc06a9f6882d58c6628c2e41e4dd8",
@@ -30,11 +30,11 @@
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
+          "OOS_20261227_HBAR_15m_28f021",
           "OOS_20261226_PEPE_15m_97647f",
-          "OOS_20261226_ONDO_1H_25890f",
-          "OOS_20261226_ARB_15m_73fcef"
+          "OOS_20261226_ONDO_1H_25890f"
         ],
-        "evaluated_at_bj": "2026-12-27T11:32:44+08:00",
+        "evaluated_at_bj": "2026-12-27T11:48:31+08:00",
         "engine": "v2.2"
       }
     },
@@ -67,11 +67,11 @@
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
+          "OOS_20261227_HBAR_15m_28f021",
           "OOS_20261226_PEPE_15m_97647f",
-          "OOS_20261226_ONDO_1H_25890f",
-          "OOS_20261226_ARB_15m_73fcef"
+          "OOS_20261226_ONDO_1H_25890f"
         ],
-        "evaluated_at_bj": "2026-12-27T11:32:44+08:00",
+        "evaluated_at_bj": "2026-12-27T11:48:31+08:00",
         "engine": "v2.2"
       }
     },
