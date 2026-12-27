@@ -1,9 +1,49 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-28 05:24 (UTC+8)",
+  "updated_at_bj": "2026-12-28 06:47 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261228_FIL_15m_9fd5f4",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "FILUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-28",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · FIL · 官方终态 missed_reached_fib10",
+      "summary": "官方信号 FILUSDT 15m 头肩顶做空 进入终态（missed_reached_fib10）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261228_FIL_15m_9fd5f4_01.jpg"
+      ],
+      "source_event_id": "evt-96ff8f323e8b9eaf991dabb94bd4cddcb4afa70ddc99d3295d7899e4a64e8b85",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.438，官方止损 0.44329643，TP1 0.43160909，TP2 0.42799545",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：missed_reached_fib10。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：missed_reached_fib10，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-96ff8f323e8b9eaf991dabb94bd4cddcb4afa70ddc99d3295d7899e4a64e8b85",
+        "evt-a29e2f8b7091ea94f1ae088c081f7b57d8679a4a419d7f3e0e92591cca00fcab"
+      ],
+      "source_signal_id": "evt-96ff8f323e8b9eaf991dabb94bd4cddcb4afa70ddc99d3295d7899e4a64e8b85",
+      "outcome": "missed_reached_fib10"
+    },
     {
       "case_id": "OOS_20261228_ENA_15m_185f40",
       "category": "failure_lesson",
@@ -2811,21 +2851,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 40,
+    "n": 41,
     "fib_1_0": {
-      "hits": 8,
-      "n": 40,
-      "rate": 0.2
+      "hits": 9,
+      "n": 41,
+      "rate": 0.2195
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 40,
-      "rate": 0.05
+      "n": 41,
+      "rate": 0.0488
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 40,
-      "rate": 0.025
+      "n": 41,
+      "rate": 0.0244
     }
   },
   "regime_buckets": {
@@ -2852,8 +2892,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 37,
+      "count": 38,
       "case_ids": [
+        "OOS_20261228_FIL_15m_9fd5f4",
         "OOS_20261228_ENA_15m_185f40",
         "OOS_20261227_ZEC_15m_36b6b9",
         "OOS_20261227_TRX_15m_7b791d",
