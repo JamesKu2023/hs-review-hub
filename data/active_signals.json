@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-27T16:28:21+08:00",
+  "updated_at_bj": "2026-12-27T17:04:59+08:00",
   "signals": [
     {
       "signal_id": "evt-11745e670524b57dd6d3ca37baf8231e65f4787e5004f5049745857ddf349a53",
@@ -14,7 +14,7 @@
       "tp1": 1633.9004999999997,
       "rr": 2.19,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 4,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-11745e670524b57dd6d3ca37baf8231e65f4787e5004f5049745857ddf349a53.jpg",
       "detected_at_bj": "2026-12-27T16:06:23+08:00",
@@ -26,7 +26,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -34,7 +34,7 @@
           "T06",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-27T16:28:23+08:00",
+        "evaluated_at_bj": "2026-12-27T17:05:01+08:00",
         "engine": "v2.2"
       }
     },
@@ -50,7 +50,7 @@
       "tp1": 1632.432,
       "rr": 2.43,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 4,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-5783429f1feac6071ea58be651d85801063f44b81da72a191d7b48e9cb9b9fbb.jpg",
       "detected_at_bj": "2026-12-27T16:06:23+08:00",
@@ -62,7 +62,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -70,7 +70,81 @@
           "T06",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-27T16:28:23+08:00",
+        "evaluated_at_bj": "2026-12-27T17:05:01+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-72a5d2db4a05bc699761c17d3798b87f84eaf8cace54362d32de72837843fac2",
+      "symbol": "ALGOUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 0.10736567567567569,
+      "stop_loss": 0.10581035714285714,
+      "tp1": 0.10970648648648651,
+      "rr": 1.5050362748322657,
+      "neckline_angle_deg": -7.2,
+      "market_regime": "neutral",
+      "cluster_count": 4,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-72a5d2db4a05bc699761c17d3798b87f84eaf8cace54362d32de72837843fac2.jpg",
+      "detected_at_bj": "2026-12-27T17:03:44+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.5050362748322657,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-27T17:05:01+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-f987916c94862aebb0eeef31d7517a82ea40389ee3a1209cb02b93898d8b5dec",
+      "symbol": "ALGO-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 0.10739675675675676,
+      "stop_loss": 0.10584678571428571,
+      "tp1": 0.10966972972972973,
+      "rr": 1.4664615729525254,
+      "neckline_angle_deg": -7.4,
+      "market_regime": "neutral",
+      "cluster_count": 4,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-f987916c94862aebb0eeef31d7517a82ea40389ee3a1209cb02b93898d8b5dec.jpg",
+      "detected_at_bj": "2026-12-27T17:03:44+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.4664615729525254,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-27T17:05:01+08:00",
         "engine": "v2.2"
       }
     }
