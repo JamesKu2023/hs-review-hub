@@ -1,40 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-28T20:18:21+08:00",
+  "updated_at_bj": "2026-12-28T22:32:06+08:00",
   "signals": [
-    {
-      "signal_id": "evt-bc4ed176521e44f3903762b73a707389f37de63232fef3862ba3452925ff8765",
-      "symbol": "PIEVERSE-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 4.5425517241379305,
-      "stop_loss": 4.437310714285714,
-      "tp1": 4.681731034482758,
-      "rr": 1.32,
-      "market_regime": "neutral",
-      "cluster_count": 1,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-bc4ed176521e44f3903762b73a707389f37de63232fef3862ba3452925ff8765.jpg",
-      "detected_at_bj": "2026-12-28T20:06:42+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.32,
-        "matched_rules": [],
-        "reasons": [
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261222_PIEVERSE_15m_603190",
-          "H05",
-          "OOS_20261228_RIVER_15m_74c85b"
-        ],
-        "evaluated_at_bj": "2026-12-28T20:18:23+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
       "symbol": "DOTUSDT",
