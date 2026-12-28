@@ -1,5 +1,40 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-29T01:13:54+08:00",
-  "signals": []
+  "updated_at_bj": "2026-12-29T01:31:57+08:00",
+  "signals": [
+    {
+      "signal_id": "evt-6d83d68ecaef5d1fd7516792b31e09c0ef50a192e565423019d8f1c24eaaf1a5",
+      "symbol": "UNIUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "direction": "short",
+      "stage": "first_break_prep",
+      "entry_price": 4.438,
+      "stop_loss": 4.5081428571428575,
+      "tp1": 4.366875,
+      "rr": 1.0140020366598614,
+      "neckline_angle_deg": 4.8,
+      "market_regime": "neutral",
+      "cluster_count": 1,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-6d83d68ecaef5d1fd7516792b31e09c0ef50a192e565423019d8f1c24eaaf1a5.jpg",
+      "detected_at_bj": "2026-12-29T01:30:46+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.0140020366598614,
+        "matched_rules": [],
+        "reasons": [
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T01",
+          "H06",
+          "M02"
+        ],
+        "evaluated_at_bj": "2026-12-29T01:32:00+08:00",
+        "engine": "v2.2"
+      }
+    }
+  ]
 }
