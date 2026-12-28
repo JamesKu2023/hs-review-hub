@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-29 03:02 (UTC+8)",
+  "updated_at_bj": "2026-12-29 07:17 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -42,6 +42,61 @@
       ],
       "source_signal_id": "evt-5dbf1440b2fcf4c7b23a55e2cef0dba19bc5f9da692011b1643df5056bca2b70",
       "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261229_UNI_15m_980a2c",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "UNIUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-29",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · UNI · 官方终态 rs_reclaim_failed",
+      "summary": "官方信号 UNIUSDT 15m 头肩顶做空 进入终态（rs_reclaim_failed）。分类 failure_lesson，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261229_UNI_15m_980a2c_01.jpg"
+      ],
+      "source_event_id": "evt-6d83d68ecaef5d1fd7516792b31e09c0ef50a192e565423019d8f1c24eaaf1a5",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 4.438，官方止损 4.50814286，TP1 4.366875，TP2 4.325125",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：rs_reclaim_failed。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：命中止损/失效离场（rs_reclaim_failed），按官方止损纪律关闭。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-6d83d68ecaef5d1fd7516792b31e09c0ef50a192e565423019d8f1c24eaaf1a5"
+      ],
+      "source_signal_id": "evt-6d83d68ecaef5d1fd7516792b31e09c0ef50a192e565423019d8f1c24eaaf1a5",
+      "outcome": "stop_loss",
+      "pre_trade_eval": {
+        "verdict": "pass",
+        "verdict_label": "标准放行",
+        "rr": 1.01,
+        "matched_rules": [],
+        "reasons": [
+          "无红/黄灯踩雷，盈亏比 1.01 ≥ 1.0"
+        ],
+        "similar_case_ids": [
+          "T01",
+          "H06",
+          "M02"
+        ],
+        "evaluated_at_bj": "2026-12-29T02:12:01+08:00",
+        "engine": "v2.2"
+      }
     },
     {
       "case_id": "OOS_20261229_PIEVERSE_15m_046840",
@@ -3124,21 +3179,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 47,
+    "n": 48,
     "fib_1_0": {
       "hits": 12,
-      "n": 47,
-      "rate": 0.2553
+      "n": 48,
+      "rate": 0.25
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 47,
-      "rate": 0.0426
+      "n": 48,
+      "rate": 0.0417
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 47,
-      "rate": 0.0213
+      "n": 48,
+      "rate": 0.0208
     }
   },
   "regime_buckets": {
@@ -3166,9 +3221,10 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 43,
+      "count": 44,
       "case_ids": [
         "OOS_20261229_ZEC_15m_c6f160",
+        "OOS_20261229_UNI_15m_980a2c",
         "OOS_20261229_PIEVERSE_15m_046840",
         "OOS_20261228_RIVER_15m_74c85b",
         "OOS_20261228_FIL_15m_9fd5f4",

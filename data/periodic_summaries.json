@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-29 03:02 (UTC+8)",
+  "updated_at_bj": "2026-12-29 07:17 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -95,21 +95,21 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 47,
+    "n": 48,
     "fib_1_0": {
       "hits": 12,
-      "n": 47,
-      "rate": 0.2553
+      "n": 48,
+      "rate": 0.25
     },
     "fib_1_272": {
       "hits": 2,
-      "n": 47,
-      "rate": 0.0426
+      "n": 48,
+      "rate": 0.0417
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 47,
-      "rate": 0.0213
+      "n": 48,
+      "rate": 0.0208
     }
   },
   "regime_buckets": {
@@ -137,9 +137,10 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 43,
+      "count": 44,
       "case_ids": [
         "OOS_20261229_ZEC_15m_c6f160",
+        "OOS_20261229_UNI_15m_980a2c",
         "OOS_20261229_PIEVERSE_15m_046840",
         "OOS_20261228_RIVER_15m_74c85b",
         "OOS_20261228_FIL_15m_9fd5f4",
