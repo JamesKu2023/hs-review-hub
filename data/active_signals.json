@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-28T16:06:16+08:00",
+  "updated_at_bj": "2026-12-28T16:07:13+08:00",
   "signals": [
     {
       "signal_id": "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
@@ -12,8 +12,7 @@
       "entry_price": 0.5142,
       "stop_loss": 0.5887,
       "tp1": 0.43255555555555536,
-      "rr": 1.0958985831469077,
-      "neckline_angle_deg": 0.0,
+      "rr": 1.1,
       "market_regime": "neutral",
       "cluster_count": 3,
       "defect_flags": [],
@@ -22,7 +21,7 @@
       "pre_trade_eval": {
         "verdict": "half_size",
         "verdict_label": "减半慎试",
-        "rr": 1.0958985831469077,
+        "rr": 1.1,
         "matched_rules": [
           "cluster_overexposure"
         ],
@@ -35,7 +34,7 @@
           "X02",
           "OOS_20261228_MMT_15m_958331"
         ],
-        "evaluated_at_bj": "2026-12-28T16:06:18+08:00",
+        "evaluated_at_bj": "2026-12-28T16:07:14+08:00",
         "engine": "v2.2"
       }
     },
@@ -49,8 +48,7 @@
       "entry_price": 0.5143,
       "stop_loss": 0.5882392857142857,
       "tp1": 0.43208888888888886,
-      "rr": 1.111873212148534,
-      "neckline_angle_deg": -0.1,
+      "rr": 1.11,
       "market_regime": "neutral",
       "cluster_count": 3,
       "defect_flags": [],
@@ -59,7 +57,7 @@
       "pre_trade_eval": {
         "verdict": "half_size",
         "verdict_label": "减半慎试",
-        "rr": 1.111873212148534,
+        "rr": 1.11,
         "matched_rules": [
           "cluster_overexposure"
         ],
@@ -72,7 +70,7 @@
           "X02",
           "OOS_20261228_MMT_15m_958331"
         ],
-        "evaluated_at_bj": "2026-12-28T16:06:18+08:00",
+        "evaluated_at_bj": "2026-12-28T16:07:14+08:00",
         "engine": "v2.2"
       }
     },
