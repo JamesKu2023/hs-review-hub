@@ -1,5 +1,40 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-29T00:02:39+08:00",
-  "signals": []
+  "updated_at_bj": "2026-12-29T01:02:16+08:00",
+  "signals": [
+    {
+      "signal_id": "evt-5dbf1440b2fcf4c7b23a55e2cef0dba19bc5f9da692011b1643df5056bca2b70",
+      "symbol": "ZECUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 781.4136363636363,
+      "stop_loss": 771.7592857142857,
+      "tp1": 805.8127272727272,
+      "rr": 2.5272638000497856,
+      "neckline_angle_deg": -9.0,
+      "market_regime": "neutral",
+      "cluster_count": 1,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-5dbf1440b2fcf4c7b23a55e2cef0dba19bc5f9da692011b1643df5056bca2b70.jpg",
+      "detected_at_bj": "2026-12-29T01:01:18+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 2.5272638000497856,
+        "matched_rules": [],
+        "reasons": [
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "OOS_20261227_ZEC_15m_36b6b9",
+          "H05",
+          "OOS_20261228_RIVER_15m_74c85b"
+        ],
+        "evaluated_at_bj": "2026-12-29T01:02:19+08:00",
+        "engine": "v2.2"
+      }
+    }
+  ]
 }
