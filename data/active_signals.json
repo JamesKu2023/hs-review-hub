@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-28T16:07:13+08:00",
+  "updated_at_bj": "2026-12-28T20:06:53+08:00",
   "signals": [
     {
       "signal_id": "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
@@ -8,33 +8,33 @@
       "exchange": "binance",
       "tf": "4H",
       "direction": "short",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 0.5142,
       "stop_loss": 0.5887,
       "tp1": 0.43255555555555536,
       "rr": 1.1,
       "market_regime": "neutral",
-      "cluster_count": 3,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be.jpg",
       "detected_at_bj": "2026-12-28T16:03:58+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.1,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.10 ≥ 1.0"
         ],
         "similar_case_ids": [
           "OOS_20261223_DGAI_4H_98e78d",
           "X02",
           "OOS_20261228_MMT_15m_958331"
         ],
-        "evaluated_at_bj": "2026-12-28T16:07:14+08:00",
+        "evaluated_at_bj": "2026-12-28T20:06:55+08:00",
         "engine": "v2.2"
       }
     },
@@ -44,68 +44,33 @@
       "exchange": "okx",
       "tf": "4H",
       "direction": "short",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 0.5143,
       "stop_loss": 0.5882392857142857,
       "tp1": 0.43208888888888886,
       "rr": 1.11,
       "market_regime": "neutral",
-      "cluster_count": 3,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-dd69875f5d93d61fbda47777f09ba9516b7b366156e724c296dcd348415d69a8.jpg",
       "detected_at_bj": "2026-12-28T16:03:58+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.11,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.11 ≥ 1.0"
         ],
         "similar_case_ids": [
           "OOS_20261223_DGAI_4H_98e78d",
           "X02",
           "OOS_20261228_MMT_15m_958331"
         ],
-        "evaluated_at_bj": "2026-12-28T16:07:14+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-eeba6345a1c8dd856494ea478faba0edd9c864a77adf92d6b1def44a479862f3",
-      "symbol": "AAVEUSDT",
-      "exchange": "binance",
-      "tf": "4H",
-      "direction": "short",
-      "stage": "stage_first_entry_hint",
-      "entry_price": 94.21,
-      "stop_loss": 97.4967857142857,
-      "tp1": 86.94875,
-      "rr": 2.21,
-      "market_regime": "neutral",
-      "cluster_count": 3,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-eeba6345a1c8dd856494ea478faba0edd9c864a77adf92d6b1def44a479862f3.jpg",
-      "detected_at_bj": "2026-12-28T12:03:32+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 2.21,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
-        ],
-        "similar_case_ids": [
-          "OOS_20261223_DGAI_4H_98e78d",
-          "X02",
-          "H08"
-        ],
-        "evaluated_at_bj": "2026-12-28T16:06:18+08:00",
+        "evaluated_at_bj": "2026-12-28T20:06:55+08:00",
         "engine": "v2.2"
       }
     }
