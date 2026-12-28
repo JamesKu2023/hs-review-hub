@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-28T09:17:36+08:00",
+  "updated_at_bj": "2026-12-28T09:18:24+08:00",
   "signals": [
     {
       "signal_id": "evt-0411da44455d8b4a97519c17994efe1191d8378a1e7edaa3b05b7ae88c4e36ba",
@@ -33,9 +33,9 @@
         "similar_case_ids": [
           "OOS_20261228_FIL_15m_9fd5f4",
           "M03",
-          "OOS_20261227_ONDO_15m_55ca66"
+          "OOS_20261228_MMT_15m_958331"
         ],
-        "evaluated_at_bj": "2026-12-28T09:17:40+08:00",
+        "evaluated_at_bj": "2026-12-28T09:18:26+08:00",
         "engine": "v2.2"
       }
     },
@@ -68,11 +68,11 @@
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
+          "OOS_20261228_MMT_15m_958331",
           "M02",
-          "OOS_20261228_FIL_15m_9fd5f4",
-          "OOS_20261227_ONDO_15m_55ca66"
+          "OOS_20261228_FIL_15m_9fd5f4"
         ],
-        "evaluated_at_bj": "2026-12-28T09:17:40+08:00",
+        "evaluated_at_bj": "2026-12-28T09:18:26+08:00",
         "engine": "v2.2"
       }
     },
@@ -103,11 +103,11 @@
           "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
         ],
         "similar_case_ids": [
+          "OOS_20261228_MMT_15m_958331",
           "OOS_20261228_FIL_15m_9fd5f4",
-          "OOS_20261227_ONDO_15m_55ca66",
-          "OOS_20261227_HBAR_15m_28f021"
+          "OOS_20261227_ONDO_15m_55ca66"
         ],
-        "evaluated_at_bj": "2026-12-28T09:17:40+08:00",
+        "evaluated_at_bj": "2026-12-28T09:18:26+08:00",
         "engine": "v2.2"
       }
     }
