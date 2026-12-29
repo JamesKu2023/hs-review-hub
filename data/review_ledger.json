@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-29 13:32 (UTC+8)",
+  "updated_at_bj": "2026-12-29 14:03 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -152,6 +152,46 @@
         "evaluated_at_bj": "2026-12-29T02:12:01+08:00",
         "engine": "v2.2"
       }
+    },
+    {
+      "case_id": "OOS_20261229_TAO_15m_7e552a",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "TAOUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-29",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · TAO · 官方终态 horizon_expired",
+      "summary": "官方信号 TAOUSDT 15m 倒头肩做多 进入终态（horizon_expired）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261229_TAO_15m_7e552a_01.jpg"
+      ],
+      "source_event_id": "evt-f22406e48b5f49fbbc58f64c81640d85834a76d8197551349836cd084d0112c1",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 177.09173913，官方止损 174.16，TP1 182.06，TP2 184.54413043",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": true,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-f22406e48b5f49fbbc58f64c81640d85834a76d8197551349836cd084d0112c1",
+        "evt-0e0ab65b705afefe2d5a9d6abed26bdfc16717a11ac09b3c7d6975fbdd98a451"
+      ],
+      "source_signal_id": "evt-f22406e48b5f49fbbc58f64c81640d85834a76d8197551349836cd084d0112c1",
+      "outcome": "horizon_expired"
     },
     {
       "case_id": "OOS_20261229_PIEVERSE_15m_046840",
@@ -3331,21 +3371,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 51,
+    "n": 52,
     "fib_1_0": {
-      "hits": 13,
-      "n": 51,
-      "rate": 0.2549
+      "hits": 14,
+      "n": 52,
+      "rate": 0.2692
     },
     "fib_1_272": {
-      "hits": 2,
-      "n": 51,
-      "rate": 0.0392
+      "hits": 3,
+      "n": 52,
+      "rate": 0.0577
     },
     "fib_1_618": {
       "hits": 1,
-      "n": 51,
-      "rate": 0.0196
+      "n": 52,
+      "rate": 0.0192
     }
   },
   "regime_buckets": {
@@ -3373,11 +3413,12 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 47,
+      "count": 48,
       "case_ids": [
         "OOS_20261229_ZEC_15m_c6f160",
         "OOS_20261229_XLM_15m_95d78a",
         "OOS_20261229_UNI_15m_980a2c",
+        "OOS_20261229_TAO_15m_7e552a",
         "OOS_20261229_PIEVERSE_15m_046840",
         "OOS_20261229_JTO_1H_3fcae2",
         "OOS_20261229_AAVE_4H_366247",
