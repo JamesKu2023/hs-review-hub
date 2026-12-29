@@ -1,44 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-30T03:47:15+08:00",
+  "updated_at_bj": "2026-12-30T06:16:44+08:00",
   "signals": [
-    {
-      "signal_id": "evt-244fb024f2302fe12e7982c986790fd6fa41ea9dcb9c77596d64fdcd273bf228",
-      "symbol": "AVAX-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "first_break_prep",
-      "entry_price": 5.582301587301587,
-      "stop_loss": 5.633714285714286,
-      "tp1": 5.455444444444444,
-      "rr": 2.4674282185859506,
-      "neckline_angle_deg": 4.9,
-      "market_regime": "neutral",
-      "cluster_count": 2,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-244fb024f2302fe12e7982c986790fd6fa41ea9dcb9c77596d64fdcd273bf228.jpg",
-      "detected_at_bj": "2026-12-30T02:01:02+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 2.4674282185859506,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "M01",
-          "OOS_20261229_UNI_15m_980a2c",
-          "OOS_20261228_MMT_15m_958331"
-        ],
-        "evaluated_at_bj": "2026-12-30T03:03:19+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-357c9c9420d3ec4b99aa6a58dcfe8bbf86f10e6c62561d980231840d5dce26ce",
       "symbol": "PEPE-USDT-SWAP",
@@ -52,7 +15,7 @@
       "rr": 1.192860578207668,
       "neckline_angle_deg": 0.9,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 1,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-357c9c9420d3ec4b99aa6a58dcfe8bbf86f10e6c62561d980231840d5dce26ce.jpg",
       "detected_at_bj": "2026-12-30T02:30:57+08:00",
@@ -60,19 +23,16 @@
         "verdict": "half_size",
         "verdict_label": "减半慎试",
         "rr": 1.192860578207668,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
+        "matched_rules": [],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
           "OOS_20261226_PEPE_15m_97647f",
-          "OOS_20261229_UNI_15m_980a2c",
-          "OOS_20261228_MMT_15m_958331"
+          "T01",
+          "H06"
         ],
-        "evaluated_at_bj": "2026-12-30T03:03:19+08:00",
+        "evaluated_at_bj": "2026-12-30T06:16:47+08:00",
         "engine": "v2.2"
       }
     }
