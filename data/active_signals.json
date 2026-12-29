@@ -1,39 +1,5 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-29T13:14:54+08:00",
-  "signals": [
-    {
-      "signal_id": "evt-1781861f8b21eec65636cc4f55290104634f59e683a739708df0968a29c77bf4",
-      "symbol": "XLMUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "retest_ready",
-      "entry_price": 0.11079785714285714,
-      "stop_loss": 0.1097925,
-      "tp1": 0.11289642857142856,
-      "rr": 2.09,
-      "market_regime": "neutral",
-      "cluster_count": 1,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-1781861f8b21eec65636cc4f55290104634f59e683a739708df0968a29c77bf4.jpg",
-      "detected_at_bj": "2026-12-29T08:02:34+08:00",
-      "pre_trade_eval": {
-        "verdict": "pass",
-        "verdict_label": "标准放行",
-        "rr": 2.09,
-        "matched_rules": [],
-        "reasons": [
-          "无红/黄灯踩雷，盈亏比 2.09 ≥ 1.0"
-        ],
-        "similar_case_ids": [
-          "OOS_20261222_XLM_15m_d902be",
-          "H05",
-          "OOS_20261229_ZEC_15m_c6f160"
-        ],
-        "evaluated_at_bj": "2026-12-29T13:14:57+08:00",
-        "engine": "v2.2"
-      }
-    }
-  ]
+  "updated_at_bj": "2026-12-29T13:32:04+08:00",
+  "signals": []
 }
