@@ -1,44 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-29T13:02:25+08:00",
+  "updated_at_bj": "2026-12-29T13:14:54+08:00",
   "signals": [
-    {
-      "signal_id": "evt-0e0ab65b705afefe2d5a9d6abed26bdfc16717a11ac09b3c7d6975fbdd98a451",
-      "symbol": "TAO-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 177.09739130434784,
-      "stop_loss": 174.14857142857142,
-      "tp1": 182.05,
-      "rr": 1.6795222849439575,
-      "neckline_angle_deg": -3.1,
-      "market_regime": "neutral",
-      "cluster_count": 3,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-0e0ab65b705afefe2d5a9d6abed26bdfc16717a11ac09b3c7d6975fbdd98a451.jpg",
-      "detected_at_bj": "2026-12-29T13:01:34+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.6795222849439575,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "T04",
-          "T06",
-          "T05"
-        ],
-        "evaluated_at_bj": "2026-12-29T13:02:28+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-1781861f8b21eec65636cc4f55290104634f59e683a739708df0968a29c77bf4",
       "symbol": "XLMUSDT",
@@ -51,63 +14,24 @@
       "tp1": 0.11289642857142856,
       "rr": 2.09,
       "market_regime": "neutral",
-      "cluster_count": 3,
+      "cluster_count": 1,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-1781861f8b21eec65636cc4f55290104634f59e683a739708df0968a29c77bf4.jpg",
       "detected_at_bj": "2026-12-29T08:02:34+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 2.09,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
+        "matched_rules": [],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "无红/黄灯踩雷，盈亏比 2.09 ≥ 1.0"
         ],
         "similar_case_ids": [
-          "T06",
-          "T05",
-          "T04"
+          "OOS_20261222_XLM_15m_d902be",
+          "H05",
+          "OOS_20261229_ZEC_15m_c6f160"
         ],
-        "evaluated_at_bj": "2026-12-29T13:02:28+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-f22406e48b5f49fbbc58f64c81640d85834a76d8197551349836cd084d0112c1",
-      "symbol": "TAOUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 177.09173913043477,
-      "stop_loss": 174.16,
-      "tp1": 182.06,
-      "rr": 1.6946462998665344,
-      "neckline_angle_deg": -3.3,
-      "market_regime": "neutral",
-      "cluster_count": 3,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-f22406e48b5f49fbbc58f64c81640d85834a76d8197551349836cd084d0112c1.jpg",
-      "detected_at_bj": "2026-12-29T13:01:34+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.6946462998665344,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "T04",
-          "T06",
-          "T05"
-        ],
-        "evaluated_at_bj": "2026-12-29T13:02:28+08:00",
+        "evaluated_at_bj": "2026-12-29T13:14:57+08:00",
         "engine": "v2.2"
       }
     }
