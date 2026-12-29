@@ -1,81 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-30T00:47:33+08:00",
+  "updated_at_bj": "2026-12-30T01:04:15+08:00",
   "signals": [
-    {
-      "signal_id": "evt-2e145383693fec99ec2a8736acd769741be01cafdc35a4864fba1c5dd98e5bed",
-      "symbol": "TIAUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "first_break_prep",
-      "entry_price": 0.2346,
-      "stop_loss": 0.23935,
-      "tp1": 0.227,
-      "rr": 1.5999999999999976,
-      "neckline_angle_deg": 4.8,
-      "market_regime": "neutral",
-      "cluster_count": 5,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-2e145383693fec99ec2a8736acd769741be01cafdc35a4864fba1c5dd98e5bed.jpg",
-      "detected_at_bj": "2026-12-29T19:01:51+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.5999999999999976,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261229_UNI_15m_980a2c",
-          "OOS_20261228_MMT_15m_958331",
-          "OOS_20261228_FIL_15m_9fd5f4"
-        ],
-        "evaluated_at_bj": "2026-12-30T00:47:36+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-633790544691c9a2ccfdb7e3dd96355880db5ecdd7bafe0b7eb1e4fd9ceb2dad",
-      "symbol": "SHIB-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "first_break_prep",
-      "entry_price": 3.068e-06,
-      "stop_loss": 3.1112142857142855e-06,
-      "tp1": 3.0140714285714285e-06,
-      "rr": 1.2479338842975325,
-      "neckline_angle_deg": 4.9,
-      "market_regime": "neutral",
-      "cluster_count": 5,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-633790544691c9a2ccfdb7e3dd96355880db5ecdd7bafe0b7eb1e4fd9ceb2dad.jpg",
-      "detected_at_bj": "2026-12-29T19:01:45+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.2479338842975325,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261229_UNI_15m_980a2c",
-          "OOS_20261228_MMT_15m_958331",
-          "OOS_20261228_FIL_15m_9fd5f4"
-        ],
-        "evaluated_at_bj": "2026-12-30T00:47:36+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-68f97c2c69e67b2cc86c985aea91f94b8343d94f64d376d4b029103abe4d0076",
       "symbol": "ETH-USDT-SWAP",
@@ -89,7 +15,7 @@
       "rr": 1.8707759161096793,
       "neckline_angle_deg": 3.6,
       "market_regime": "neutral",
-      "cluster_count": 5,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-68f97c2c69e67b2cc86c985aea91f94b8343d94f64d376d4b029103abe4d0076.jpg",
       "detected_at_bj": "2026-12-29T21:46:01+08:00",
@@ -101,7 +27,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -109,7 +35,7 @@
           "OOS_20261228_MMT_15m_958331",
           "OOS_20261228_FIL_15m_9fd5f4"
         ],
-        "evaluated_at_bj": "2026-12-30T00:47:36+08:00",
+        "evaluated_at_bj": "2026-12-30T01:04:17+08:00",
         "engine": "v2.2"
       }
     },
@@ -126,7 +52,7 @@
       "rr": 2.126030037747981,
       "neckline_angle_deg": 4.2,
       "market_regime": "neutral",
-      "cluster_count": 5,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-af873ea6b8a10743b505cd0c84ccbcd9450c5a7944ab8a4d38e4de786e47bb0f.jpg",
       "detected_at_bj": "2026-12-29T20:46:08+08:00",
@@ -138,7 +64,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -146,44 +72,7 @@
           "OOS_20261228_MMT_15m_958331",
           "OOS_20261228_FIL_15m_9fd5f4"
         ],
-        "evaluated_at_bj": "2026-12-30T00:47:36+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-de878f96230df5cc0d0581df16497ab21b4621f8990200e8eede92550a22539c",
-      "symbol": "1000SHIBUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "first_break_prep",
-      "entry_price": 0.003069,
-      "stop_loss": 0.003113142857142857,
-      "tp1": 0.0030169999999999993,
-      "rr": 1.1779935275081201,
-      "neckline_angle_deg": 5.2,
-      "market_regime": "neutral",
-      "cluster_count": 5,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-de878f96230df5cc0d0581df16497ab21b4621f8990200e8eede92550a22539c.jpg",
-      "detected_at_bj": "2026-12-29T19:01:40+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.1779935275081201,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261229_UNI_15m_980a2c",
-          "OOS_20261228_MMT_15m_958331",
-          "OOS_20261228_FIL_15m_9fd5f4"
-        ],
-        "evaluated_at_bj": "2026-12-30T00:47:36+08:00",
+        "evaluated_at_bj": "2026-12-30T01:04:17+08:00",
         "engine": "v2.2"
       }
     },
