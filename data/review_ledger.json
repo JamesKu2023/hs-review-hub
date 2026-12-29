@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-29 14:03 (UTC+8)",
+  "updated_at_bj": "2026-12-29 18:17 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -191,7 +191,26 @@
         "evt-0e0ab65b705afefe2d5a9d6abed26bdfc16717a11ac09b3c7d6975fbdd98a451"
       ],
       "source_signal_id": "evt-f22406e48b5f49fbbc58f64c81640d85834a76d8197551349836cd084d0112c1",
-      "outcome": "horizon_expired"
+      "outcome": "horizon_expired",
+      "pre_trade_eval": {
+        "verdict": "pass",
+        "verdict_label": "标准放行",
+        "rr": 1.36,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.36 ≥ 1.0"
+        ],
+        "similar_case_ids": [
+          "T04",
+          "T06",
+          "T05"
+        ],
+        "evaluated_at_bj": "2026-12-29T14:12:08+08:00",
+        "engine": "v2.2"
+      }
     },
     {
       "case_id": "OOS_20261229_PIEVERSE_15m_046840",

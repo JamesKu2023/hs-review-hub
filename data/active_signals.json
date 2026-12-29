@@ -1,43 +1,7 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-29T16:10:06+08:00",
+  "updated_at_bj": "2026-12-29T18:17:31+08:00",
   "signals": [
-    {
-      "signal_id": "evt-33285603ab45df60f0ea3cf69ca5e754c24f1bf78f922e286fa7be74f1cf1aa8",
-      "symbol": "TAO-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "retest_ready",
-      "entry_price": 178.87181818181818,
-      "stop_loss": 174.725,
-      "tp1": 184.45212121212123,
-      "rr": 1.35,
-      "market_regime": "neutral",
-      "cluster_count": 2,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-33285603ab45df60f0ea3cf69ca5e754c24f1bf78f922e286fa7be74f1cf1aa8.jpg",
-      "detected_at_bj": "2026-12-29T14:02:16+08:00",
-      "pre_trade_eval": {
-        "verdict": "pass",
-        "verdict_label": "标准放行",
-        "rr": 1.35,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "无红/黄灯踩雷，盈亏比 1.35 ≥ 1.0"
-        ],
-        "similar_case_ids": [
-          "T04",
-          "T06",
-          "T05"
-        ],
-        "evaluated_at_bj": "2026-12-29T14:12:08+08:00",
-        "engine": "v2.2"
-      }
-    },
     {
       "signal_id": "evt-96d7ec89b8399de91d8f967dce63104d63d8db2491cfeb30132b89a4f0ca768c",
       "symbol": "LITUSDT",
@@ -71,42 +35,6 @@
           "OOS_20261226_ONDO_1H_25890f"
         ],
         "evaluated_at_bj": "2026-12-29T16:10:08+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-bf050c4003c1c14a0a05a075904f6a66a2189c7a9294f6fb1d89a785f12bdf63",
-      "symbol": "TAOUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "retest_ready",
-      "entry_price": 178.78272727272727,
-      "stop_loss": 174.68392857142857,
-      "tp1": 184.3648484848485,
-      "rr": 1.36,
-      "market_regime": "neutral",
-      "cluster_count": 2,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-bf050c4003c1c14a0a05a075904f6a66a2189c7a9294f6fb1d89a785f12bdf63.jpg",
-      "detected_at_bj": "2026-12-29T14:02:16+08:00",
-      "pre_trade_eval": {
-        "verdict": "pass",
-        "verdict_label": "标准放行",
-        "rr": 1.36,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "无红/黄灯踩雷，盈亏比 1.36 ≥ 1.0"
-        ],
-        "similar_case_ids": [
-          "T04",
-          "T06",
-          "T05"
-        ],
-        "evaluated_at_bj": "2026-12-29T14:12:08+08:00",
         "engine": "v2.2"
       }
     },
