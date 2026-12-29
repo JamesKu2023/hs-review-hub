@@ -1,7 +1,44 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-29T18:17:31+08:00",
+  "updated_at_bj": "2026-12-29T18:47:42+08:00",
   "signals": [
+    {
+      "signal_id": "evt-23c09b505a84e07b6e1607eb05f03269a4393732941cf020dd27699a902a1786",
+      "symbol": "SUIUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "direction": "short",
+      "stage": "first_break_prep",
+      "entry_price": 0.554,
+      "stop_loss": 0.5626107142857143,
+      "tp1": 0.5407142857142857,
+      "rr": 1.5429282455412825,
+      "neckline_angle_deg": 4.9,
+      "market_regime": "neutral",
+      "cluster_count": 4,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-23c09b505a84e07b6e1607eb05f03269a4393732941cf020dd27699a902a1786.jpg",
+      "detected_at_bj": "2026-12-29T18:46:15+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.5429282455412825,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "OOS_20261229_UNI_15m_980a2c",
+          "OOS_20261228_MMT_15m_958331",
+          "OOS_20261228_FIL_15m_9fd5f4"
+        ],
+        "evaluated_at_bj": "2026-12-29T18:47:46+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "signal_id": "evt-96d7ec89b8399de91d8f967dce63104d63d8db2491cfeb30132b89a4f0ca768c",
       "symbol": "LITUSDT",
@@ -14,7 +51,7 @@
       "tp1": 2.2619000000000002,
       "rr": 1.97,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 4,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-96d7ec89b8399de91d8f967dce63104d63d8db2491cfeb30132b89a4f0ca768c.jpg",
       "detected_at_bj": "2026-12-29T16:01:42+08:00",
@@ -26,7 +63,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -34,7 +71,44 @@
           "OOS_20261227_GRAM_1H_a1b987",
           "OOS_20261226_ONDO_1H_25890f"
         ],
-        "evaluated_at_bj": "2026-12-29T16:10:08+08:00",
+        "evaluated_at_bj": "2026-12-29T18:47:46+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-a5bc34b137c46486eaef2c21b9fad3db0cdb74fc08317d09c31b3cf1663f8660",
+      "symbol": "SUI-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "short",
+      "stage": "first_break_prep",
+      "entry_price": 0.5539,
+      "stop_loss": 0.5624892857142857,
+      "tp1": 0.5402285714285713,
+      "rr": 1.5916839916839973,
+      "neckline_angle_deg": 4.3,
+      "market_regime": "neutral",
+      "cluster_count": 4,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-a5bc34b137c46486eaef2c21b9fad3db0cdb74fc08317d09c31b3cf1663f8660.jpg",
+      "detected_at_bj": "2026-12-29T18:46:09+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.5916839916839973,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "OOS_20261229_UNI_15m_980a2c",
+          "OOS_20261228_MMT_15m_958331",
+          "OOS_20261228_FIL_15m_9fd5f4"
+        ],
+        "evaluated_at_bj": "2026-12-29T18:47:46+08:00",
         "engine": "v2.2"
       }
     },
@@ -50,7 +124,7 @@
       "tp1": 2.2659666666666665,
       "rr": 1.93,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 4,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-dcba7785292e7ce6e023374975ad6bbbd5064654a1859c2a2e55832d821ca0dd.jpg",
       "detected_at_bj": "2026-12-29T16:01:42+08:00",
@@ -62,7 +136,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 4 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -70,7 +144,7 @@
           "OOS_20261227_GRAM_1H_a1b987",
           "OOS_20261226_ONDO_1H_25890f"
         ],
-        "evaluated_at_bj": "2026-12-29T16:10:08+08:00",
+        "evaluated_at_bj": "2026-12-29T18:47:46+08:00",
         "engine": "v2.2"
       }
     }
