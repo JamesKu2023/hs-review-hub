@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-30 19:31 (UTC+8)",
+  "updated_at_bj": "2026-12-30 23:46 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -95,21 +95,21 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 64,
+    "n": 66,
     "fib_1_0": {
       "hits": 16,
-      "n": 64,
-      "rate": 0.25
+      "n": 66,
+      "rate": 0.2424
     },
     "fib_1_272": {
       "hits": 4,
-      "n": 64,
-      "rate": 0.0625
+      "n": 66,
+      "rate": 0.0606
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 64,
-      "rate": 0.0312
+      "n": 66,
+      "rate": 0.0303
     }
   },
   "regime_buckets": {
@@ -142,13 +142,15 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 56,
+      "count": 58,
       "case_ids": [
         "OOS_20261230_WLD_15m_b128da",
         "OOS_20261230_SOL_15m_f81fdb",
         "OOS_20261230_SHIB_15m_2fe2b4",
         "OOS_20261230_LTC_1H_a7664b",
         "OOS_20261230_LIT_1H_0f1927",
+        "OOS_20261230_GRASS_1H_a27521",
+        "OOS_20261230_GRASS_15m_de929c",
         "OOS_20261230_ETH_1H_822f5b",
         "OOS_20261230_AVAX_15m_92cb11",
         "OOS_20261230_ADA_15m_0d3745",
