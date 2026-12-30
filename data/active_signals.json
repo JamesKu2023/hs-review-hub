@@ -1,7 +1,81 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-30T12:03:51+08:00",
+  "updated_at_bj": "2026-12-30T14:03:04+08:00",
   "signals": [
+    {
+      "signal_id": "evt-4c2f496ae399f8853bfb6500ceee24e47b70a1f4204aef1084df00f83321c8bc",
+      "symbol": "ADA-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 0.12296451612903225,
+      "stop_loss": 0.12097142857142858,
+      "tp1": 0.12592258064516126,
+      "rr": 1.0387096774193498,
+      "neckline_angle_deg": -3.7,
+      "market_regime": "neutral",
+      "cluster_count": 3,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-4c2f496ae399f8853bfb6500ceee24e47b70a1f4204aef1084df00f83321c8bc.jpg",
+      "detected_at_bj": "2026-12-30T14:02:08+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.0387096774193498,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-30T14:03:06+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-9cf7c3fe9f10bdc4ffcf52f51f5ed224c4169ecccaf534ef0985e71d8ae8916d",
+      "symbol": "SOL-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 59.56999999999999,
+      "stop_loss": 59.02464285714286,
+      "tp1": 60.67249999999999,
+      "rr": 1.767846430713859,
+      "neckline_angle_deg": -3.6,
+      "market_regime": "neutral",
+      "cluster_count": 3,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-9cf7c3fe9f10bdc4ffcf52f51f5ed224c4169ecccaf534ef0985e71d8ae8916d.jpg",
+      "detected_at_bj": "2026-12-30T14:02:08+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.767846430713859,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-30T14:03:06+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "signal_id": "evt-adb2210ed9c967beab5813c0cba684f37ae40ded4cff9c88166e7d3b3ebbf106",
       "symbol": "WLD-USDT-SWAP",
@@ -36,6 +110,43 @@
           "OOS_20261228_FIL_15m_9fd5f4"
         ],
         "evaluated_at_bj": "2026-12-30T12:03:52+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-bff8d01b9ed39e11d264881d0e083cb6b44e43f40556e7cca0163e3ae05b5e0c",
+      "symbol": "WLD-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 0.2408777777777778,
+      "stop_loss": 0.2356892857142857,
+      "tp1": 0.24978888888888892,
+      "rr": 1.605867253392007,
+      "neckline_angle_deg": -0.8,
+      "market_regime": "neutral",
+      "cluster_count": 3,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-bff8d01b9ed39e11d264881d0e083cb6b44e43f40556e7cca0163e3ae05b5e0c.jpg",
+      "detected_at_bj": "2026-12-30T14:02:08+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.605867253392007,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-30T14:03:06+08:00",
         "engine": "v2.2"
       }
     },
