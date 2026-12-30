@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-30 23:46 (UTC+8)",
+  "updated_at_bj": "2026-12-31 00:03 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -95,30 +95,31 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 66,
+    "n": 67,
     "fib_1_0": {
       "hits": 16,
-      "n": 66,
-      "rate": 0.2424
+      "n": 67,
+      "rate": 0.2388
     },
     "fib_1_272": {
       "hits": 4,
-      "n": 66,
-      "rate": 0.0606
+      "n": 67,
+      "rate": 0.0597
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 66,
-      "rate": 0.0303
+      "n": 67,
+      "rate": 0.0299
     }
   },
   "regime_buckets": {
     "单边空": {
-      "count": 4,
+      "count": 5,
       "case_ids": [
         "OOS_20261230_WLD_15m_24b669",
         "OOS_20261230_TIA_15m_4e842b",
         "OOS_20261230_SUI_15m_6be879",
+        "OOS_20261230_PEPE_15m_e0ba17",
         "OOS_20261230_ETH_15m_965db4"
       ]
     },

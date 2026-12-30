@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-30 23:46 (UTC+8)",
+  "updated_at_bj": "2026-12-31 00:03 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -257,6 +257,45 @@
         "evt-633790544691c9a2ccfdb7e3dd96355880db5ecdd7bafe0b7eb1e4fd9ceb2dad"
       ],
       "source_signal_id": "evt-de878f96230df5cc0d0581df16497ab21b4621f8990200e8eede92550a22539c",
+      "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261230_PEPE_15m_e0ba17",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "PEPE-USDT-SWAP",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · PEPE · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 PEPE-USDT-SWAP 15m 头肩顶做空 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_PEPE_15m_e0ba17_01.jpg"
+      ],
+      "source_event_id": "evt-357c9c9420d3ec4b99aa6a58dcfe8bbf86f10e6c62561d980231840d5dce26ce",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.00000372，官方止损 0.00000378，TP1 0.00000366，TP2 0.00000363",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边空",
+      "source_event_ids": [
+        "evt-357c9c9420d3ec4b99aa6a58dcfe8bbf86f10e6c62561d980231840d5dce26ce"
+      ],
+      "source_signal_id": "evt-357c9c9420d3ec4b99aa6a58dcfe8bbf86f10e6c62561d980231840d5dce26ce",
       "outcome": "horizon_expired"
     },
     {
@@ -4013,30 +4052,31 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 66,
+    "n": 67,
     "fib_1_0": {
       "hits": 16,
-      "n": 66,
-      "rate": 0.2424
+      "n": 67,
+      "rate": 0.2388
     },
     "fib_1_272": {
       "hits": 4,
-      "n": 66,
-      "rate": 0.0606
+      "n": 67,
+      "rate": 0.0597
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 66,
-      "rate": 0.0303
+      "n": 67,
+      "rate": 0.0299
     }
   },
   "regime_buckets": {
     "单边空": {
-      "count": 4,
+      "count": 5,
       "case_ids": [
         "OOS_20261230_WLD_15m_24b669",
         "OOS_20261230_TIA_15m_4e842b",
         "OOS_20261230_SUI_15m_6be879",
+        "OOS_20261230_PEPE_15m_e0ba17",
         "OOS_20261230_ETH_15m_965db4"
       ]
     },
