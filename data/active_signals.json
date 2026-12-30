@@ -1,39 +1,5 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-30T19:09:21+08:00",
-  "signals": [
-    {
-      "signal_id": "evt-4c2f496ae399f8853bfb6500ceee24e47b70a1f4204aef1084df00f83321c8bc",
-      "symbol": "ADA-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "stage_first_entry_hint",
-      "entry_price": 0.12296451612903225,
-      "stop_loss": 0.12097142857142858,
-      "tp1": 0.12592258064516126,
-      "rr": 1.48,
-      "market_regime": "neutral",
-      "cluster_count": 1,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-4c2f496ae399f8853bfb6500ceee24e47b70a1f4204aef1084df00f83321c8bc.jpg",
-      "detected_at_bj": "2026-12-30T14:02:08+08:00",
-      "pre_trade_eval": {
-        "verdict": "pass",
-        "verdict_label": "标准放行",
-        "rr": 1.48,
-        "matched_rules": [],
-        "reasons": [
-          "无红/黄灯踩雷，盈亏比 1.48 ≥ 1.0"
-        ],
-        "similar_case_ids": [
-          "H05",
-          "OOS_20261230_WLD_15m_b128da",
-          "OOS_20261230_SOL_15m_f81fdb"
-        ],
-        "evaluated_at_bj": "2026-12-30T19:09:23+08:00",
-        "engine": "v2.2"
-      }
-    }
-  ]
+  "updated_at_bj": "2026-12-30T19:31:38+08:00",
+  "signals": []
 }
