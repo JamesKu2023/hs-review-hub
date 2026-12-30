@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-29 14:03 (UTC+8)",
+  "updated_at_bj": "2026-12-30 19:02 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -95,27 +95,32 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 52,
+    "n": 63,
     "fib_1_0": {
-      "hits": 14,
-      "n": 52,
-      "rate": 0.2692
+      "hits": 16,
+      "n": 63,
+      "rate": 0.254
     },
     "fib_1_272": {
-      "hits": 3,
-      "n": 52,
-      "rate": 0.0577
+      "hits": 4,
+      "n": 63,
+      "rate": 0.0635
     },
     "fib_1_618": {
-      "hits": 1,
-      "n": 52,
-      "rate": 0.0192
+      "hits": 2,
+      "n": 63,
+      "rate": 0.0317
     }
   },
   "regime_buckets": {
     "单边空": {
-      "count": 0,
-      "case_ids": []
+      "count": 4,
+      "case_ids": [
+        "OOS_20261230_WLD_15m_24b669",
+        "OOS_20261230_TIA_15m_4e842b",
+        "OOS_20261230_SUI_15m_6be879",
+        "OOS_20261230_ETH_15m_965db4"
+      ]
     },
     "变盘过渡": {
       "count": 0,
@@ -137,8 +142,15 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 48,
+      "count": 55,
       "case_ids": [
+        "OOS_20261230_WLD_15m_b128da",
+        "OOS_20261230_SOL_15m_f81fdb",
+        "OOS_20261230_SHIB_15m_2fe2b4",
+        "OOS_20261230_LTC_1H_a7664b",
+        "OOS_20261230_LIT_1H_0f1927",
+        "OOS_20261230_ETH_1H_822f5b",
+        "OOS_20261230_AVAX_15m_92cb11",
         "OOS_20261229_ZEC_15m_c6f160",
         "OOS_20261229_XLM_15m_95d78a",
         "OOS_20261229_UNI_15m_980a2c",

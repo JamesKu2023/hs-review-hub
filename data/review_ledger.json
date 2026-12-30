@@ -1,9 +1,461 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-29 18:17 (UTC+8)",
+  "updated_at_bj": "2026-12-30 19:02 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261230_WLD_15m_b128da",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "WLD-USDT-SWAP",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · WLD · 官方终态 missed_reached_fib10",
+      "summary": "官方信号 WLD-USDT-SWAP 15m 倒头肩做多 进入终态（missed_reached_fib10）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_WLD_15m_b128da_01.jpg"
+      ],
+      "source_event_id": "evt-bff8d01b9ed39e11d264881d0e083cb6b44e43f40556e7cca0163e3ae05b5e0c",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 0.24087778，官方止损 0.23568929，TP1 0.24978889，TP2 0.25424444",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：missed_reached_fib10。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：missed_reached_fib10，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-bff8d01b9ed39e11d264881d0e083cb6b44e43f40556e7cca0163e3ae05b5e0c"
+      ],
+      "source_signal_id": "evt-bff8d01b9ed39e11d264881d0e083cb6b44e43f40556e7cca0163e3ae05b5e0c",
+      "outcome": "missed_reached_fib10",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.605867253392007,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-30T15:47:03+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "case_id": "OOS_20261230_WLD_15m_24b669",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "WLD-USDT-SWAP",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · WLD · 官方终态 invalidated_before_valid_break",
+      "summary": "官方信号 WLD-USDT-SWAP 15m 头肩顶做空 进入终态（invalidated_before_valid_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_WLD_15m_24b669_01.jpg"
+      ],
+      "source_event_id": "evt-adb2210ed9c967beab5813c0cba684f37ae40ded4cff9c88166e7d3b3ebbf106",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.23780556，官方止损 0.2408，TP1 0.23342778，TP2 0.23123889",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：invalidated_before_valid_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：invalidated_before_valid_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边空",
+      "source_event_ids": [
+        "evt-adb2210ed9c967beab5813c0cba684f37ae40ded4cff9c88166e7d3b3ebbf106"
+      ],
+      "source_signal_id": "evt-adb2210ed9c967beab5813c0cba684f37ae40ded4cff9c88166e7d3b3ebbf106",
+      "outcome": "invalidated_before_valid_break"
+    },
+    {
+      "case_id": "OOS_20261230_TIA_15m_4e842b",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "TIAUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · TIA · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 TIAUSDT 15m 头肩顶做空 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_TIA_15m_4e842b_01.jpg"
+      ],
+      "source_event_id": "evt-2e145383693fec99ec2a8736acd769741be01cafdc35a4864fba1c5dd98e5bed",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.2346，官方止损 0.23935，TP1 0.227，TP2 0.22313571",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边空",
+      "source_event_ids": [
+        "evt-2e145383693fec99ec2a8736acd769741be01cafdc35a4864fba1c5dd98e5bed"
+      ],
+      "source_signal_id": "evt-2e145383693fec99ec2a8736acd769741be01cafdc35a4864fba1c5dd98e5bed",
+      "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261230_SUI_15m_6be879",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "SUIUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · SUI · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 SUIUSDT 15m 头肩顶做空 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_SUI_15m_6be879_01.jpg"
+      ],
+      "source_event_id": "evt-23c09b505a84e07b6e1607eb05f03269a4393732941cf020dd27699a902a1786",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.554，官方止损 0.56261071，TP1 0.54071429，TP2 0.53351786",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边空",
+      "source_event_ids": [
+        "evt-23c09b505a84e07b6e1607eb05f03269a4393732941cf020dd27699a902a1786",
+        "evt-a5bc34b137c46486eaef2c21b9fad3db0cdb74fc08317d09c31b3cf1663f8660"
+      ],
+      "source_signal_id": "evt-23c09b505a84e07b6e1607eb05f03269a4393732941cf020dd27699a902a1786",
+      "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261230_SOL_15m_f81fdb",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "SOL-USDT-SWAP",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m倒头肩做多 · SOL · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 SOL-USDT-SWAP 15m 倒头肩做多 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_SOL_15m_f81fdb_01.jpg"
+      ],
+      "source_event_id": "evt-9cf7c3fe9f10bdc4ffcf52f51f5ed224c4169ecccaf534ef0985e71d8ae8916d",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 59.57，官方止损 59.02464286，TP1 60.6725，TP2 61.22375",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-9cf7c3fe9f10bdc4ffcf52f51f5ed224c4169ecccaf534ef0985e71d8ae8916d"
+      ],
+      "source_signal_id": "evt-9cf7c3fe9f10bdc4ffcf52f51f5ed224c4169ecccaf534ef0985e71d8ae8916d",
+      "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261230_SHIB_15m_2fe2b4",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "1000SHIBUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · SHIB · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 1000SHIBUSDT 15m 头肩顶做空 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_SHIB_15m_2fe2b4_01.jpg"
+      ],
+      "source_event_id": "evt-de878f96230df5cc0d0581df16497ab21b4621f8990200e8eede92550a22539c",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.003069，官方止损 0.00311314，TP1 0.003017，TP2 0.00298775",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-de878f96230df5cc0d0581df16497ab21b4621f8990200e8eede92550a22539c",
+        "evt-633790544691c9a2ccfdb7e3dd96355880db5ecdd7bafe0b7eb1e4fd9ceb2dad"
+      ],
+      "source_signal_id": "evt-de878f96230df5cc0d0581df16497ab21b4621f8990200e8eede92550a22539c",
+      "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261230_LTC_1H_a7664b",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "LTC-USDT-SWAP",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "1H头肩顶做空 · LTC · 官方终态 rs_breached_after_neck_break",
+      "summary": "官方信号 LTC-USDT-SWAP 1H 头肩顶做空 进入终态（rs_breached_after_neck_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_LTC_1H_a7664b_01.jpg"
+      ],
+      "source_event_id": "evt-d90fba2f72230b11e6a5c9eea272d81c2740971bb37dd575fb807244c6f8d0ef",
+      "script_vs_actual": {
+        "entry": "官方剧本：1H 头肩顶做空，计划入场 39.22，官方止损 40.12678571，TP1 38.10636364，TP2 37.51909091",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：rs_breached_after_neck_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：rs_breached_after_neck_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-d90fba2f72230b11e6a5c9eea272d81c2740971bb37dd575fb807244c6f8d0ef"
+      ],
+      "source_signal_id": "evt-d90fba2f72230b11e6a5c9eea272d81c2740971bb37dd575fb807244c6f8d0ef",
+      "outcome": "rs_breached_after_neck_break"
+    },
+    {
+      "case_id": "OOS_20261230_LIT_1H_0f1927",
+      "category": "good_practice",
+      "ledger_type": "official_oos",
+      "symbol": "LITUSDT",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "1H头肩顶做空 · LIT · 官方终态 tp1_hit",
+      "summary": "官方信号 LITUSDT 1H 头肩顶做空 进入终态（tp1_hit）。分类 good_practice，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_LIT_1H_0f1927_01.jpg"
+      ],
+      "source_event_id": "evt-96d7ec89b8399de91d8f967dce63104d63d8db2491cfeb30132b89a4f0ca768c",
+      "script_vs_actual": {
+        "entry": "官方剧本：1H 头肩顶做空，计划入场 2.4845，官方止损 2.59773929，TP1 2.2619，TP2 2.14995",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：tp1_hit。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：命中止盈（tp1_hit），按官方目标兑现记录，不另计账户盈亏金额。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": true,
+        "1.618": true
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-96d7ec89b8399de91d8f967dce63104d63d8db2491cfeb30132b89a4f0ca768c",
+        "evt-dcba7785292e7ce6e023374975ad6bbbd5064654a1859c2a2e55832d821ca0dd"
+      ],
+      "source_signal_id": "evt-96d7ec89b8399de91d8f967dce63104d63d8db2491cfeb30132b89a4f0ca768c",
+      "outcome": "tp1"
+    },
+    {
+      "case_id": "OOS_20261230_ETH_1H_822f5b",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "ETH-USDT-SWAP",
+      "tf": "1H",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "1H头肩顶做空 · ETH · 官方终态 htf_reclaim_early_exit",
+      "summary": "官方信号 ETH-USDT-SWAP 1H 头肩顶做空 进入终态（htf_reclaim_early_exit）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_ETH_1H_822f5b_01.jpg"
+      ],
+      "source_event_id": "evt-fe92bdf8b186a460cd8cfcda4ac09ad404750e3f1e0f97efbea6bae18bdd6882",
+      "script_vs_actual": {
+        "entry": "官方剧本：1H 头肩顶做空，计划入场 1543.99，官方止损 1569.66035714，TP1 1497.01，TP2 1472.3075",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：htf_reclaim_early_exit。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：htf_reclaim_early_exit，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-fe92bdf8b186a460cd8cfcda4ac09ad404750e3f1e0f97efbea6bae18bdd6882"
+      ],
+      "source_signal_id": "evt-fe92bdf8b186a460cd8cfcda4ac09ad404750e3f1e0f97efbea6bae18bdd6882",
+      "outcome": "htf_reclaim_early_exit"
+    },
+    {
+      "case_id": "OOS_20261230_ETH_15m_965db4",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "ETHUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · ETH · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 ETHUSDT 15m 头肩顶做空 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_ETH_15m_965db4_01.jpg"
+      ],
+      "source_event_id": "evt-af873ea6b8a10743b505cd0c84ccbcd9450c5a7944ab8a4d38e4de786e47bb0f",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 1546.21，官方止损 1568.44392857，TP1 1498.94，TP2 1475.18142857",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边空",
+      "source_event_ids": [
+        "evt-af873ea6b8a10743b505cd0c84ccbcd9450c5a7944ab8a4d38e4de786e47bb0f",
+        "evt-68f97c2c69e67b2cc86c985aea91f94b8343d94f64d376d4b029103abe4d0076"
+      ],
+      "source_signal_id": "evt-af873ea6b8a10743b505cd0c84ccbcd9450c5a7944ab8a4d38e4de786e47bb0f",
+      "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20261230_AVAX_15m_92cb11",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "AVAX-USDT-SWAP",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2026-12-30",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "15m头肩顶做空 · AVAX · 官方终态 horizon_expired_stale",
+      "summary": "官方信号 AVAX-USDT-SWAP 15m 头肩顶做空 进入终态（horizon_expired_stale）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261230_AVAX_15m_92cb11_01.jpg"
+      ],
+      "source_event_id": "evt-244fb024f2302fe12e7982c986790fd6fa41ea9dcb9c77596d64fdcd273bf228",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 5.58230159，官方止损 5.63371429，TP1 5.45544444，TP2 5.39201587",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired_stale。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired_stale，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-244fb024f2302fe12e7982c986790fd6fa41ea9dcb9c77596d64fdcd273bf228"
+      ],
+      "source_signal_id": "evt-244fb024f2302fe12e7982c986790fd6fa41ea9dcb9c77596d64fdcd273bf228",
+      "outcome": "horizon_expired"
+    },
     {
       "case_id": "OOS_20261229_ZEC_15m_c6f160",
       "category": "good_imperfect",
@@ -3390,27 +3842,32 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 52,
+    "n": 63,
     "fib_1_0": {
-      "hits": 14,
-      "n": 52,
-      "rate": 0.2692
+      "hits": 16,
+      "n": 63,
+      "rate": 0.254
     },
     "fib_1_272": {
-      "hits": 3,
-      "n": 52,
-      "rate": 0.0577
+      "hits": 4,
+      "n": 63,
+      "rate": 0.0635
     },
     "fib_1_618": {
-      "hits": 1,
-      "n": 52,
-      "rate": 0.0192
+      "hits": 2,
+      "n": 63,
+      "rate": 0.0317
     }
   },
   "regime_buckets": {
     "单边空": {
-      "count": 0,
-      "case_ids": []
+      "count": 4,
+      "case_ids": [
+        "OOS_20261230_WLD_15m_24b669",
+        "OOS_20261230_TIA_15m_4e842b",
+        "OOS_20261230_SUI_15m_6be879",
+        "OOS_20261230_ETH_15m_965db4"
+      ]
     },
     "变盘过渡": {
       "count": 0,
@@ -3432,8 +3889,15 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 48,
+      "count": 55,
       "case_ids": [
+        "OOS_20261230_WLD_15m_b128da",
+        "OOS_20261230_SOL_15m_f81fdb",
+        "OOS_20261230_SHIB_15m_2fe2b4",
+        "OOS_20261230_LTC_1H_a7664b",
+        "OOS_20261230_LIT_1H_0f1927",
+        "OOS_20261230_ETH_1H_822f5b",
+        "OOS_20261230_AVAX_15m_92cb11",
         "OOS_20261229_ZEC_15m_c6f160",
         "OOS_20261229_XLM_15m_95d78a",
         "OOS_20261229_UNI_15m_980a2c",
