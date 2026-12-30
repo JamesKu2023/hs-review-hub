@@ -1,5 +1,40 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-30T23:46:54+08:00",
-  "signals": []
+  "updated_at_bj": "2026-12-31T01:17:05+08:00",
+  "signals": [
+    {
+      "signal_id": "evt-c202b2c2c23c511e231823fafe60dc8e8c9ecbee6280b88bfa5884bb88e2436e",
+      "symbol": "ETC-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "short",
+      "stage": "first_break_prep",
+      "entry_price": 4.65,
+      "stop_loss": 4.701357142857143,
+      "tp1": 4.568350000000001,
+      "rr": 1.5898470097357529,
+      "neckline_angle_deg": 2.1,
+      "market_regime": "neutral",
+      "cluster_count": 1,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-c202b2c2c23c511e231823fafe60dc8e8c9ecbee6280b88bfa5884bb88e2436e.jpg",
+      "detected_at_bj": "2026-12-31T01:15:57+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.5898470097357529,
+        "matched_rules": [],
+        "reasons": [
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T01",
+          "H06",
+          "M02"
+        ],
+        "evaluated_at_bj": "2026-12-31T01:17:07+08:00",
+        "engine": "v2.2"
+      }
+    }
+  ]
 }
