@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-31T12:32:11+08:00",
+  "updated_at_bj": "2026-12-31T13:02:59+08:00",
   "signals": [
     {
       "signal_id": "evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1",
@@ -14,62 +14,27 @@
       "tp1": 0.18730000000000002,
       "rr": 1.68,
       "market_regime": "neutral",
-      "cluster_count": 3,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1.jpg",
       "detected_at_bj": "2026-12-31T08:31:34+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.68,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.68 ≥ 1.0"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T12:32:13+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-cf738528fa3a46beda158f958370ac344433b29832574d3ea2964728e0e87256",
-      "symbol": "CHIP-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 0.021327142857142857,
-      "stop_loss": 0.02082857142857143,
-      "tp1": 0.02219857142857143,
-      "rr": 1.75,
-      "market_regime": "neutral",
-      "cluster_count": 3,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-cf738528fa3a46beda158f958370ac344433b29832574d3ea2964728e0e87256.jpg",
-      "detected_at_bj": "2026-12-31T09:17:24+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.75,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "T06",
-          "T05",
-          "T04"
-        ],
-        "evaluated_at_bj": "2026-12-31T12:32:13+08:00",
+        "evaluated_at_bj": "2026-12-31T13:03:01+08:00",
         "engine": "v2.2"
       }
     },
@@ -85,26 +50,27 @@
       "tp1": 0.06846875,
       "rr": 1.36,
       "market_regime": "neutral",
-      "cluster_count": 3,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-ec0ca94153a7bf8520dd904de8d0cd89b48a68b05b02a64d96bf39c457253759.jpg",
       "detected_at_bj": "2026-12-31T08:46:37+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.36,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.36 ≥ 1.0"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T12:32:13+08:00",
+        "evaluated_at_bj": "2026-12-31T13:03:01+08:00",
         "engine": "v2.2"
       }
     }
