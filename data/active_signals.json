@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-31T08:33:59+08:00",
+  "updated_at_bj": "2026-12-31T08:47:19+08:00",
   "signals": [
     {
       "signal_id": "evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1",
@@ -14,7 +14,7 @@
       "tp1": 0.18730000000000002,
       "rr": 1.68,
       "market_regime": "neutral",
-      "cluster_count": 1,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1.jpg",
       "detected_at_bj": "2026-12-31T08:31:34+08:00",
@@ -22,16 +22,19 @@
         "verdict": "half_size",
         "verdict_label": "减半慎试",
         "rr": 1.68,
-        "matched_rules": [],
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
         "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
-          "H05",
-          "OOS_20261231_HBAR_15m_f231bb",
-          "OOS_20261230_WLD_15m_b128da"
+          "T06",
+          "T05",
+          "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T08:34:00+08:00",
+        "evaluated_at_bj": "2026-12-31T08:47:21+08:00",
         "engine": "v2.2"
       }
     },
@@ -104,6 +107,43 @@
           "OOS_20261230_TIA_15m_4e842b"
         ],
         "evaluated_at_bj": "2026-12-31T08:34:00+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-ec0ca94153a7bf8520dd904de8d0cd89b48a68b05b02a64d96bf39c457253759",
+      "symbol": "ZRX-USDT-SWAP",
+      "exchange": "okx",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 0.06669,
+      "stop_loss": 0.06538107142857143,
+      "tp1": 0.06846875,
+      "rr": 1.3589358799454259,
+      "neckline_angle_deg": -5.8,
+      "market_regime": "neutral",
+      "cluster_count": 2,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-ec0ca94153a7bf8520dd904de8d0cd89b48a68b05b02a64d96bf39c457253759.jpg",
+      "detected_at_bj": "2026-12-31T08:46:37+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.3589358799454259,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2026-12-31T08:47:21+08:00",
         "engine": "v2.2"
       }
     }
