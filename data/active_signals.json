@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-31T09:19:59+08:00",
+  "updated_at_bj": "2026-12-31T10:02:40+08:00",
   "signals": [
     {
       "signal_id": "evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1",
@@ -112,7 +112,7 @@
       "exchange": "okx",
       "tf": "15m",
       "direction": "long",
-      "stage": "stage_first_entry_hint",
+      "stage": "retest_ready",
       "entry_price": 0.06669,
       "stop_loss": 0.06538107142857143,
       "tp1": 0.06846875,
