@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-31T12:05:43+08:00",
+  "updated_at_bj": "2026-12-31T12:32:11+08:00",
   "signals": [
     {
       "signal_id": "evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1",
@@ -14,7 +14,7 @@
       "tp1": 0.18730000000000002,
       "rr": 1.68,
       "market_regime": "neutral",
-      "cluster_count": 5,
+      "cluster_count": 3,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1.jpg",
       "detected_at_bj": "2026-12-31T08:31:34+08:00",
@@ -26,86 +26,14 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T11:59:11+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-37b785bb4dd977c92e2f9e9b247eccae75108703f33a83d2ae503660d1f11cda",
-      "symbol": "MAGIC-USDT-SWAP",
-      "exchange": "okx",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 0.08537944444444445,
-      "stop_loss": 0.08293642857142856,
-      "tp1": 0.08893222222222225,
-      "rr": 1.45,
-      "market_regime": "neutral",
-      "cluster_count": 5,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-37b785bb4dd977c92e2f9e9b247eccae75108703f33a83d2ae503660d1f11cda.jpg",
-      "detected_at_bj": "2026-12-31T10:32:02+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.45,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "T06",
-          "T05",
-          "T04"
-        ],
-        "evaluated_at_bj": "2026-12-31T11:59:11+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-3bf79a631aed8c1e54aba2c1f47b0fb1ac18ee6403c7976d98a2f28c727fd4b0",
-      "symbol": "MAGICUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "long",
-      "stage": "first_break_prep",
-      "entry_price": 0.08534111111111112,
-      "stop_loss": 0.08288785714285714,
-      "tp1": 0.08883555555555557,
-      "rr": 1.42,
-      "market_regime": "neutral",
-      "cluster_count": 5,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-3bf79a631aed8c1e54aba2c1f47b0fb1ac18ee6403c7976d98a2f28c727fd4b0.jpg",
-      "detected_at_bj": "2026-12-31T10:32:08+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.42,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "T06",
-          "T05",
-          "T04"
-        ],
-        "evaluated_at_bj": "2026-12-31T11:59:11+08:00",
+        "evaluated_at_bj": "2026-12-31T12:32:13+08:00",
         "engine": "v2.2"
       }
     },
@@ -121,7 +49,7 @@
       "tp1": 0.02219857142857143,
       "rr": 1.75,
       "market_regime": "neutral",
-      "cluster_count": 5,
+      "cluster_count": 3,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-cf738528fa3a46beda158f958370ac344433b29832574d3ea2964728e0e87256.jpg",
       "detected_at_bj": "2026-12-31T09:17:24+08:00",
@@ -133,7 +61,7 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
@@ -141,7 +69,7 @@
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T11:59:11+08:00",
+        "evaluated_at_bj": "2026-12-31T12:32:13+08:00",
         "engine": "v2.2"
       }
     },
@@ -157,7 +85,7 @@
       "tp1": 0.06846875,
       "rr": 1.36,
       "market_regime": "neutral",
-      "cluster_count": 5,
+      "cluster_count": 3,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-ec0ca94153a7bf8520dd904de8d0cd89b48a68b05b02a64d96bf39c457253759.jpg",
       "detected_at_bj": "2026-12-31T08:46:37+08:00",
@@ -169,14 +97,14 @@
           "cluster_overexposure"
         ],
         "reasons": [
-          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+          "同向同批 3 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T11:59:11+08:00",
+        "evaluated_at_bj": "2026-12-31T12:32:13+08:00",
         "engine": "v2.2"
       }
     }
