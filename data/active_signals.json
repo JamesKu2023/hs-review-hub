@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2026-12-31T08:56:38+08:00",
+  "updated_at_bj": "2026-12-31T09:04:27+08:00",
   "signals": [
     {
       "signal_id": "evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1",
@@ -8,7 +8,7 @@
       "exchange": "okx",
       "tf": "15m",
       "direction": "long",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 0.1799,
       "stop_loss": 0.17550000000000002,
       "tp1": 0.18730000000000002,
@@ -19,22 +19,22 @@
       "chart_path": "assets/charts/active_evt-351c6776b2dda06e2bf57299735add14d2925eea9147b44b57cbe8215f4f8da1.jpg",
       "detected_at_bj": "2026-12-31T08:31:34+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
+        "verdict": "pass",
+        "verdict_label": "标准放行",
         "rr": 1.68,
         "matched_rules": [
           "cluster_overexposure"
         ],
         "reasons": [
           "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "无红/黄灯踩雷，盈亏比 1.68 ≥ 1.0"
         ],
         "similar_case_ids": [
           "T06",
           "T05",
           "T04"
         ],
-        "evaluated_at_bj": "2026-12-31T08:47:21+08:00",
+        "evaluated_at_bj": "2026-12-31T09:04:31+08:00",
         "engine": "v2.2"
       }
     },
@@ -50,7 +50,7 @@
       "tp1": 53.263333333333335,
       "rr": 2.09,
       "market_regime": "neutral",
-      "cluster_count": 2,
+      "cluster_count": 1,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-85edb71ce7dcef291b023c38569b54db0882ccae234a9aa331a18dc5bf77264f.jpg",
       "detected_at_bj": "2026-12-31T04:01:54+08:00",
@@ -58,55 +58,16 @@
         "verdict": "half_size",
         "verdict_label": "减半慎试",
         "rr": 2.09,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
+        "matched_rules": [],
         "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
         ],
         "similar_case_ids": [
-          "OOS_20261229_AAVE_4H_366247",
-          "OOS_20261223_DGAI_4H_98e78d",
-          "X02"
+          "X02",
+          "OOS_20261230_LIT_1H_0f1927",
+          "OOS_20261229_AAVE_4H_366247"
         ],
-        "evaluated_at_bj": "2026-12-31T08:32:20+08:00",
-        "engine": "v2.2"
-      }
-    },
-    {
-      "signal_id": "evt-a54ba3e50df5c1ab2c3fc38f7941f59d021d7fee898ec6836ff387fe56b28fe5",
-      "symbol": "ICNTUSDT",
-      "exchange": "binance",
-      "tf": "15m",
-      "direction": "short",
-      "stage": "first_break_prep",
-      "entry_price": 0.30576000000000003,
-      "stop_loss": 0.32366071428571425,
-      "tp1": 0.28432,
-      "rr": 1.2,
-      "market_regime": "neutral",
-      "cluster_count": 2,
-      "defect_flags": [],
-      "chart_path": "assets/charts/active_evt-a54ba3e50df5c1ab2c3fc38f7941f59d021d7fee898ec6836ff387fe56b28fe5.jpg",
-      "detected_at_bj": "2026-12-31T08:31:01+08:00",
-      "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.2,
-        "matched_rules": [
-          "cluster_overexposure"
-        ],
-        "reasons": [
-          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
-        ],
-        "similar_case_ids": [
-          "OOS_20261231_ETC_15m_ab63a1",
-          "OOS_20261230_WLD_15m_24b669",
-          "OOS_20261230_TIA_15m_4e842b"
-        ],
-        "evaluated_at_bj": "2026-12-31T08:34:00+08:00",
+        "evaluated_at_bj": "2026-12-31T09:04:31+08:00",
         "engine": "v2.2"
       }
     },
