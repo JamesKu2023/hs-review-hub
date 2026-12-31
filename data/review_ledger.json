@@ -1,9 +1,64 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-31 09:04 (UTC+8)",
+  "updated_at_bj": "2026-12-31 12:05 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20261231_SOL_4H_884ef0",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "SOL-USDT-SWAP",
+      "tf": "4H",
+      "side": "头肩顶做空",
+      "date": "2026-12-31",
+      "iso_week": "2026-W53",
+      "month": "2026-12",
+      "title": "4H头肩顶做空 · SOL · 官方终态 invalidated_before_valid_break",
+      "summary": "官方信号 SOL-USDT-SWAP 4H 头肩顶做空 进入终态（invalidated_before_valid_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20261231_SOL_4H_884ef0_01.jpg"
+      ],
+      "source_event_id": "evt-85edb71ce7dcef291b023c38569b54db0882ccae234a9aa331a18dc5bf77264f",
+      "script_vs_actual": {
+        "entry": "官方剧本：4H 头肩顶做空，计划入场 58.78，官方止损 61.41892857，TP1 53.26333333，TP2 50.57",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：invalidated_before_valid_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：invalidated_before_valid_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-85edb71ce7dcef291b023c38569b54db0882ccae234a9aa331a18dc5bf77264f"
+      ],
+      "source_signal_id": "evt-85edb71ce7dcef291b023c38569b54db0882ccae234a9aa331a18dc5bf77264f",
+      "outcome": "invalidated_before_valid_break",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 2.09,
+        "matched_rules": [],
+        "reasons": [
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "X02",
+          "OOS_20261230_LIT_1H_0f1927",
+          "OOS_20261229_AAVE_4H_366247"
+        ],
+        "evaluated_at_bj": "2026-12-31T09:04:31+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "case_id": "OOS_20261231_ICNT_15m_f1e45e",
       "category": "good_imperfect",
@@ -4207,21 +4262,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 70,
+    "n": 71,
     "fib_1_0": {
       "hits": 18,
-      "n": 70,
-      "rate": 0.2571
+      "n": 71,
+      "rate": 0.2535
     },
     "fib_1_272": {
       "hits": 4,
-      "n": 70,
-      "rate": 0.0571
+      "n": 71,
+      "rate": 0.0563
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 70,
-      "rate": 0.0286
+      "n": 71,
+      "rate": 0.0282
     }
   },
   "regime_buckets": {
@@ -4257,8 +4312,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 59,
+      "count": 60,
       "case_ids": [
+        "OOS_20261231_SOL_4H_884ef0",
         "OOS_20261231_HBAR_15m_f231bb",
         "OOS_20261230_WLD_15m_b128da",
         "OOS_20261230_SOL_15m_f81fdb",
