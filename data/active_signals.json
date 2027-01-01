@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2027-01-01T21:03:37+08:00",
+  "updated_at_bj": "2027-01-01T21:32:47+08:00",
   "signals": [
     {
       "signal_id": "evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064",
@@ -14,7 +14,7 @@
       "tp1": 0.9836285714285714,
       "rr": 1.45,
       "market_regime": "neutral",
-      "cluster_count": 1,
+      "cluster_count": 2,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064.jpg",
       "detected_at_bj": "2027-01-01T21:01:53+08:00",
@@ -22,16 +22,19 @@
         "verdict": "pass",
         "verdict_label": "标准放行",
         "rr": 1.45,
-        "matched_rules": [],
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
         "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
           "无红/黄灯踩雷，盈亏比 1.45 ≥ 1.0"
         ],
         "similar_case_ids": [
-          "H05",
-          "OOS_20270101_TURBO_15m_4c5ffa",
-          "OOS_20261231_ZRX_15m_f6c1f7"
+          "T06",
+          "T05",
+          "T04"
         ],
-        "evaluated_at_bj": "2027-01-01T21:03:39+08:00",
+        "evaluated_at_bj": "2027-01-01T21:32:49+08:00",
         "engine": "v2.2"
       }
     },
@@ -65,6 +68,43 @@
           "M02"
         ],
         "evaluated_at_bj": "2027-01-01T18:47:45+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "signal_id": "evt-a1b97d0a2602e6e71638386ca63ddfed7b348e51c2eb5e59e47c31410c798f34",
+      "symbol": "PENGUUSDT",
+      "exchange": "binance",
+      "tf": "15m",
+      "direction": "long",
+      "stage": "first_break_prep",
+      "entry_price": 0.003613842105263158,
+      "stop_loss": 0.003550607142857143,
+      "tp1": 0.003707105263157895,
+      "rr": 1.4748669777949588,
+      "neckline_angle_deg": 2.7,
+      "market_regime": "neutral",
+      "cluster_count": 2,
+      "defect_flags": [],
+      "chart_path": "assets/charts/active_evt-a1b97d0a2602e6e71638386ca63ddfed7b348e51c2eb5e59e47c31410c798f34.jpg",
+      "detected_at_bj": "2027-01-01T21:32:06+08:00",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.4748669777949588,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2027-01-01T21:32:49+08:00",
         "engine": "v2.2"
       }
     }
