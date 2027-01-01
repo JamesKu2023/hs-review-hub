@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2027-01-01T22:02:35+08:00",
+  "updated_at_bj": "2027-01-01T22:17:26+08:00",
   "signals": [
     {
       "signal_id": "evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064",
@@ -8,7 +8,7 @@
       "exchange": "binance",
       "tf": "15m",
       "direction": "long",
-      "stage": "stage_first_entry_hint",
+      "stage": "retest_ready",
       "entry_price": 0.9624285714285714,
       "stop_loss": 0.9478214285714285,
       "tp1": 0.9836285714285714,
