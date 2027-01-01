@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2026-12-31 23:02 (UTC+8)",
+  "updated_at_bj": "2027-01-01 18:32 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -92,24 +92,39 @@
         "确立三段分批止盈与到目标位强撤未成交挂单纪律"
       ],
       "next_focus": "将 11 月手工复盘全部转化为 12 月自动化扫描硬门与结构化思想库档案。"
+    },
+    "2027-01": {
+      "label": "2027-01 自动统计骨架",
+      "biggest_lesson": "自动入库骨架，待人工补全本月最大教训。",
+      "most_valuable_practice": "自动入库骨架，待人工补全本月最有价值做法。",
+      "guards_shipped": [],
+      "next_focus": "官方 OOS 累计 78 / 50。测试通过不代表盈利验证。",
+      "auto_stats": {
+        "new_cases": 1,
+        "good_practice": 0,
+        "good_imperfect": 1,
+        "failure_lesson": 0,
+        "official_oos_count": 78,
+        "oos_target": 50
+      }
     }
   },
   "fib_tier_hit_rates": {
-    "n": 77,
+    "n": 78,
     "fib_1_0": {
       "hits": 22,
-      "n": 77,
-      "rate": 0.2857
+      "n": 78,
+      "rate": 0.2821
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 77,
-      "rate": 0.0649
+      "n": 78,
+      "rate": 0.0641
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 77,
-      "rate": 0.026
+      "n": 78,
+      "rate": 0.0256
     }
   },
   "regime_buckets": {
@@ -145,8 +160,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 66,
+      "count": 67,
       "case_ids": [
+        "OOS_20270101_TURBO_15m_4c5ffa",
         "OOS_20261231_ZRX_15m_f6c1f7",
         "OOS_20261231_SUPER_15m_9b0e8d",
         "OOS_20261231_SOL_4H_884ef0",
