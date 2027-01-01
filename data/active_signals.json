@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2027-01-01T21:02:40+08:00",
+  "updated_at_bj": "2027-01-01T21:03:37+08:00",
   "signals": [
     {
       "signal_id": "evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064",
@@ -8,31 +8,30 @@
       "exchange": "binance",
       "tf": "15m",
       "direction": "long",
-      "stage": "first_break_prep",
+      "stage": "stage_first_entry_hint",
       "entry_price": 0.9624285714285714,
       "stop_loss": 0.9478214285714285,
       "tp1": 0.9836285714285714,
-      "rr": 1.213245033112579,
-      "neckline_angle_deg": -1.0,
+      "rr": 1.45,
       "market_regime": "neutral",
       "cluster_count": 1,
       "defect_flags": [],
       "chart_path": "assets/charts/active_evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064.jpg",
       "detected_at_bj": "2027-01-01T21:01:53+08:00",
       "pre_trade_eval": {
-        "verdict": "half_size",
-        "verdict_label": "减半慎试",
-        "rr": 1.213245033112579,
+        "verdict": "pass",
+        "verdict_label": "标准放行",
+        "rr": 1.45,
         "matched_rules": [],
         "reasons": [
-          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+          "无红/黄灯踩雷，盈亏比 1.45 ≥ 1.0"
         ],
         "similar_case_ids": [
           "H05",
           "OOS_20270101_TURBO_15m_4c5ffa",
           "OOS_20261231_ZRX_15m_f6c1f7"
         ],
-        "evaluated_at_bj": "2027-01-01T21:02:41+08:00",
+        "evaluated_at_bj": "2027-01-01T21:03:39+08:00",
         "engine": "v2.2"
       }
     },
