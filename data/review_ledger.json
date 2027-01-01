@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-01 20:06 (UTC+8)",
+  "updated_at_bj": "2027-01-01 21:37 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -100,6 +100,61 @@
       ],
       "source_signal_id": "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
       "outcome": "horizon_expired"
+    },
+    {
+      "case_id": "OOS_20270101_BANK_15m_6d0c1e",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "BANKUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2027-01-01",
+      "iso_week": "2026-W53",
+      "month": "2027-01",
+      "title": "15m头肩顶做空 · BANK · 官方终态 rs_reclaim_failed",
+      "summary": "官方信号 BANKUSDT 15m 头肩顶做空 进入终态（rs_reclaim_failed）。分类 failure_lesson，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20270101_BANK_15m_6d0c1e_01.jpg"
+      ],
+      "source_event_id": "evt-75aeba36493086b92203059290d17f90c3202e4a2a3a85cbb2f9ceaab098a8ef",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.01581，官方止损 0.01679357，TP1 0.01460429，TP2 0.01395786",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：rs_reclaim_failed。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：命中止损/失效离场（rs_reclaim_failed），按官方止损纪律关闭。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边多",
+      "source_event_ids": [
+        "evt-75aeba36493086b92203059290d17f90c3202e4a2a3a85cbb2f9ceaab098a8ef"
+      ],
+      "source_signal_id": "evt-75aeba36493086b92203059290d17f90c3202e4a2a3a85cbb2f9ceaab098a8ef",
+      "outcome": "stop_loss",
+      "pre_trade_eval": {
+        "verdict": "pass",
+        "verdict_label": "标准放行",
+        "rr": 1.23,
+        "matched_rules": [],
+        "reasons": [
+          "无红/黄灯踩雷，盈亏比 1.23 ≥ 1.0"
+        ],
+        "similar_case_ids": [
+          "T01",
+          "H06",
+          "M02"
+        ],
+        "evaluated_at_bj": "2027-01-01T18:47:45+08:00",
+        "engine": "v2.2"
+      }
     },
     {
       "case_id": "OOS_20261231_ZRX_15m_f6c1f7",
@@ -4594,21 +4649,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 79,
+    "n": 80,
     "fib_1_0": {
       "hits": 22,
-      "n": 79,
-      "rate": 0.2785
+      "n": 80,
+      "rate": 0.275
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 79,
-      "rate": 0.0633
+      "n": 80,
+      "rate": 0.0625
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 79,
-      "rate": 0.0253
+      "n": 80,
+      "rate": 0.025
     }
   },
   "regime_buckets": {
@@ -4629,8 +4684,9 @@
       "label": "过渡态"
     },
     "单边多": {
-      "count": 5,
+      "count": 6,
       "case_ids": [
+        "OOS_20270101_BANK_15m_6d0c1e",
         "OOS_20261231_ICNT_15m_f1e45e",
         "OOS_20261228_MMT_15m_958331",
         "OOS_20261227_ONDO_15m_55ca66",
