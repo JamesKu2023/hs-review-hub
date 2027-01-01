@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2027-01-01T18:17:49+08:00",
+  "updated_at_bj": "2027-01-01T18:25:28+08:00",
   "signals": [
     {
       "signal_id": "evt-2a88710a40ec3367722ecfa8c1e3f3758ed63f8d425cc1f94ccc0ec3b442eb4a",
@@ -48,8 +48,7 @@
       "entry_price": 0.01581,
       "stop_loss": 0.01679357142857143,
       "tp1": 0.014604285714285712,
-      "rr": 1.2258533042846818,
-      "neckline_angle_deg": 4.3,
+      "rr": 1.23,
       "market_regime": "neutral",
       "cluster_count": 1,
       "defect_flags": [],
@@ -58,7 +57,7 @@
       "pre_trade_eval": {
         "verdict": "half_size",
         "verdict_label": "减半慎试",
-        "rr": 1.2258533042846818,
+        "rr": 1.23,
         "matched_rules": [],
         "reasons": [
           "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
@@ -68,7 +67,7 @@
           "H06",
           "M02"
         ],
-        "evaluated_at_bj": "2027-01-01T18:17:52+08:00",
+        "evaluated_at_bj": "2027-01-01T18:25:31+08:00",
         "engine": "v2.2"
       }
     },
