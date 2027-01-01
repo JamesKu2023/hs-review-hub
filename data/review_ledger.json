@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-01 18:32 (UTC+8)",
+  "updated_at_bj": "2027-01-01 20:06 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -62,6 +62,44 @@
         "evaluated_at_bj": "2027-01-01T17:05:05+08:00",
         "engine": "v2.2"
       }
+    },
+    {
+      "case_id": "OOS_20270101_DOT_4H_bd5611",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "DOTUSDT",
+      "tf": "4H",
+      "side": "头肩顶做空",
+      "date": "2027-01-01",
+      "iso_week": "2026-W53",
+      "month": "2027-01",
+      "title": "4H头肩顶做空 · DOT · 官方终态 horizon_expired",
+      "summary": "官方信号 DOTUSDT 4H 头肩顶做空 进入终态（horizon_expired）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [],
+      "source_event_id": "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
+      "script_vs_actual": {
+        "entry": "官方剧本：4H 头肩顶做空，计划入场 0.5142，官方止损 0.5887，TP1 0.43255556，TP2 0.3894875",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：horizon_expired。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：horizon_expired，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
+        "evt-dd69875f5d93d61fbda47777f09ba9516b7b366156e724c296dcd348415d69a8"
+      ],
+      "source_signal_id": "evt-dbacf676382bd242340e150d23311062d1eaa2c80487abfd0389bdf4317dc8be",
+      "outcome": "horizon_expired"
     },
     {
       "case_id": "OOS_20261231_ZRX_15m_f6c1f7",
@@ -4556,21 +4594,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 78,
+    "n": 79,
     "fib_1_0": {
       "hits": 22,
-      "n": 78,
-      "rate": 0.2821
+      "n": 79,
+      "rate": 0.2785
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 78,
-      "rate": 0.0641
+      "n": 79,
+      "rate": 0.0633
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 78,
-      "rate": 0.0256
+      "n": 79,
+      "rate": 0.0253
     }
   },
   "regime_buckets": {
@@ -4606,9 +4644,10 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 67,
+      "count": 68,
       "case_ids": [
         "OOS_20270101_TURBO_15m_4c5ffa",
+        "OOS_20270101_DOT_4H_bd5611",
         "OOS_20261231_ZRX_15m_f6c1f7",
         "OOS_20261231_SUPER_15m_9b0e8d",
         "OOS_20261231_SOL_4H_884ef0",
