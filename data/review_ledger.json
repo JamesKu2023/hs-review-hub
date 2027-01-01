@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-01 21:37 (UTC+8)",
+  "updated_at_bj": "2027-01-01 22:43 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
@@ -153,6 +153,64 @@
           "M02"
         ],
         "evaluated_at_bj": "2027-01-01T18:47:45+08:00",
+        "engine": "v2.2"
+      }
+    },
+    {
+      "case_id": "OOS_20270101_ATOM_15m_7addfa",
+      "category": "failure_lesson",
+      "ledger_type": "official_oos",
+      "symbol": "ATOMUSDT",
+      "tf": "15m",
+      "side": "倒头肩做多",
+      "date": "2027-01-01",
+      "iso_week": "2026-W53",
+      "month": "2027-01",
+      "title": "15m倒头肩做多 · ATOM · 官方终态 rs_reclaim_failed",
+      "summary": "官方信号 ATOMUSDT 15m 倒头肩做多 进入终态（rs_reclaim_failed）。分类 failure_lesson，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20270101_ATOM_15m_7addfa_01.jpg"
+      ],
+      "source_event_id": "evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 倒头肩做多，计划入场 0.96242857，官方止损 0.94782143，TP1 0.98362857，TP2 0.99422857",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：rs_reclaim_failed。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：命中止损/失效离场（rs_reclaim_failed），按官方止损纪律关闭。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064"
+      ],
+      "source_signal_id": "evt-632d69f7f7aaba768f3fa7d805668d899dfd72308256ec46d3c5b6e7c66cc064",
+      "outcome": "stop_loss",
+      "pre_trade_eval": {
+        "verdict": "pass",
+        "verdict_label": "标准放行",
+        "rr": 1.45,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 2 笔 → #同源批簇/跨所叠加，全组最多选 1 笔",
+          "无红/黄灯踩雷，盈亏比 1.45 ≥ 1.0"
+        ],
+        "similar_case_ids": [
+          "T06",
+          "T05",
+          "T04"
+        ],
+        "evaluated_at_bj": "2027-01-01T21:32:49+08:00",
         "engine": "v2.2"
       }
     },
@@ -4649,21 +4707,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 80,
+    "n": 81,
     "fib_1_0": {
       "hits": 22,
-      "n": 80,
-      "rate": 0.275
+      "n": 81,
+      "rate": 0.2716
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 80,
-      "rate": 0.0625
+      "n": 81,
+      "rate": 0.0617
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 80,
-      "rate": 0.025
+      "n": 81,
+      "rate": 0.0247
     }
   },
   "regime_buckets": {
@@ -4700,10 +4758,11 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 68,
+      "count": 69,
       "case_ids": [
         "OOS_20270101_TURBO_15m_4c5ffa",
         "OOS_20270101_DOT_4H_bd5611",
+        "OOS_20270101_ATOM_15m_7addfa",
         "OOS_20261231_ZRX_15m_f6c1f7",
         "OOS_20261231_SUPER_15m_9b0e8d",
         "OOS_20261231_SOL_4H_884ef0",
