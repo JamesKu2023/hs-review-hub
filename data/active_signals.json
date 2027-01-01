@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2",
-  "updated_at_bj": "2027-01-01T22:43:49+08:00",
+  "updated_at_bj": "2027-01-01T22:46:40+08:00",
   "signals": [
     {
       "signal_id": "evt-a1b97d0a2602e6e71638386ca63ddfed7b348e51c2eb5e59e47c31410c798f34",
@@ -29,9 +29,9 @@
         "similar_case_ids": [
           "H05",
           "OOS_20270101_TURBO_15m_4c5ffa",
-          "OOS_20261231_ZRX_15m_f6c1f7"
+          "OOS_20270101_ATOM_15m_7addfa"
         ],
-        "evaluated_at_bj": "2027-01-01T22:43:51+08:00",
+        "evaluated_at_bj": "2027-01-01T22:46:42+08:00",
         "engine": "v2.2"
       }
     }
