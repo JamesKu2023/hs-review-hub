@@ -1,9 +1,67 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-01 23:03 (UTC+8)",
+  "updated_at_bj": "2027-01-02 16:03 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20270102_INJ_4H_acdad4",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "INJUSDT",
+      "tf": "4H",
+      "side": "头肩顶做空",
+      "date": "2027-01-02",
+      "iso_week": "2026-W53",
+      "month": "2027-01",
+      "title": "4H头肩顶做空 · INJ · 官方终态 missed_reached_fib10",
+      "summary": "官方信号 INJUSDT 4H 头肩顶做空 进入终态（missed_reached_fib10）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20270102_INJ_4H_acdad4_01.jpg"
+      ],
+      "source_event_id": "evt-7ea31b3ef12ca98b71233c53717fe71f0639de7a32c6b2e48f929e10e3a8feab",
+      "script_vs_actual": {
+        "entry": "官方剧本：4H 头肩顶做空，计划入场 4.944，官方止损 5.25746429，TP1 4.544，TP2 4.344",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：missed_reached_fib10。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：missed_reached_fib10，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": true,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": null,
+      "source_event_ids": [
+        "evt-7ea31b3ef12ca98b71233c53717fe71f0639de7a32c6b2e48f929e10e3a8feab",
+        "evt-e4260ae1f7c6bf03e3715a39a78e74cb47401d034daa68756b722b8b1e446b16"
+      ],
+      "source_signal_id": "evt-7ea31b3ef12ca98b71233c53717fe71f0639de7a32c6b2e48f929e10e3a8feab",
+      "outcome": "missed_reached_fib10",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.28,
+        "matched_rules": [
+          "cluster_overexposure"
+        ],
+        "reasons": [
+          "同向同批 5 笔 → #同源批簇/跨所叠加，全组最多选 1 笔"
+        ],
+        "similar_case_ids": [
+          "OOS_20270101_DOT_4H_bd5611",
+          "OOS_20261231_SOL_4H_884ef0",
+          "OOS_20261229_AAVE_4H_366247"
+        ],
+        "evaluated_at_bj": "2027-01-02T12:14:37+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "case_id": "OOS_20270101_TURBO_15m_4c5ffa",
       "category": "good_imperfect",
@@ -4762,21 +4820,21 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 82,
+    "n": 83,
     "fib_1_0": {
-      "hits": 23,
-      "n": 82,
-      "rate": 0.2805
+      "hits": 24,
+      "n": 83,
+      "rate": 0.2892
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 82,
-      "rate": 0.061
+      "n": 83,
+      "rate": 0.0602
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 82,
-      "rate": 0.0244
+      "n": 83,
+      "rate": 0.0241
     }
   },
   "regime_buckets": {
@@ -4813,8 +4871,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 70,
+      "count": 71,
       "case_ids": [
+        "OOS_20270102_INJ_4H_acdad4",
         "OOS_20270101_TURBO_15m_4c5ffa",
         "OOS_20270101_PENGU_15m_76bb88",
         "OOS_20270101_DOT_4H_bd5611",

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-01 23:03 (UTC+8)",
+  "updated_at_bj": "2027-01-02 16:03 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -110,21 +110,21 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 82,
+    "n": 83,
     "fib_1_0": {
-      "hits": 23,
-      "n": 82,
-      "rate": 0.2805
+      "hits": 24,
+      "n": 83,
+      "rate": 0.2892
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 82,
-      "rate": 0.061
+      "n": 83,
+      "rate": 0.0602
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 82,
-      "rate": 0.0244
+      "n": 83,
+      "rate": 0.0241
     }
   },
   "regime_buckets": {
@@ -161,8 +161,9 @@
       "alias_of": "变盘过渡"
     },
     "unknown": {
-      "count": 70,
+      "count": 71,
       "case_ids": [
+        "OOS_20270102_INJ_4H_acdad4",
         "OOS_20270101_TURBO_15m_4c5ffa",
         "OOS_20270101_PENGU_15m_76bb88",
         "OOS_20270101_DOT_4H_bd5611",
