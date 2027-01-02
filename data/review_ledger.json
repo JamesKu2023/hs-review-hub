@@ -1,9 +1,64 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-02 16:03 (UTC+8)",
+  "updated_at_bj": "2027-01-03 01:53 (UTC+8)",
   "privacy_sanitized": true,
   "oos_target": 50,
   "cases": [
+    {
+      "case_id": "OOS_20270103_FET_15m_c11595",
+      "category": "good_imperfect",
+      "ledger_type": "official_oos",
+      "symbol": "FETUSDT",
+      "tf": "15m",
+      "side": "头肩顶做空",
+      "date": "2027-01-03",
+      "iso_week": "2026-W53",
+      "month": "2027-01",
+      "title": "15m头肩顶做空 · FET · 官方终态 rs_breached_after_neck_break",
+      "summary": "官方信号 FETUSDT 15m 头肩顶做空 进入终态（rs_breached_after_neck_break）。分类 good_imperfect，仅记录信号路径，不含账户金额或委托单号。 配图为扫描期公开K线快照图，不是终态实时抓图。",
+      "absorbed": "轨 A 自动入库：对照官方剧本与终态路径，持续跟踪样本外记录。测试通过不代表盈利验证。",
+      "r_multiple": null,
+      "cluster_id": null,
+      "error_tags": [],
+      "images": [
+        "assets/charts/OOS_20270103_FET_15m_c11595_01.jpg"
+      ],
+      "source_event_id": "evt-5c01c6620fee5b20e3402faa9854c123e91982ab2263319ce19c37fe57d0f05a",
+      "script_vs_actual": {
+        "entry": "官方剧本：15m 头肩顶做空，计划入场 0.06727375，官方止损 0.06850429，TP1 0.06562125，TP2 0.064795",
+        "sizing": "官方剧本：按四档仓位与单笔可亏上限核算；本条不记录真实保证金或余额。",
+        "sl_move": "官方剧本：触及 TP1 后无空窗推含费保本，TP2 后推至锁正盈。 实际：rs_breached_after_neck_break。",
+        "tp_split": "官方剧本：50% / 30% / 20% 三段止盈。实际：终态路径：rs_breached_after_neck_break，信号结束但未按完整三段目标走完。",
+        "cleanup": "官方剧本：全平归零后双清普通单与条件单。本条仅归档信号终态，不含委托单号。"
+      },
+      "fib_hits": {
+        "1.0": false,
+        "1.272": false,
+        "1.618": false
+      },
+      "plan_b_regime": "单边空",
+      "source_event_ids": [
+        "evt-5c01c6620fee5b20e3402faa9854c123e91982ab2263319ce19c37fe57d0f05a"
+      ],
+      "source_signal_id": "evt-5c01c6620fee5b20e3402faa9854c123e91982ab2263319ce19c37fe57d0f05a",
+      "outcome": "rs_breached_after_neck_break",
+      "pre_trade_eval": {
+        "verdict": "half_size",
+        "verdict_label": "减半慎试",
+        "rr": 1.34,
+        "matched_rules": [],
+        "reasons": [
+          "15m 首破预备：尚未满有效突破确认根数，仅预备观察"
+        ],
+        "similar_case_ids": [
+          "T01",
+          "H06",
+          "M02"
+        ],
+        "evaluated_at_bj": "2027-01-02T23:35:45+08:00",
+        "engine": "v2.2"
+      }
+    },
     {
       "case_id": "OOS_20270102_INJ_4H_acdad4",
       "category": "good_imperfect",
@@ -4820,27 +4875,28 @@
     }
   ],
   "fib_tier_hit_rates": {
-    "n": 83,
+    "n": 84,
     "fib_1_0": {
       "hits": 24,
-      "n": 83,
-      "rate": 0.2892
+      "n": 84,
+      "rate": 0.2857
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 83,
-      "rate": 0.0602
+      "n": 84,
+      "rate": 0.0595
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 83,
-      "rate": 0.0241
+      "n": 84,
+      "rate": 0.0238
     }
   },
   "regime_buckets": {
     "单边空": {
-      "count": 6,
+      "count": 7,
       "case_ids": [
+        "OOS_20270103_FET_15m_c11595",
         "OOS_20261231_ETC_15m_ab63a1",
         "OOS_20261230_WLD_15m_24b669",
         "OOS_20261230_TIA_15m_4e842b",

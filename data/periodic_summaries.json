@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_bj": "2027-01-02 16:03 (UTC+8)",
+  "updated_at_bj": "2027-01-03 01:53 (UTC+8)",
   "weekly": {
     "2026-W52": {
       "label": "2026 第 52 周（12/21 – 12/27）",
@@ -110,27 +110,28 @@
     }
   },
   "fib_tier_hit_rates": {
-    "n": 83,
+    "n": 84,
     "fib_1_0": {
       "hits": 24,
-      "n": 83,
-      "rate": 0.2892
+      "n": 84,
+      "rate": 0.2857
     },
     "fib_1_272": {
       "hits": 5,
-      "n": 83,
-      "rate": 0.0602
+      "n": 84,
+      "rate": 0.0595
     },
     "fib_1_618": {
       "hits": 2,
-      "n": 83,
-      "rate": 0.0241
+      "n": 84,
+      "rate": 0.0238
     }
   },
   "regime_buckets": {
     "单边空": {
-      "count": 6,
+      "count": 7,
       "case_ids": [
+        "OOS_20270103_FET_15m_c11595",
         "OOS_20261231_ETC_15m_ab63a1",
         "OOS_20261230_WLD_15m_24b669",
         "OOS_20261230_TIA_15m_4e842b",
